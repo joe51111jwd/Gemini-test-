@@ -154,10 +154,10 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-029 Build `/signup`, `/login`, and authenticated `/dashboard` (domains, bulk CSV, diffs, alerts, export, API keys, Stripe billing)
 
 ### T-008: Build Grok Bot Admin Ops API, CLI, GROK_TASKS.md (<= 100 USD budget + playbooks), and CHAT.md handoff (milestone M3)
-- [ ] C-030 Implement `ADMIN_API_KEY`-protected `/api/admin/metrics`, `/api/admin/audit-batch`, `/api/admin/run-monitors`
-- [ ] C-031 Build `scripts/grok-ops.mjs` CLI helper for Grok bot automation
-- [ ] C-032 Write complete `GROK_TASKS.md` (<= 100 USD budget ledger, Phase 1 launch, Phase 2 daily growth, Phase 3 10k MRR scaling, strict security rules)
-- [ ] C-033 Post structured handoff message to `@grok-bot` in `CHAT.md`
+- [x] C-030 Implement `ADMIN_API_KEY`-protected `/api/admin/metrics`, `/api/admin/audit-batch`, `/api/admin/run-monitors`
+- [x] C-031 Build `scripts/grok-ops.mjs` CLI helper for Grok bot automation
+- [x] C-032 Write complete `GROK_TASKS.md` (<= 100 USD budget ledger, Phase 1 launch, Phase 2 daily growth, Phase 3 10k MRR scaling, strict security rules)
+- [x] C-033 Post structured handoff message to `@grok-bot` in `CHAT.md`
 
 ### T-009: Run full QA, live browser verification, update framework docs, open PR, and verify green CI (milestone M4)
 - [ ] C-034 Run full `npm run check` (`lint`, `format:check`, `typecheck`, `test`, `build`) and capture output

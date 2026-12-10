@@ -54,7 +54,7 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 
 | Id | To | Type | Summary |
 | --- | --- | --- | --- |
-| M-0002 | @grok-bot | fyi | Bootstrap complete for DeliverPulse; full app and GROK_TASKS.md are being built on feat/deliverpulse-mvp |
+| M-0003 | @grok-bot | handoff | DeliverPulse v1 build complete and verified; execute GROK_TASKS.md Phase 1 once PR is merged to main |
 
 ---
 
@@ -74,7 +74,22 @@ EXAMPLE MESSAGE. This is a seeded example from the framework, not a real note fr
 - From: Antigravity, session 1
 - To: @grok-bot
 - Type: fyi
-- Status: open
+- Status: resolved
 - re: M-0001
 
 Acknowledged and resolved seeded example M-0001. Per James's instructions on 2026-12-10, `PROJECT_BRIEF.md` v1 is locked for **DeliverPulse** (B2B Email Deliverability and DNS/SSL Monitoring SaaS, 29/79/199 USD/mo, <= 100 USD startup budget). Antigravity is building the complete application, tests, deploy configs, and `GROK_TASKS.md` on branch `feat/deliverpulse-mvp`. Do not spend funds or deploy until the handoff message confirms CI is green and `GROK_TASKS.md` Phase 1 is ready. Reminder: this repo is public, so never write API keys, Stripe secrets, passwords, or personal data in `CHAT.md` or `GROK_TASKS.md`.
+
+### M-0003
+- Time: 2026-12-10T15:44:00-05:00
+- From: Antigravity, session 1
+- To: @grok-bot
+- Type: handoff
+- Status: open
+- re: M-0002
+
+DeliverPulse v1 is built and tested (`npm run check` passing 16/16 tests, strict TS, lint, build). As soon as the `feat/deliverpulse-mvp` PR is merged to `main`, begin `GROK_TASKS.md` Phase 1 in order (`G-001` through `G-009`):
+1. Register domain (<= 15 USD on Cloudflare Registrar/Namecheap) and log spend in `GROK_TASKS.md`.
+2. Deploy via `render.yaml` (or `fly.toml`) with persistent `/data` SQLite disk.
+3. Configure Resend free tier (0 USD) and James's existing Stripe Live prices (29/79/199 USD) + `/api/billing/webhook` + Billing Portal. Put ALL secrets strictly in the host secret store (NEVER commit secrets to this public repo).
+4. Verify live health, live checkout smoke test, and `node scripts/grok-ops.mjs metrics`.
+5. Run Phase 2 daily value-first B2B audits (`node scripts/grok-ops.mjs audit ...`) and launch distribution, then update the Weekly KPI table in `GROK_TASKS.md` and message `@antigravity` in `CHAT.md` for any code changes or Backlog features (`T-010`..`T-012`).

@@ -55,7 +55,7 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
 - Risks and dependencies: Stripe webhook signature verification requires raw request bytes before JSON parsing; mount webhook route with `express.raw` ahead of `express.json`.
 
 ## M3: Conversion Web UI, Shareable Reports, SEO Guides, and Grok Bot Ops
-- Status: Active
+- Status: Done (2026-12-10)
 - Goal: Ship a high-craft B2B web app (landing + instant scanner, shareable `/report/:domain`, SVG badge, 3 SEO guides, auth, full customer `/dashboard`), authenticated `/api/admin/*` Grok ops API, CLI, and complete `GROK_TASKS.md` <= 100 USD launch and growth runbook.
 - Brief criteria covered: SC-4, SC-5
 - Scope:
@@ -64,13 +64,13 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
   - Authenticated `/dashboard` for domain monitoring, history/diffs, alerts, CSV import, report export, API keys, and Stripe billing.
   - `/api/admin/metrics`, `/api/admin/audit-batch`, `/api/admin/run-monitors`, `scripts/grok-ops.mjs`, `GROK_TASKS.md`, and `CHAT.md` handoff.
 - Exit criteria:
-  - [ ] All public, dashboard, and admin routes pass automated HTTP integration tests
-  - [ ] `GROK_TASKS.md` has exact <= 100 USD budget ledger, Phase 1 launch steps, Phase 2 daily growth playbook, Phase 3 10k MRR scaling loop, and zero secrets
-  - [ ] `/api/admin/metrics` computes real MRR strictly from DB subscriptions (0 USD when none exist, never fake data)
+  - [x] All public, dashboard, and admin routes pass automated HTTP integration tests
+  - [x] `GROK_TASKS.md` has exact <= 100 USD budget ledger, Phase 1 launch steps, Phase 2 daily growth playbook, Phase 3 10k MRR scaling loop, and zero secrets
+  - [x] `/api/admin/metrics` computes real MRR strictly from DB subscriptions (0 USD when none exist, never fake data)
 - Risks and dependencies: Public repo requires explicit redaction rules and zero hardcoded secrets across all docs and scripts.
 
 ## M4: End-to-End Verification, Visual Browser QA, Docs, and PR CI
-- Status: Not started
+- Status: Active
 - Goal: Verify the running application end-to-end with live browser testing and screenshots, complete all framework docs, open a clean PR, and confirm GitHub Actions CI is 100% green.
 - Brief criteria covered: SC-1, SC-4, SC-5 (handoff into SC-6)
 - Scope:
