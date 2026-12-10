@@ -5,30 +5,42 @@ import { attachAuthMiddleware } from './middleware/auth.js';
 import { StripeBillingService, type StripeClientAdapter } from './billing/stripe-service.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createBillingRouter, createStripeWebhookHandler } from './routes/billing.js';
+import { createDomainAndScanRouter } from './routes/domains.js';
+import { createChannelsRouter } from './routes/channels.js';
 import type { ScannerResolvers } from './scanner/types.js';
+import { AlertDispatcher, type FetchLike } from './worker/alerter.js';
+import { MonitorRunner } from './worker/monitor-runner.js';
 
 export interface AppDependencies {
   db?: AppDatabase;
   stripeAdapter?: StripeClientAdapter;
   scannerResolvers?: ScannerResolvers;
+  alertFetchFn?: FetchLike;
+  skipWebhookDnsValidation?: boolean;
 }
 
 export interface AppInstance {
   app: express.Express;
   db: AppDatabase;
   billing: StripeBillingService;
+  monitor: MonitorRunner;
+  alerter: AlertDispatcher;
   close(): void;
 }
 
 export function createApp(config: AppConfig, deps: AppDependencies = {}): AppInstance {
   const db = deps.db ?? createDatabase(config.databasePath);
   const billing = new StripeBillingService(config, db, deps.stripeAdapter);
+  const alerter = new AlertDispatcher(config, {
+    fetchFn: deps.alertFetchFn,
+    skipDnsCheck: deps.skipWebhookDnsValidation,
+  });
+  const monitor = new MonitorRunner(config, db, alerter, deps.scannerResolvers);
 
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
-  // Security headers
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -54,14 +66,16 @@ export function createApp(config: AppConfig, deps: AppDependencies = {}): AppIns
       version: '1.0.0',
       env: config.nodeEnv,
       stripeConfigured: billing.isConfigured(),
+      resendConfigured: Boolean(config.resendApiKey),
       timestamp: new Date().toISOString(),
     });
   });
 
   app.use('/api/auth', createAuthRouter(db, config));
   app.use('/api/billing', createBillingRouter(billing));
+  app.use('/api', createDomainAndScanRouter(db, config, monitor, deps.scannerResolvers));
+  app.use('/api', createChannelsRouter(db, alerter, deps.skipWebhookDnsValidation));
 
-  // Explicit JSON error handler
   app.use(
     (
       err: Error,
@@ -82,7 +96,10 @@ export function createApp(config: AppConfig, deps: AppDependencies = {}): AppIns
     app,
     db,
     billing,
+    monitor,
+    alerter,
     close() {
+      monitor.stop();
       if (!deps.db) {
         db.close();
       }

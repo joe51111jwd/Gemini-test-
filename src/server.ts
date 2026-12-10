@@ -3,6 +3,7 @@ import { createApp } from './app.js';
 
 const config = loadConfig();
 const instance = createApp(config);
+instance.monitor.start();
 
 const server = instance.app.listen(config.port, () => {
   console.log(`DeliverPulse listening on ${config.baseUrl} (port ${config.port})`);

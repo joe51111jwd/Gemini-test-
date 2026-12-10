@@ -40,7 +40,7 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
 - Risks and dependencies: Real domains vary in DKIM selectors; mitigate by probing common selectors plus supporting user-supplied custom selectors.
 
 ## M2: Persistence, Self-Serve Auth, Stripe Billing, and Automated Monitoring
-- Status: Active
+- Status: Done (2026-12-10)
 - Goal: Build SQLite persistence, scrypt/cookie/API-key auth, rate limiting, full Stripe Checkout + Portal + HMAC-verified webhook billing, and automated scheduled domain monitoring with diffing and multi-channel alerting.
 - Brief criteria covered: SC-3
 - Scope:
@@ -49,13 +49,13 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
   - Stripe Checkout, Customer Portal, and raw-body HMAC-verified webhook handler.
   - Background monitor runner, snapshot differ, and Email (Resend) + Slack + Discord + HMAC JSON webhook alert dispatcher.
 - Exit criteria:
-  - [ ] Integration tests verify signup/login, domain CRUD, bulk CSV import, plan quotas, and rate limits
-  - [ ] Stripe tests verify checkout session payload, valid webhook upgrade/downgrade/cancel, and rejection of invalid signatures
-  - [ ] Monitor + alert tests verify snapshot diff detection, threshold expiry alerts, webhook payload signing, and explicit error logging on failed deliveries
+  - [x] Integration tests verify signup/login, domain CRUD, bulk CSV import, plan quotas, and rate limits
+  - [x] Stripe tests verify checkout session payload, valid webhook upgrade/downgrade/cancel, and rejection of invalid signatures
+  - [x] Monitor + alert tests verify snapshot diff detection, threshold expiry alerts, webhook payload signing, and explicit error logging on failed deliveries
 - Risks and dependencies: Stripe webhook signature verification requires raw request bytes before JSON parsing; mount webhook route with `express.raw` ahead of `express.json`.
 
 ## M3: Conversion Web UI, Shareable Reports, SEO Guides, and Grok Bot Ops
-- Status: Not started
+- Status: Active
 - Goal: Ship a high-craft B2B web app (landing + instant scanner, shareable `/report/:domain`, SVG badge, 3 SEO guides, auth, full customer `/dashboard`), authenticated `/api/admin/*` Grok ops API, CLI, and complete `GROK_TASKS.md` <= 100 USD launch and growth runbook.
 - Brief criteria covered: SC-4, SC-5
 - Scope:

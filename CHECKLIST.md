@@ -142,10 +142,10 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-021 Pass auth, quota, rate-limit, and Stripe webhook signature integration tests
 
 ### T-006: Implement scheduled domain monitor worker, snapshot differ, and multi-channel alert dispatcher (milestone M2)
-- [ ] C-022 Implement snapshot differ (score drop, record mutation, SSL expiry thresholds)
-- [ ] C-023 Implement alert dispatcher (Resend email, Slack, Discord, HMAC JSON webhook) with explicit error logging
-- [ ] C-024 Implement background monitor scheduler and `npm run check-due` CLI
-- [ ] C-025 Pass monitor diffing, alerting, and error-handling tests
+- [x] C-022 Implement snapshot differ (score drop, record mutation, SSL expiry thresholds)
+- [x] C-023 Implement alert dispatcher (Resend email, Slack, Discord, HMAC JSON webhook) with explicit error logging
+- [x] C-024 Implement background monitor scheduler and `npm run check-due` CLI
+- [x] C-025 Pass monitor diffing, alerting, and error-handling tests
 
 ### T-007: Build DeliverPulse conversion landing page, live scanner, shareable reports, SEO guides, and customer dashboard (milestone M3)
 - [ ] C-026 Build design system (`public/styles.css`) following editorial engineering aesthetics with zero cliché tropes
