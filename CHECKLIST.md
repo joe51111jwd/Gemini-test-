@@ -136,10 +136,10 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-017 Pass repository unit tests on isolated temp/memory SQLite databases
 
 ### T-005: Implement self-serve auth, plan limits, rate limiting, and Stripe Checkout/Portal/Webhook billing (milestone M2)
-- [ ] C-018 Implement scrypt password hashing, HMAC HttpOnly cookie sessions, and Growth/Agency API keys
-- [ ] C-019 Implement plan catalog (Free/Starter/Growth/Agency) quota enforcement and IP rate limiter
-- [ ] C-020 Implement Stripe Checkout Session, Billing Portal, and raw-body HMAC-verified webhook handler
-- [ ] C-021 Pass auth, quota, rate-limit, and Stripe webhook signature integration tests
+- [x] C-018 Implement scrypt password hashing, HMAC HttpOnly cookie sessions, and Growth/Agency API keys
+- [x] C-019 Implement plan catalog (Free/Starter/Growth/Agency) quota enforcement and IP rate limiter
+- [x] C-020 Implement Stripe Checkout Session, Billing Portal, and raw-body HMAC-verified webhook handler
+- [x] C-021 Pass auth, quota, rate-limit, and Stripe webhook signature integration tests
 
 ### T-006: Implement scheduled domain monitor worker, snapshot differ, and multi-channel alert dispatcher (milestone M2)
 - [ ] C-022 Implement snapshot differ (score drop, record mutation, SSL expiry thresholds)

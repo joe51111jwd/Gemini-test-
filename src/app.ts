@@ -1,10 +1,51 @@
 import express from 'express';
 import type { AppConfig } from './config.js';
+import { createDatabase, type AppDatabase } from './db/index.js';
+import { attachAuthMiddleware } from './middleware/auth.js';
+import { StripeBillingService, type StripeClientAdapter } from './billing/stripe-service.js';
+import { createAuthRouter } from './routes/auth.js';
+import { createBillingRouter, createStripeWebhookHandler } from './routes/billing.js';
+import type { ScannerResolvers } from './scanner/types.js';
 
-export function createApp(config: AppConfig): express.Express {
+export interface AppDependencies {
+  db?: AppDatabase;
+  stripeAdapter?: StripeClientAdapter;
+  scannerResolvers?: ScannerResolvers;
+}
+
+export interface AppInstance {
+  app: express.Express;
+  db: AppDatabase;
+  billing: StripeBillingService;
+  close(): void;
+}
+
+export function createApp(config: AppConfig, deps: AppDependencies = {}): AppInstance {
+  const db = deps.db ?? createDatabase(config.databasePath);
+  const billing = new StripeBillingService(config, db, deps.stripeAdapter);
+
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
+
+  // Security headers
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
+  // Stripe webhook MUST receive raw bytes before express.json()
+  app.post(
+    '/api/billing/webhook',
+    express.raw({ type: 'application/json', limit: '1mb' }),
+    createStripeWebhookHandler(billing),
+  );
+
+  app.use(express.json({ limit: '512kb' }));
+  app.use(express.urlencoded({ extended: false, limit: '256kb' }));
+  app.use(attachAuthMiddleware(db, config));
 
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -12,9 +53,39 @@ export function createApp(config: AppConfig): express.Express {
       service: 'deliverpulse',
       version: '1.0.0',
       env: config.nodeEnv,
+      stripeConfigured: billing.isConfigured(),
       timestamp: new Date().toISOString(),
     });
   });
 
-  return app;
+  app.use('/api/auth', createAuthRouter(db, config));
+  app.use('/api/billing', createBillingRouter(billing));
+
+  // Explicit JSON error handler
+  app.use(
+    (
+      err: Error,
+      req: express.Request,
+      res: express.Response,
+      _next: express.NextFunction,
+    ): void => {
+      console.error('Unhandled request error:', err);
+      if (req.path.startsWith('/api/')) {
+        res.status(500).json({ error: 'Internal server error.' });
+        return;
+      }
+      res.status(500).send('Internal server error.');
+    },
+  );
+
+  return {
+    app,
+    db,
+    billing,
+    close() {
+      if (!deps.db) {
+        db.close();
+      }
+    },
+  };
 }

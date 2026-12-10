@@ -2,15 +2,16 @@ import { loadConfig } from './config.js';
 import { createApp } from './app.js';
 
 const config = loadConfig();
-const app = createApp(config);
+const instance = createApp(config);
 
-const server = app.listen(config.port, () => {
+const server = instance.app.listen(config.port, () => {
   console.log(`DeliverPulse listening on ${config.baseUrl} (port ${config.port})`);
 });
 
 function shutdown(signal: string): void {
   console.log(`Received ${signal}, shutting down DeliverPulse...`);
   server.close(() => {
+    instance.close();
     process.exit(0);
   });
 }
