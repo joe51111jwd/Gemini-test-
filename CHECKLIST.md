@@ -124,11 +124,11 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-009 Implement app skeleton + `/api/health` + passing health test
 
 ### T-003: Build core DeliverPulse DNS, SPF/DKIM/DMARC/MX/MTA-STS/BIMI, and SSL scanner engine with tests (milestone M1)
-- [ ] C-010 Implement strict FQDN validation and SSRF/private-IP guard
-- [ ] C-011 Implement SPF analyzer with recursive RFC 7208 10-lookup counter
-- [ ] C-012 Implement DMARC, DKIM selector probe, MX provider detector, MTA-STS, BIMI, and SSL/TLS expiry checks
-- [ ] C-013 Implement deterministic 0-100 scoring, A+..F grading, and copy-paste DNS fix generator
-- [ ] C-014 Pass unit tests (happy, warning, failure, SSRF, timeout) and live scan of real domains
+- [x] C-010 Implement strict FQDN validation and SSRF/private-IP guard
+- [x] C-011 Implement SPF analyzer with recursive RFC 7208 10-lookup counter
+- [x] C-012 Implement DMARC, DKIM selector probe, MX provider detector, MTA-STS, BIMI, and SSL/TLS expiry checks
+- [x] C-013 Implement deterministic 0-100 scoring, A+..F grading, and copy-paste DNS fix generator
+- [x] C-014 Pass unit tests (happy, warning, failure, SSRF, timeout) and live scan of real domains
 
 ### T-004: Implement SQLite schema migrations and data repositories (milestone M2)
 - [ ] C-015 Implement `node:sqlite` connection manager (WAL mode, foreign keys) and versioned migrations

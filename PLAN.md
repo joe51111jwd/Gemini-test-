@@ -25,7 +25,7 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
 - Risks and dependencies: Node 22 `node:sqlite` requires Node >= 22.13 (pinned in `.nvmrc`, `package.json`, `Dockerfile`, and `ci.yml`).
 
 ## M1: Core Deliverability, DNS Auth, and SSL Scanner Engine
-- Status: Active
+- Status: Done (2026-12-10)
 - Goal: Build an accurate, SSRF-safe, zero-external-API-cost scanner analyzing SPF (with recursive 10-lookup count), DMARC, DKIM, MX, MTA-STS, BIMI, and SSL expiry, with deterministic scoring and copy-paste DNS fix generation.
 - Brief criteria covered: SC-2
 - Scope:
@@ -34,13 +34,13 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
   - Scoring engine (0-100, A+ to F) and actionable copy-paste DNS record fix generator.
   - Unit tests covering pass, warning, fail, >10 SPF lookup, expired SSL, malformed input, and timeout edge cases, plus live DNS verification on real domains.
 - Exit criteria:
-  - [ ] All scanner unit tests pass (including failure and edge cases)
-  - [ ] Live scan of real domains (`google.com`, `stripe.com`) completes in under 5 seconds with accurate records and fixes
-  - [ ] SSRF tests confirm localhost, IP literals, and private hosts are rejected
+  - [x] All scanner unit tests pass (including failure and edge cases)
+  - [x] Live scan of real domains (`google.com`, `stripe.com`, `github.com`) completes in under 5 seconds (151-181 ms) with accurate records and fixes
+  - [x] SSRF tests confirm localhost, IP literals, and private hosts are rejected
 - Risks and dependencies: Real domains vary in DKIM selectors; mitigate by probing common selectors plus supporting user-supplied custom selectors.
 
 ## M2: Persistence, Self-Serve Auth, Stripe Billing, and Automated Monitoring
-- Status: Not started
+- Status: Active
 - Goal: Build SQLite persistence, scrypt/cookie/API-key auth, rate limiting, full Stripe Checkout + Portal + HMAC-verified webhook billing, and automated scheduled domain monitoring with diffing and multi-channel alerting.
 - Brief criteria covered: SC-3
 - Scope:
