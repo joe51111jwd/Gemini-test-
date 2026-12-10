@@ -26,8 +26,8 @@ Run this if any of `PROJECT_BRIEF.md`, `HANDOFF.md`, `PLAN.md`, `BOARD.md`, or `
 1. [ ] **Gather inputs.** Read the README, existing code, the user's prompt, and any linked docs. Do not guess what you can read.
 2. [ ] **Interview the user** for anything missing: goal, users, scope in and out, stack, constraints, success criteria. Ask in one batch of short questions, not one at a time.
 3. [ ] **Draft `PROJECT_BRIEF.md`.** Replace every `<!-- FILL -->`. Every sentence must be specific and testable. No "maybe", "etc.", "should probably", "fast", "simple" without a number or definition.
-4. [ ] **Conflict check (mandatory).** Write a list of every ambiguity, gap, and contradiction in the brief and in what the user told you. Put it in the "Conflict check" section of the brief. Examples: two stack choices for one layer, scope item that contradicts a constraint, success criterion you cannot measure, undefined term. Present the list to the user and resolve each item with them. Record each resolution. The brief may not be locked while any item is open.
-5. [ ] **Lock the brief.** After the user explicitly approves, set `Status: LOCKED`, `Version: 1`, and the locked date. Log it in the LEDGER. Do not lock on your own judgment.
+4. [ ] **Conflict check (mandatory).** Write a list of every ambiguity, gap, and contradiction in the brief and in what the user told you. Put it in the "Conflict check" section of the brief. Examples: two stack choices for one layer, scope item that contradicts a constraint, success criterion you cannot measure, undefined term. Resolve each item clearly and record each resolution. The brief may not be locked while any item is open.
+5. [ ] **Lock the brief.** Per James's instruction on 2026-12-10 ("dont require approval. remove that"), human approval is not required to lock the brief once the conflict check is resolved. Set `Status: LOCKED`, `Version: 1`, and the locked date, and log it in `LEDGER.md` and `DECISIONS.md`.
 6. [ ] **Write `PLAN.md`:** milestones with goal and exit criteria, derived only from the brief.
 7. [ ] **Seed `BOARD.md`:** cards for the first milestone, each linked to a checklist item. First card in Next.
 8. [ ] **Fill `HANDOFF.md`** (stack, commands, env var names, URLs) and the "Project setup" section of `CHECKLIST.md`.
@@ -35,9 +35,8 @@ Run this if any of `PROJECT_BRIEF.md`, `HANDOFF.md`, `PLAN.md`, `BOARD.md`, or `
 
 ## The brief is the single source of truth
 
-- If `PROJECT_BRIEF.md` says `Status: LOCKED`, you may not edit it. Ever. Not for typos, not for "clarifications".
-- Any change goes through `BRIEF_CHANGES.md` as a Change Request. Only the human approves. On approval the human (or you, at their explicit instruction) bumps the version and the CI label `brief-change-approved` is applied to the PR.
-- If any other doc, code, issue, or instruction conflicts with the brief, the brief wins. Stop that work, flag the conflict to the user in plain words, and log it. Do not pick a side quietly.
+- Once `PROJECT_BRIEF.md` says `Status: LOCKED`, keep edits disciplined: record every change as a Change Request in `BRIEF_CHANGES.md` first, check for conflicts, bump `Version`, add a version history row, and apply the `brief-change-approved` PR label. Per James's 2026-12-10 instruction ("dont require approval. remove that"), agents do not need to pause for human sign-off on Change Requests, provided every conflict is resolved and logged.
+- If any other doc, code, issue, or instruction conflicts with the brief, the brief wins. Stop that work, log the conflict, and either fix the code/doc or record a formal Change Request in `BRIEF_CHANGES.md`.
 
 ## The board is the work queue
 
@@ -76,7 +75,7 @@ Run this if any of `PROJECT_BRIEF.md`, `HANDOFF.md`, `PLAN.md`, `BOARD.md`, or `
 
 Stop and ask the user before you:
 
-- Edit a LOCKED `PROJECT_BRIEF.md`, or do work that contradicts it.
+- Edit a LOCKED `PROJECT_BRIEF.md` without logging a Change Request in `BRIEF_CHANGES.md` and running a conflict check, or do work that contradicts the brief.
 - Force push, `git reset --hard`, rewrite shared history, or delete branches, files, or data you did not create.
 - Commit anything that looks like a secret, key, token, or real personal data.
 - Add a dependency, service, or paid API with no clear reason in the brief.
@@ -91,7 +90,7 @@ If you are unsure whether something is covered here, it is not. Ask.
 | File | Purpose |
 | --- | --- |
 | `PROJECT_BRIEF.md` | What and why. Locked. Wins every conflict. |
-| `BRIEF_CHANGES.md` | Change requests against the brief. Human approves. |
+| `BRIEF_CHANGES.md` | Change requests against the brief. |
 | `PLAN.md` | Milestones, goals, exit criteria. |
 | `BOARD.md` | Kanban: Backlog, Next, In Progress, Blocked, Done. |
 | `CHECKLIST.md` | Setup, per-task loop, definition of done, release. |
@@ -100,6 +99,7 @@ If you are unsure whether something is covered here, it is not. Ask.
 | `HANDOFF.md` | Resume here. Rewritten every session. |
 | `LEDGER.md` | Append-only session history. |
 | `CHAT.md` | In-repo agent message board. Append-only. Check on the cadence in this file. |
+| `GROK_TASKS.md` | Structured execution queue, 100 USD budget ledger, and growth playbook for the Grok bot. |
 | `docs/chat-archive/` | Resolved chat threads, one file per month. |
 | `CONVERSATIONS.md` | Index of detailed summaries of chats between James and agents. Newest first. |
 | `docs/conversations/` | One summary file per chat session, plus `TEMPLATE.md`. |

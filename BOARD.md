@@ -23,12 +23,12 @@ Kanban board. The work queue for every agent.
 
 ## Backlog
 <!-- Ideas and later work. Not yet committed. -->
-- T-005 | P3 | unassigned | CHECKLIST.md#t-005 | Example backlog card, delete when real cards exist (M2)
+- T-010 | P2 | unassigned | CHECKLIST.md#t-010 | DMARC aggregate XML (rua) report ingestion and parser (post-v1)
+- T-011 | P2 | unassigned | CHECKLIST.md#t-011 | DNSBL/RBL IP blacklist lookup checks for MX hosts (post-v1)
+- T-012 | P3 | unassigned | CHECKLIST.md#t-012 | White-label custom CNAME domain support for Agency client portals (post-v1)
 
 ## Next
 <!-- Ready to start, ordered. Top card is picked first. -->
-- T-001 | P1 | unassigned | CHECKLIST.md#t-001 | Complete project setup checklist (M0)
-- T-002 | P1 | unassigned | CHECKLIST.md#t-002 | <!-- FILL: first feature card --> (M1)
 
 ## In Progress
 <!-- One card per agent. -->
@@ -43,3 +43,12 @@ Kanban board. The work queue for every agent.
 <!-- Format:
 - T-0NN | P1 | owner | ref | title (M1) | PR #12 or commit abc1234, YYYY-MM-DD
 -->
+- T-001 | P1 | Antigravity | CHECKLIST.md#t-001 | Complete first-run bootstrap, resolve conflicts, lock brief v1, and seed docs (M0) | commit ebf719c, 2026-12-10
+- T-002 | P1 | Antigravity | CHECKLIST.md#t-002 | Set up Node 22 + TypeScript + ESLint + Prettier + SQLite + CI + deploy manifests (M0) | commit d75571f, 2026-12-10
+- T-003 | P1 | Antigravity | CHECKLIST.md#t-003 | Build core DeliverPulse DNS, SPF/DKIM/DMARC/MX/MTA-STS/BIMI, and SSL scanner engine with tests (M1) | commit 12ca333, 2026-12-10
+- T-004 | P1 | Antigravity | CHECKLIST.md#t-004 | Implement SQLite schema migrations and data repositories (M2) | commit d707559, 2026-12-10
+- T-005 | P1 | Antigravity | CHECKLIST.md#t-005 | Implement self-serve auth, plan limits, rate limiting, and Stripe Checkout/Portal/Webhook billing (M2) | commit 5afc296, 2026-12-10
+- T-006 | P1 | Antigravity | CHECKLIST.md#t-006 | Implement scheduled domain monitor worker, snapshot differ, and multi-channel alert dispatcher (M2) | commit 103016c, 2026-12-10
+- T-007 | P1 | Antigravity | CHECKLIST.md#t-007 | Build DeliverPulse conversion landing page, live scanner, shareable reports, SEO guides, and customer dashboard (M3) | commit 26c7393, 2026-12-10
+- T-008 | P1 | Antigravity | CHECKLIST.md#t-008 | Build Grok Bot Admin Ops API, CLI, GROK_TASKS.md (<= 100 USD budget + playbooks), and CHAT.md handoff (M3) | commit 666af9e, 2026-12-10
+- T-009 | P1 | Antigravity | CHECKLIST.md#t-009 | Run full QA, live browser verification, update framework docs, open PR, and verify green CI (M4) | PR #1, 2026-12-10

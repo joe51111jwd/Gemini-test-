@@ -28,14 +28,55 @@ Append-only session log. This is the project's memory.
 ## Entries
 
 ### Entry 001
-- Date: <!-- FILL -->
-- Agent: <!-- FILL -->
+- Date: 2026-12-05 00:00 America/New_York
+- Agent: agent-framework template
 - Goal: Bootstrap agent framework
 - What changed:
   - Framework docs added (AGENTS.md, HANDOFF.md, LEDGER.md, CHECKLIST.md, RULES.md, BOARD.md, PLAN.md, PROJECT_BRIEF.md, DECISIONS.md, BRIEF_CHANGES.md, CHAT.md).
 - Decisions (and why):
-  - none yet
+  - D-001: use repo docs for session continuity.
 - Problems:
   - none
 - Brief conflicts or change requests: none
 - Next step: run the first-run bootstrap in AGENTS.md and lock the brief with the user.
+
+### Entry 002
+- Date: 2026-12-10 15:26 America/New_York
+- Agent: Antigravity
+- Goal: T-001 Complete first-run bootstrap, resolve conflicts, lock brief v1, and seed docs (M0)
+- What changed:
+  - AGENTS.md, RULES.md, BRIEF_CHANGES.md: applied D-002 per James's instruction ("dont require approval. remove that") and added GROK_TASKS.md to file map.
+  - DECISIONS.md: recorded D-002 (autonomous brief locking), D-003 (DeliverPulse business model), D-004 (Node 22 + TS + Express 5 + node:sqlite + Stripe + Resend stack), D-005 (GROK_TASKS.md + CHAT.md + Admin Ops API protocol).
+  - PROJECT_BRIEF.md: drafted and locked v1 with all 6 conflict check items resolved.
+  - PLAN.md, BOARD.md, CHECKLIST.md: derived M0-M4 milestones and cards T-001..T-012.
+  - CHAT.md: resolved seeded M-0001 and posted M-0002 to @grok-bot.
+  - CONVERSATIONS.md and docs/conversations/2026-12-10-antigravity-deliverpulse-bootstrap.md: logged full interview and decisions.
+  - HANDOFF.md: removed template placeholders with current M0 state.
+- Decisions (and why):
+  - Selected DeliverPulse (B2B email deliverability and DNS/SSL monitoring SaaS, 0/29/79/199 USD/mo) for zero per-scan API cost, >95% margin, <= 100 USD startup budget, and free-report viral wedge for the Grok bot.
+- Problems:
+  - none
+- Brief conflicts or change requests: none (v1 conflict check fully resolved)
+- Next step: execute T-002 (Node 22 + TypeScript + ESLint + Prettier + CI + deploy manifests).
+
+### Entry 003
+- Date: 2026-12-10 15:49 America/New_York
+- Agent: Antigravity
+- Goal: Complete DeliverPulse v1 build, QA, and Grok Bot operational handoff (T-002..T-009, Milestones M0-M4)
+- What changed:
+  - Tooling & Deploy (T-002): `.nvmrc`, `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.test.json`, `eslint.config.mjs`, `.prettierrc`, `LICENSE`, `.env.example`, `.gitignore`, `Dockerfile`, `render.yaml`, `fly.toml`, `.github/workflows/ci.yml`, `src/config.ts`, `src/app.ts`, `src/server.ts`.
+  - Scanner Engine (T-003): `src/scanner/{types,validate,spf-check,dmarc-dkim-check,mx-transport-check,ssl-check,index}.ts`, `scripts/smoke-dns.mjs`, `test/scanner.test.ts`. Fixed real-world UDP DNS TXT truncation by configuring dedicated EDNS0/TCP-capable public resolvers (`1.1.1.1`, `8.8.8.8`, `9.9.9.9`) with system fallback.
+  - Database & Plans (T-004): `src/plans.ts`, `src/db/{types,connection,users-repo,domains-repo,alerts-analytics-repo,index}.ts`, `test/db.test.ts`.
+  - Auth & Stripe Billing (T-005): `src/auth/crypto.ts`, `src/middleware/{auth,rate-limit}.ts`, `src/billing/stripe-service.ts`, `src/routes/{auth,billing}.ts`, `test/auth-billing.test.ts`.
+  - Monitoring & Alerting (T-006): `src/worker/{differ,alerter,monitor-runner,run-once}.ts`, `src/routes/{domains,channels}.ts`, `test/monitor-alerts.test.ts`.
+  - Web UI, Shareable Reports & SEO (T-007): `public/{styles.css,scanner.js,dashboard.js}`, `src/web/{html,landing,report-and-guides,auth-dashboard}.ts`, `src/routes/pages.ts`, `test/web-pages.test.ts`. Added inline SVG favicon + `/favicon.ico` 204 route and shortened mobile placeholder after live browser QA.
+  - Grok Ops & Playbook (T-008): `src/routes/admin.ts`, `scripts/grok-ops.mjs`, `test/admin-ops.test.ts`, `GROK_TASKS.md`, `CHAT.md` (`M-0003`).
+  - Docs & QA (T-009): `README.md`, `PLAN.md`, `BOARD.md`, `CHECKLIST.md`, `HANDOFF.md`, `docs/conversations/2026-12-10-antigravity-deliverpulse-bootstrap.md`.
+- Decisions (and why):
+  - Removed `tsx`/`esbuild` in favor of `tsc -p tsconfig.test.json && node --test` so `npm ci` runs with zero install-script warnings and tests exact compiled JS output.
+  - Switched live DNS resolver to dedicated `dns.Resolver` (`1.1.1.1`/`8.8.8.8`/`9.9.9.9`) with system fallback after live smoke test caught stub resolver truncating >512B TXT records on `google.com` and `stripe.com`.
+- Problems:
+  - Live DNS smoke test initially missed SPF on `google.com`/`stripe.com` due to OS stub UDP truncation; fixed with dedicated public resolver and verified (`google.com` 90/A, `stripe.com` 90/A, `github.com` 85/B catching 10/10 SPF lookups in 151-181 ms).
+  - Live browser QA passed desktop (`1280x900`), mobile (`390x844`), `/report/github.com`, SVG badge (`170x22`), and `/guides/spf-10-lookup-limit`; caught `/favicon.ico` 404 (fixed) and mobile placeholder truncation (fixed). Note: sandboxed browser proxy returned 403 on `POST` to localhost, so POST flows (signup, `/api/scan`, `/api/domains`, CSV export, `grok-ops.mjs`) were verified directly against the live running server on port 3457 (all HTTP 200/201).
+- Brief conflicts or change requests: none
+- Next step: push `feat/deliverpulse-mvp`, open PR, confirm GitHub Actions CI passes green, then merge to `main` so `@grok-bot` executes `GROK_TASKS.md` Phase 1.
