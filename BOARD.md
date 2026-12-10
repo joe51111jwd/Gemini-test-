@@ -29,7 +29,6 @@ Kanban board. The work queue for every agent.
 
 ## Next
 <!-- Ready to start, ordered. Top card is picked first. -->
-- T-002 | P1 | unassigned | CHECKLIST.md#t-002 | Set up Node 22 + TypeScript + ESLint + Prettier + SQLite + CI + deploy manifests (M0)
 - T-003 | P1 | unassigned | CHECKLIST.md#t-003 | Build core DeliverPulse DNS, SPF/DKIM/DMARC/MX/MTA-STS/BIMI, and SSL scanner engine with tests (M1)
 - T-004 | P1 | unassigned | CHECKLIST.md#t-004 | Implement SQLite schema migrations and data repositories (M2)
 - T-005 | P1 | unassigned | CHECKLIST.md#t-005 | Implement self-serve auth, plan limits, rate limiting, and Stripe Checkout/Portal/Webhook billing (M2)
@@ -40,7 +39,7 @@ Kanban board. The work queue for every agent.
 
 ## In Progress
 <!-- One card per agent. -->
-- T-001 | P1 | Antigravity | CHECKLIST.md#t-001 | Complete first-run bootstrap, resolve conflicts, lock brief v1, and seed docs (M0)
+- T-002 | P1 | Antigravity | CHECKLIST.md#t-002 | Set up Node 22 + TypeScript + ESLint + Prettier + SQLite + CI + deploy manifests (M0)
 
 ## Blocked
 <!-- Format:
@@ -52,3 +51,4 @@ Kanban board. The work queue for every agent.
 <!-- Format:
 - T-0NN | P1 | owner | ref | title (M1) | PR #12 or commit abc1234, YYYY-MM-DD
 -->
+- T-001 | P1 | Antigravity | CHECKLIST.md#t-001 | Complete first-run bootstrap, resolve conflicts, lock brief v1, and seed docs (M0) | commit ebf719c, 2026-12-10

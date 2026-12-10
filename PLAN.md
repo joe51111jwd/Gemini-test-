@@ -12,20 +12,20 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
 **Brief version this plan is based on:** 1
 
 ## M0: Foundation and Framework Bootstrap
-- Status: Active
+- Status: Done (2026-12-10)
 - Goal: Complete first-run framework bootstrap, lock brief v1, pin Node 22 + TypeScript + ESLint + Prettier + SQLite + CI tooling, and deliver a passing skeleton with deployment manifests.
 - Brief criteria covered: SC-1
 - Scope:
   - First-run bootstrap (`PROJECT_BRIEF.md`, `PLAN.md`, `BOARD.md`, `CHECKLIST.md`, `DECISIONS.md`, `CHAT.md`, `CONVERSATIONS.md`, `docs/conversations/`).
   - Node 22 + TypeScript strict project config, Express 5 app skeleton, `/api/health`, ESLint + Prettier, `node:test`, `.env.example`, `.gitignore`, `Dockerfile`, `render.yaml`, `fly.toml`, `.github/workflows/ci.yml`.
 - Exit criteria:
-  - [ ] Brief v1 locked with conflict check resolved
-  - [ ] `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` all pass locally
-  - [ ] `/api/health` responds `200 OK` end-to-end
+  - [x] Brief v1 locked with conflict check resolved
+  - [x] `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` all pass locally
+  - [x] `/api/health` responds `200 OK` end-to-end
 - Risks and dependencies: Node 22 `node:sqlite` requires Node >= 22.13 (pinned in `.nvmrc`, `package.json`, `Dockerfile`, and `ci.yml`).
 
 ## M1: Core Deliverability, DNS Auth, and SSL Scanner Engine
-- Status: Not started
+- Status: Active
 - Goal: Build an accurate, SSRF-safe, zero-external-API-cost scanner analyzing SPF (with recursive 10-lookup count), DMARC, DKIM, MX, MTA-STS, BIMI, and SSL expiry, with deterministic scoring and copy-paste DNS fix generation.
 - Brief criteria covered: SC-2
 - Scope:

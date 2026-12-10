@@ -45,20 +45,20 @@ Done once, early. Fill what applies.
 - [x] `PLAN.md` and `BOARD.md` seeded from the brief
 - [ ] `main` is protected: PR required, CI must pass (Pending repo admin or Grok bot setting branch protection on GitHub; currently 404 unprotected)
 - [x] Labels exist: `skip-ledger`, `brief-change-approved` (verified via `gh label list`)
-- [ ] `.gitignore` covers deps, build output, env files, OS and editor junk
-- [ ] `.env.example` lists every env var by name with no real values
-- [ ] `README.md` explains what it is, how to install, run, test, deploy
-- [ ] `LICENSE` chosen (or marked private)
+- [x] `.gitignore` covers deps, build output, env files, OS and editor junk
+- [x] `.env.example` lists every env var by name with no real values
+- [ ] `README.md` explains what it is, how to install, run, test, deploy (updated in T-009)
+- [x] `LICENSE` chosen (MIT)
 
 **Tooling**
-- [ ] Package manager and runtime version pinned (`.nvmrc`, lockfile committed)
-- [ ] Linter and formatter configured, with one command to run both
-- [ ] Test runner configured, with at least one passing test
-- [ ] Type checking on, if the language supports it
-- [ ] CI runs lint, tests, and build on every PR
-- [ ] `agent-docs-check` workflow is passing
-- [ ] Secrets live in the host's secret store, not in the repo
-- [ ] `HANDOFF.md` key facts filled in (commands, env var names, URLs)
+- [x] Package manager and runtime version pinned (`.nvmrc`, `package-lock.json` committed)
+- [x] Linter and formatter configured, with one command to run both (`npm run check`)
+- [x] Test runner configured, with at least one passing test (`npm test`)
+- [x] Type checking on (`tsc --noEmit` strict mode)
+- [x] CI runs lint, tests, and build on every PR (`.github/workflows/ci.yml`)
+- [ ] `agent-docs-check` workflow is passing (verified when PR opens in T-009)
+- [x] Secrets live in the host's secret store, not in the repo (`render.yaml`, `.env.example`)
+- [x] `HANDOFF.md` key facts filled in (commands, env var names, URLs)
 
 ## 2. Per-task loop
 Copy this under "Task checklists" for each board card, or follow it in your head and tick the card's items.
@@ -118,10 +118,10 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-005 Resolve `CHAT.md` `M-0001` and log initial conversation entry in `docs/conversations/` + `CONVERSATIONS.md`
 
 ### T-002: Set up Node 22 + TypeScript + ESLint + Prettier + SQLite + CI + deploy manifests (milestone M0)
-- [ ] C-006 Pin `.nvmrc` (`22`), `package.json`, `tsconfig.json`, and lockfile
-- [ ] C-007 Configure ESLint, Prettier, `npm run check`, and `node:test`
-- [ ] C-008 Add `.env.example`, `.gitignore`, `LICENSE`, `Dockerfile`, `render.yaml`, `fly.toml`, and `.github/workflows/ci.yml`
-- [ ] C-009 Implement app skeleton + `/api/health` + passing health test
+- [x] C-006 Pin `.nvmrc` (`22`), `package.json`, `tsconfig.json`, and lockfile
+- [x] C-007 Configure ESLint, Prettier, `npm run check`, and `node:test`
+- [x] C-008 Add `.env.example`, `.gitignore`, `LICENSE`, `Dockerfile`, `render.yaml`, `fly.toml`, and `.github/workflows/ci.yml`
+- [x] C-009 Implement app skeleton + `/api/health` + passing health test
 
 ### T-003: Build core DeliverPulse DNS, SPF/DKIM/DMARC/MX/MTA-STS/BIMI, and SSL scanner engine with tests (milestone M1)
 - [ ] C-010 Implement strict FQDN validation and SSRF/private-IP guard
