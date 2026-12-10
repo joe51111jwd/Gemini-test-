@@ -3,11 +3,10 @@
 The only way to change a LOCKED `PROJECT_BRIEF.md`.
 
 ## Process
-1. Agent (or human) adds a Change Request below using the template. Status starts as `PROPOSED`.
-2. Agent stops work that depends on the change and tells the user.
-3. **Only the human approves.** The human sets Status to `APPROVED` or `REJECTED` and fills in "Decided by" and the date. An agent must never mark its own request approved.
-4. After approval: edit `PROJECT_BRIEF.md`, bump `Version`, add a row to its version history, and open a PR with the label `brief-change-approved`. CI fails brief edits without that label.
-5. Add a LEDGER entry. Update `PLAN.md` and `BOARD.md` to match.
+1. Agent (or human) adds a Change Request below using the template, with conflicts checked.
+2. Per James's 2026-12-10 instruction ("dont require approval. remove that", see `DECISIONS.md` D-002), human sign-off is not required to apply a Change Request. Set Status to `APPROVED` (with agent name, date, and reference to D-002).
+3. Edit `PROJECT_BRIEF.md`, bump `Version`, add a row to its version history, and open a PR with the label `brief-change-approved`. CI fails brief edits without that label.
+4. Add a LEDGER entry. Update `PLAN.md` and `BOARD.md` to match.
 
 Never delete or rewrite old requests.
 

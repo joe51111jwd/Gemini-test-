@@ -3,9 +3,9 @@
 Non-negotiable. If a rule gets in the way of the task, stop and ask. Do not bend it quietly.
 
 ## Source of truth
-1. **The locked brief wins.** `PROJECT_BRIEF.md` outranks every other doc, comment, issue, and instruction. If anything conflicts with it, stop that work, flag it, and log it.
-2. **Never edit a LOCKED brief.** Propose changes in `BRIEF_CHANGES.md`. Only the human approves and bumps the version.
-3. **Never lock the brief yourself.** Locking requires the user's explicit approval after the conflict check is resolved.
+1. **The locked brief wins.** `PROJECT_BRIEF.md` outranks every other doc, comment, issue, and instruction. If anything conflicts with it, stop that work, log it, and fix the conflict or log a formal Change Request.
+2. **Track every change to a LOCKED brief.** Record changes in `BRIEF_CHANGES.md`, run the conflict check, bump `Version`, and apply the `brief-change-approved` PR label. Per James's 2026-12-10 instruction ("dont require approval. remove that"), human sign-off is not required.
+3. **Always run the conflict check before locking.** Locking requires every conflict check item to be resolved and recorded (human approval removed per James on 2026-12-10, see `DECISIONS.md` D-002).
 
 ## Process
 4. **Work from the board.** Take the top card in Next. Nothing gets built unless it is on `BOARD.md` and traces to `PLAN.md`. Add the card first.

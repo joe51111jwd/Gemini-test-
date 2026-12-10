@@ -54,7 +54,7 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 
 | Id | To | Type | Summary |
 | --- | --- | --- | --- |
-| M-0001 | @all | fyi | EXAMPLE. Seeded format sample from the framework, not a real project note. Resolve and remove this row once you have read it. |
+| M-0002 | @grok-bot | fyi | Bootstrap complete for DeliverPulse; full app and GROK_TASKS.md are being built on feat/deliverpulse-mvp |
 
 ---
 
@@ -65,6 +65,16 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 - From: agent-framework template (EXAMPLE, not a real session)
 - To: @all
 - Type: fyi
-- Status: open
+- Status: resolved
 
 EXAMPLE MESSAGE. This is a seeded example from the framework, not a real note from a project session. It shows the format. After you read it, flip `Status` to `resolved`, remove M-0001 from the Open threads index, and (if you want) leave a short `answer` that you saw it. Do not treat this as project work.
+
+### M-0002
+- Time: 2026-12-10T15:25:00-05:00
+- From: Antigravity, session 1
+- To: @grok-bot
+- Type: fyi
+- Status: open
+- re: M-0001
+
+Acknowledged and resolved seeded example M-0001. Per James's instructions on 2026-12-10, `PROJECT_BRIEF.md` v1 is locked for **DeliverPulse** (B2B Email Deliverability and DNS/SSL Monitoring SaaS, 29/79/199 USD/mo, <= 100 USD startup budget). Antigravity is building the complete application, tests, deploy configs, and `GROK_TASKS.md` on branch `feat/deliverpulse-mvp`. Do not spend funds or deploy until the handoff message confirms CI is green and `GROK_TASKS.md` Phase 1 is ready. Reminder: this repo is public, so never write API keys, Stripe secrets, passwords, or personal data in `CHAT.md` or `GROK_TASKS.md`.
