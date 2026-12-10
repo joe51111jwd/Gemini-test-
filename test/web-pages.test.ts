@@ -1,0 +1,105 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import type { AddressInfo } from 'node:net';
+import { loadConfig } from '../src/config.js';
+import { createApp } from '../src/app.js';
+import type { ScannerResolvers } from '../src/scanner/types.js';
+
+const MOCK_RESOLVERS: ScannerResolvers = {
+  async resolveTxt(host) {
+    if (host === 'acme.com') return ['v=spf1 include:_spf.google.com -all'];
+    if (host === '_spf.google.com') return ['v=spf1 ip4:209.85.128.0/17 ~all'];
+    if (host === '_dmarc.acme.com') return ['v=DMARC1; p=reject; rua=mailto:dmarc@acme.com'];
+    return [];
+  },
+  async resolveMx() {
+    return [{ priority: 10, exchange: 'smtp.google.com' }];
+  },
+  async resolveAddresses() {
+    return ['93.184.216.34'];
+  },
+  async inspectTls() {
+    return { reachable: true, authorized: true, issuer: "Let's Encrypt", daysRemaining: 75 };
+  },
+  async fetchText() {
+    return { ok: false, status: 404, text: '' };
+  },
+};
+
+describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth redirects', () => {
+  it('renders landing, report, SVG badge, guides, robots, sitemap, and auth-gated dashboard', async () => {
+    const config = loadConfig({
+      NODE_ENV: 'test',
+      PORT: '0',
+      DATABASE_PATH: ':memory:',
+      SESSION_SECRET: 'test-session-secret-0123456789abcdef',
+      BASE_URL: 'https://deliverpulse.example',
+      ENABLE_MONITOR_WORKER: 'false',
+    });
+
+    const instance = createApp(config, { scannerResolvers: MOCK_RESOLVERS });
+    const server = instance.app.listen(0);
+    try {
+      const { port } = server.address() as AddressInfo;
+      const base = `http://127.0.0.1:${port}`;
+
+      // Landing page + size budget (< 150 KB constraint)
+      const homeRes = await fetch(`${base}/`);
+      assert.equal(homeRes.status, 200);
+      const homeHtml = await homeRes.text();
+      assert.ok(homeHtml.includes('DeliverPulse'));
+      assert.ok(homeHtml.includes('application/ld+json'));
+      assert.ok(homeHtml.includes('$29') && homeHtml.includes('$79') && homeHtml.includes('$199'));
+      assert.ok(Buffer.byteLength(homeHtml, 'utf8') < 150_000);
+
+      // Shareable report + invalid host rejection
+      const reportRes = await fetch(`${base}/report/acme.com`);
+      assert.equal(reportRes.status, 200);
+      const reportHtml = await reportRes.text();
+      assert.ok(reportHtml.includes('acme.com Email Deliverability Report'));
+      assert.ok(reportHtml.includes('/api/badge/acme.com.svg'));
+
+      const badReport = await fetch(`${base}/report/localhost`);
+      assert.equal(badReport.status, 400);
+
+      // SVG status badge
+      const badgeRes = await fetch(`${base}/api/badge/acme.com.svg`);
+      assert.equal(badgeRes.status, 200);
+      assert.ok(badgeRes.headers.get('content-type')?.includes('image/svg+xml'));
+      const svg = await badgeRes.text();
+      assert.ok(svg.includes('<svg') && svg.includes('DeliverPulse'));
+
+      // SEO guides + robots + sitemap
+      for (const slug of ['spf-10-lookup-limit', 'dmarc-setup', 'dkim-verification']) {
+        const gRes = await fetch(`${base}/guides/${slug}`);
+        assert.equal(gRes.status, 200);
+      }
+      assert.equal((await fetch(`${base}/guides/does-not-exist`)).status, 404);
+
+      const robots = await (await fetch(`${base}/robots.txt`)).text();
+      assert.ok(robots.includes('Sitemap: https://deliverpulse.example/sitemap.xml'));
+      const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+      assert.ok(sitemap.includes('/guides/spf-10-lookup-limit'));
+
+      // Dashboard redirects when unauthenticated, renders after signup
+      const unauthDash = await fetch(`${base}/dashboard`, { redirect: 'manual' });
+      assert.equal(unauthDash.status, 302);
+      assert.ok(unauthDash.headers.get('location')?.startsWith('/login'));
+
+      const signup = await fetch(`${base}/api/auth/signup`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: 'ui@acme.com', password: 'StrongPassword123!' }),
+      });
+      const cookie = signup.headers.get('set-cookie')?.split(';')[0] ?? '';
+      const authedDash = await fetch(`${base}/dashboard`, { headers: { cookie } });
+      assert.equal(authedDash.status, 200);
+      const dashHtml = await authedDash.text();
+      assert.ok(dashHtml.includes('Monitoring Workspace'));
+      assert.ok(dashHtml.includes('ui@acme.com'));
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+      instance.close();
+    }
+  });
+});

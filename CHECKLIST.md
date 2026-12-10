@@ -148,10 +148,10 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-025 Pass monitor diffing, alerting, and error-handling tests
 
 ### T-007: Build DeliverPulse conversion landing page, live scanner, shareable reports, SEO guides, and customer dashboard (milestone M3)
-- [ ] C-026 Build design system (`public/styles.css`) following editorial engineering aesthetics with zero cliché tropes
-- [ ] C-027 Build landing page `/`, interactive instant scanner, copy-paste fixes, transparent pricing, and JSON-LD
-- [ ] C-028 Build permanent shareable `/report/:domain`, `/api/badge/:domain.svg`, `/robots.txt`, `/sitemap.xml`, and 3 SEO guides
-- [ ] C-029 Build `/signup`, `/login`, and authenticated `/dashboard` (domains, bulk CSV, diffs, alerts, export, API keys, Stripe billing)
+- [x] C-026 Build design system (`public/styles.css`) following editorial engineering aesthetics with zero cliché tropes
+- [x] C-027 Build landing page `/`, interactive instant scanner, copy-paste fixes, transparent pricing, and JSON-LD
+- [x] C-028 Build permanent shareable `/report/:domain`, `/api/badge/:domain.svg`, `/robots.txt`, `/sitemap.xml`, and 3 SEO guides
+- [x] C-029 Build `/signup`, `/login`, and authenticated `/dashboard` (domains, bulk CSV, diffs, alerts, export, API keys, Stripe billing)
 
 ### T-008: Build Grok Bot Admin Ops API, CLI, GROK_TASKS.md (<= 100 USD budget + playbooks), and CHAT.md handoff (milestone M3)
 - [ ] C-030 Implement `ADMIN_API_KEY`-protected `/api/admin/metrics`, `/api/admin/audit-batch`, `/api/admin/run-monitors`
