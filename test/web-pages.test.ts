@@ -50,7 +50,9 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       assert.ok(homeHtml.includes('DeliverPulse'));
       assert.ok(homeHtml.includes('application/ld+json'));
       assert.ok(homeHtml.includes('$29') && homeHtml.includes('$79') && homeHtml.includes('$199'));
+      assert.ok(homeHtml.includes('rel="icon"'));
       assert.ok(Buffer.byteLength(homeHtml, 'utf8') < 150_000);
+      assert.equal((await fetch(`${base}/favicon.ico`)).status, 204);
 
       // Shareable report + invalid host rejection
       const reportRes = await fetch(`${base}/report/acme.com`);

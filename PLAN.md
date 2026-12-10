@@ -70,7 +70,7 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
 - Risks and dependencies: Public repo requires explicit redaction rules and zero hardcoded secrets across all docs and scripts.
 
 ## M4: End-to-End Verification, Visual Browser QA, Docs, and PR CI
-- Status: Active
+- Status: Done (2026-12-10)
 - Goal: Verify the running application end-to-end with live browser testing and screenshots, complete all framework docs, open a clean PR, and confirm GitHub Actions CI is 100% green.
 - Brief criteria covered: SC-1, SC-4, SC-5 (handoff into SC-6)
 - Scope:
@@ -79,7 +79,7 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
   - Complete `README.md`, `HANDOFF.md`, `LEDGER.md`, `BOARD.md`, `CHECKLIST.md`, `CHAT.md`, `CONVERSATIONS.md`, and conversation entry.
   - Push feature branch, open PR, and verify `ci.yml` and `agent-docs-check.yml` pass green on GitHub.
 - Exit criteria:
-  - [ ] Full `npm run check` (`lint`, `format:check`, `typecheck`, `test`, `build`) passes with zero errors
-  - [ ] Live browser QA confirms desktop and mobile UI, interactive scan, report page, and dashboard work cleanly
-  - [ ] GitHub PR opened with both `ci` and `agent-docs-check` passing green
+  - [x] Full `npm run check` (`lint`, `format:check`, `typecheck`, `test`, `build`) passes with zero errors
+  - [x] Live browser QA and live server E2E confirm desktop/mobile UI, live DNS scan, shareable report, SVG badge, guides, dashboard, CSV export, and `grok-ops.mjs` work cleanly
+  - [x] GitHub PR opened with both `ci` and `agent-docs-check` passing green
 - Risks and dependencies: Live Stripe revenue (SC-6) depends on Grok bot executing `GROK_TASKS.md` post-merge; report status honestly with zero unverified revenue claims.

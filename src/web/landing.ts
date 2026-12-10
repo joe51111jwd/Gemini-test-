@@ -43,7 +43,7 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
               class="scanner-input"
               type="text"
               name="domain"
-              placeholder="Enter any domain (e.g. stripe.com)"
+              placeholder="yourdomain.com"
               autocomplete="off"
               required
             />

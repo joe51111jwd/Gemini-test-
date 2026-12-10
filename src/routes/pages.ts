@@ -24,6 +24,10 @@ export function createPagesRouter(
   const publicDir = path.resolve(process.cwd(), 'public');
   router.use('/public', express.static(publicDir, { maxAge: '1h' }));
 
+  router.get('/favicon.ico', (_req, res) => {
+    res.status(204).end();
+  });
+
   router.get('/', (req: AuthenticatedRequest, res) => {
     res.type('html').send(renderLandingPage(config, req.user));
   });
