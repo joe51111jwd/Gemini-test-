@@ -131,9 +131,9 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-014 Pass unit tests (happy, warning, failure, SSRF, timeout) and live scan of real domains
 
 ### T-004: Implement SQLite schema migrations and data repositories (milestone M2)
-- [ ] C-015 Implement `node:sqlite` connection manager (WAL mode, foreign keys) and versioned migrations
-- [ ] C-016 Implement typed repositories for users, sessions, domains, scan snapshots, alert channels, alert events, and analytics events
-- [ ] C-017 Pass repository unit tests on isolated temp/memory SQLite databases
+- [x] C-015 Implement `node:sqlite` connection manager (WAL mode, foreign keys) and versioned migrations
+- [x] C-016 Implement typed repositories for users, sessions, domains, scan snapshots, alert channels, alert events, and analytics events
+- [x] C-017 Pass repository unit tests on isolated temp/memory SQLite databases
 
 ### T-005: Implement self-serve auth, plan limits, rate limiting, and Stripe Checkout/Portal/Webhook billing (milestone M2)
 - [ ] C-018 Implement scrypt password hashing, HMAC HttpOnly cookie sessions, and Growth/Agency API keys
