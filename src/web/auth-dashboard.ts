@@ -55,7 +55,7 @@ export function renderAuthPage(
   const body = `
     <section class="container">
       <div class="auth-wrap panel">
-        <h1 style="font-family:var(--font-serif);margin:0 0 8px;font-size:1.75rem">${esc(title)}</h1>
+        <h1 style="font-weight:500;letter-spacing:-0.028em;margin:0 0 8px;font-size:1.75rem">${esc(title)}</h1>
         <p class="muted" style="margin:0 0 18px;font-size:0.94rem">${esc(subtitle)}</p>
         ${planBanner}
         ${domainBanner}
@@ -98,7 +98,7 @@ export function renderDashboardPage(user: UserRecord, config: AppConfig, notice?
     <section class="container" id="dashboard-root">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:28px">
         <div>
-          <h1 style="font-family:var(--font-serif);margin:0 0 4px;font-size:1.9rem">Monitoring Workspace</h1>
+          <h1 style="font-weight:500;letter-spacing:-0.028em;margin:0 0 4px;font-size:1.9rem">Monitoring Workspace</h1>
           <div class="muted" style="font-size:0.9rem">
             Signed in as <strong class="mono">${esc(user.email)}</strong> |
             Plan: <strong id="plan-badge">${esc(plan.name)}</strong> |

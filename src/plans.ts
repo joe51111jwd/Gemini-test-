@@ -5,6 +5,7 @@ export interface PlanDefinition {
   name: string;
   monthlyUsd: number;
   maxDomains: number;
+  perDomainLabel: string;
   checkIntervalMinutes: number;
   checkIntervalLabel: string;
   maxAlertChannels: number;
@@ -20,6 +21,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: 'Free',
     monthlyUsd: 0,
     maxDomains: 1,
+    perDomainLabel: 'Free for 1 domain',
     checkIntervalMinutes: 10080, // 7 days
     checkIntervalLabel: 'Weekly checks',
     maxAlertChannels: 1,
@@ -27,11 +29,10 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     bulkCsvImport: false,
     tagline: 'Instant DNS audits plus weekly monitoring for 1 domain.',
     features: [
-      'Unlimited on-demand public DNS and SSL scans',
-      '1 continuously monitored domain',
-      'Weekly SPF, DMARC, DKIM, MX, and SSL checks',
-      'Copy-paste DNS fix records and shareable report link',
-      '1 email alert channel',
+      'Unlimited public DNS, DNSBL & SSL audits',
+      '1 continuously monitored domain (weekly)',
+      'Copy-paste DNS fixes & shareable report link',
+      '1 email drift alert channel',
     ],
   },
   starter: {
@@ -39,6 +40,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: 'Starter',
     monthlyUsd: 29,
     maxDomains: 10,
+    perDomainLabel: '$2.90 / domain',
     checkIntervalMinutes: 1440, // 24 hours
     checkIntervalLabel: 'Daily checks',
     maxAlertChannels: 5,
@@ -46,10 +48,9 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     bulkCsvImport: false,
     tagline: 'For SaaS teams protecting transactional and outbound domains.',
     features: [
-      'Up to 10 monitored domains',
-      'Daily automated checks + instant drift alerts',
-      'Email, Slack, Discord, and HMAC webhook alerts',
-      'Full snapshot diff history and JSON/CSV audit export',
+      'Up to 10 monitored domains (daily)',
+      'Email, Slack, Discord & HMAC webhooks',
+      'Snapshot diff history & JSON/CSV export',
       'Custom DKIM selector tracking',
     ],
   },
@@ -58,6 +59,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: 'Growth',
     monthlyUsd: 79,
     maxDomains: 50,
+    perDomainLabel: '$1.58 / domain',
     checkIntervalMinutes: 60, // 1 hour
     checkIntervalLabel: 'Hourly checks',
     maxAlertChannels: 15,
@@ -65,11 +67,10 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     bulkCsvImport: true,
     tagline: 'For scaling revenue ops and multi-brand email teams.',
     features: [
-      'Up to 50 monitored domains',
-      'Hourly automated checks + instant drift alerts',
-      'Bulk CSV domain import',
-      'REST API key access for CI/CD and ops tooling',
-      'Up to 15 alert channels across teams',
+      'Up to 50 monitored domains (hourly)',
+      'Bulk CSV import & custom DKIM selectors',
+      'REST API keys for CI/CD & ops scripts',
+      'Up to 15 Slack, Discord & webhook channels',
     ],
   },
   agency: {
@@ -77,6 +78,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: 'Agency',
     monthlyUsd: 199,
     maxDomains: 250,
+    perDomainLabel: '$0.80 / domain',
     checkIntervalMinutes: 15, // 15 min
     checkIntervalLabel: '15-min checks',
     maxAlertChannels: 50,
@@ -84,11 +86,10 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     bulkCsvImport: true,
     tagline: 'For outbound agencies, deliverability consultants, and MSPs.',
     features: [
-      'Up to 250 monitored client domains',
-      '15-minute high-frequency drift monitoring',
-      'Bulk CSV import and shareable client audit reports',
-      'Embeddable live SVG health badges + REST API keys',
-      'Up to 50 team and client webhook/Slack/Discord channels',
+      'Up to 250 client domains (15-min checks)',
+      'Bulk CSV import & printable client PDFs',
+      'Live SVG badges & REST API keys',
+      'Up to 50 client/team alert channels',
     ],
   },
 };

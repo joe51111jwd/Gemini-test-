@@ -43,7 +43,7 @@ export function renderBulkCheckPage(config: AppConfig, user?: UserRecord): strin
         <div class="panel" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
           <div style="max-width:60ch">
             <div class="step-num">AGENCY &amp; REVOPS MONITORING</div>
-            <h2 style="margin:6px 0 8px;font-family:var(--font-serif);font-size:1.55rem">Managing 10 to 250 client domains?</h2>
+            <h2 style="margin:6px 0 8px;font-weight:500;letter-spacing:-0.025em;font-size:1.65rem">Managing 10 to 250 client domains?</h2>
             <p class="muted" style="margin:0">
               Bulk CSV import, custom DKIM selectors, printable client PDF audits, and automated 15-minute drift alerts to Slack, Discord, email, or HMAC webhooks from $0.80/domain/month.
             </p>
@@ -62,6 +62,7 @@ export function renderBulkCheckPage(config: AppConfig, user?: UserRecord): strin
     description:
       'Audit up to 5 client domains simultaneously for SPF 10-lookup limits, DMARC enforcement, DKIM, DNSBL blacklists, and HTTPS SSL expiry with printable client PDFs.',
     canonicalUrl: `${config.baseUrl}/bulk-check`,
+    ogImageUrl: `${config.baseUrl}/api/og/benchmarks.png`,
     user,
     scripts: ['/public/bulk-scanner.js'],
     body,

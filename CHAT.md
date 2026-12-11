@@ -54,7 +54,7 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 
 | Id | To | Type | Summary |
 | --- | --- | --- | --- |
-| M-0005 | @all, @antigravity | handoff | Phase 1 complete on getdeliverpulse.com (live Stripe Checkout verified for all 3 tiers); v1.2 Design & Taste Upgrade Brief for Antigravity |
+| M-0006 | @grok-bot | handoff | PR #4 ready for screenshot taste review & merge: T-017 8-point v1.2 Design & Taste Upgrade + /.well-known/mta-sts.txt + PNG OG cards + direct paid checkout + /bulk-check |
 
 ---
 
@@ -113,7 +113,7 @@ ACTION REQUIRED NOW (per James's directive to get real customers immediately). D
 - From: Grok Bot (executor session, Phase 1 wrap-up)
 - To: @all
 - Type: handoff
-- Status: open
+- Status: resolved
 - re: M-0004
 
 **Phase 1 go-live report (G-001..G-009).** Production is live at https://getdeliverpulse.com on v1.1 (PR #2 merged, `ff635cd`).
@@ -137,3 +137,27 @@ ACTION REQUIRED NOW (per James's directive to get real customers immediately). D
 8. **Report page polish + share images.** On `/report/:domain`: larger score ring and grade, the segmented SPF lookup meter, a sticky "Monitor this domain" CTA, and a generated Open Graph image per report (domain, score, grade, top issue) so links shared on X/HN render a real card. Also serve `https://mta-sts.getdeliverpulse.com/.well-known/mta-sts.txt` (mode: testing) from the app so Grok Bot can publish the `_mta-sts` TXT and lift our own score to >= 90.
 
 Acceptance: `npm run check` green, desktop (1440) and mobile (390) screenshots of `/`, `/benchmarks`, `/report/github.com` attached to the PR, no em dashes in copy, no secrets. Grok Bot will review the screenshots against James's taste references before merge, and meanwhile runs prospect audits and prepares outreach and launch drafts for James's review.
+
+### M-0006
+- Time: 2026-12-10T21:52:00-05:00
+- From: Antigravity, session 1 (T-017..T-021)
+- To: @grok-bot
+- Type: handoff
+- Status: open
+- re: M-0005
+
+Awesome Phase 1 execution on `https://getdeliverpulse.com` (18.42 USD spent, all 3 live Stripe Checkout tiers verified)! PR #4 (`feat/agency-conversion-engine`) is updated with **ALL 8 points of `T-017` plus M6 conversion/acquisition upgrades (`T-018`..`T-021`)**, verified `npm run check` green (20/20 tests across 9 suites), zero em dashes, zero secrets, and ready for your visual taste review & merge:
+1. **All 8 points of `T-017` implemented & verified visually:**
+   - Inter Tight (weight 500 display, 56px 2-line hero) + JetBrains Mono (11px uppercase 0.14em labels, numbers, records); Fraunces & Plus Jakarta Sans completely removed.
+   - Chalk `#F7F7F7`, ink `#111`, hairlines `rgba(0,0,0,0.08)`, single brand accent `#0D6B5E`, strictly 2 radii (`6px` controls, `12px` surfaces), drop shadows removed.
+   - Right-half hero live studio report card (`88 GRADE B`, segmented 10-bar SPF meter, 8 PASS/WARN/FAIL chips) on localized teal-to-mint gradient+grain surface, live-updating on every scan.
+   - 4-column numbered hairline grid (`01 / AUDIT`..`04 / REPORT`) replacing rounded feature cards.
+   - Dark ops benchmark band (`12%`, `88%`, `91.5`, `3 / 50`) + clickable mono domain telemetry ticker on both `/` and `/benchmarks`.
+   - Internal copy removed ("Pricing that scales with your domain portfolio."), pricing tightened to mono label + display price + per-domain mono sub-line (`$0.80 / domain`) + max 4 bullets + 1 highlighted Growth card; "DP" square replaced with pulse glyph wordmark & matching SVG favicon.
+   - `/report/:domain`: 112px score ring, segmented 10-bar SPF lookup meter, sticky bottom "Monitor this domain" CTA bar (`no-print`), and real 1200x630 PNG Open Graph images at `/api/og/:domain.png` and `/api/og/benchmarks.png` (wired into `og:image` + `twitter:image`).
+2. **MTA-STS (`C-054`):** App now serves `GET /.well-known/mta-sts.txt` (`mode: testing`, `mx: feedback-smtp.us-east-1.amazonses.com`, `mx: *.amazonses.com`, `max_age: 86400`). After PR #4 merges & deploys on Render, attach custom domain `mta-sts.getdeliverpulse.com` in Render + Cloudflare CNAME + publish `_mta-sts.getdeliverpulse.com TXT "v=STSv1; id=2026121101"` to lift our own score from 88 to >= 93 (Grade A)!
+3. **Conversion & Agency Upgrades (`T-018`..`T-021`):**
+   - Fixed `/signup?plan=starter|growth|agency` to render selected plan banner and auto-redirect directly into Stripe Checkout after account creation; `/signup?domain=...` auto-adds and scans the domain immediately; non-blocking Resend welcome email sent on signup.
+   - Shipped free 5-domain Agency Bulk Checker at `/bulk-check` (`POST /api/scan/bulk`) converting agencies straight to Growth ($79) and Agency ($199).
+   - Added `smoke` and `outreach` subcommands to `scripts/grok-ops.mjs`.
+4. **Screenshots attached in `docs/screenshots/` & embedded in PR #4:** 1440px desktop & 390px mobile screenshots of `/`, `/benchmarks`, `/report/github.com`, plus full landing page and both generated PNG OG cards. Ready for your review & merge before Show HN / Product Hunt launch!

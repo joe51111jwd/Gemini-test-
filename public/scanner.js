@@ -3,6 +3,7 @@
   const input = document.getElementById('scanner-domain-input');
   const submitBtn = document.getElementById('scanner-submit-btn');
   const mount = document.getElementById('scan-results-mount');
+  const heroCard = document.getElementById('hero-studio-card');
 
   function esc(str) {
     return String(str ?? '')
@@ -10,6 +11,111 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function renderScoreRing(score, grade, size) {
+    const clamped = Math.max(0, Math.min(100, Math.round(score)));
+    const r = 42;
+    const circ = 2 * Math.PI * r;
+    const offset = circ * (1 - clamped / 100);
+    const strokeW = size >= 104 ? 6.5 : 7;
+    return `<div class="score-ring" style="width:${size}px;height:${size}px">
+      <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+        <circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="${strokeW}" />
+        <circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--accent)" stroke-width="${strokeW}" stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" transform="rotate(-90 50 50)" />
+      </svg>
+      <div class="score-ring-inner">
+        <span class="score-ring-num" style="font-size:${size >= 104 ? '1.85rem' : '1.45rem'}">${esc(clamped)}</span>
+        <span class="score-ring-grade">GRADE ${esc(grade)}</span>
+      </div>
+    </div>`;
+  }
+
+  function renderSpfMeter(lookups) {
+    const safe = Math.max(0, Math.round(lookups));
+    const tone = safe > 10 ? 'fail' : safe >= 9 ? 'warn' : 'pass';
+    const statusText =
+      safe > 10
+        ? 'PERMERROR (>10)'
+        : safe >= 9
+          ? 'CLIFF WARNING'
+          : safe === 0
+            ? 'NO LOOKUPS'
+            : 'WITHIN LIMIT';
+    let segs = '';
+    for (let i = 0; i < 10; i++) {
+      segs += `<span class="${i < Math.min(safe, 10) ? `spf-seg filled ${tone}` : 'spf-seg'}"></span>`;
+    }
+    return `<div class="spf-meter">
+      <div class="spf-meter-head">
+        <span class="mono-label">SPF RECURSIVE LOOKUPS</span>
+        <span class="spf-meter-val ${tone}">${esc(safe)} / 10 · ${esc(statusText)}</span>
+      </div>
+      <div class="spf-meter-bars">${segs}</div>
+    </div>`;
+  }
+
+  function shortLabel(key) {
+    const map = {
+      spf: 'SPF',
+      dmarc: 'DMARC',
+      dkim: 'DKIM',
+      mx: 'MX',
+      mta_sts: 'MTA-STS',
+      bimi: 'BIMI',
+      dnsbl: 'DNSBL',
+      ssl: 'SSL',
+    };
+    return map[key] || key.toUpperCase();
+  }
+
+  function shortDetail(check) {
+    const d = check.details || {};
+    if (check.key === 'spf') return `${typeof d.dnsLookups === 'number' ? d.dnsLookups : 0}/10`;
+    if (check.key === 'dmarc') return d.policy ? `p=${d.policy}` : 'missing';
+    if (check.key === 'dkim')
+      return Array.isArray(d.foundSelectors) && d.foundSelectors[0] ? d.foundSelectors[0] : 'none';
+    if (check.key === 'mx') return d.provider ? String(d.provider).slice(0, 14) : 'none';
+    if (check.key === 'ssl')
+      return typeof d.daysRemaining === 'number' ? `${d.daysRemaining}d` : 'n/a';
+    if (check.key === 'dnsbl') return check.status === 'pass' ? 'clean' : 'listed';
+    return check.status === 'pass' ? 'active' : 'missing';
+  }
+
+  function updateHeroStudioCard(data) {
+    if (!heroCard) return;
+    const r = data.report;
+    const spf = r.checks.find((c) => c.key === 'spf');
+    const spfLookups = typeof spf?.details?.dnsLookups === 'number' ? spf.details.dnsLookups : 0;
+    const passing = r.checks.filter((c) => c.status === 'pass').length;
+    const rowsHtml = r.checks
+      .map(
+        (c) => `
+        <div class="studio-check-item">
+          <span class="studio-check-name">${esc(shortLabel(c.key))}</span>
+          <span class="studio-check-detail">${esc(shortDetail(c))}</span>
+          <span class="status-tag status-${esc(c.status)}">${esc(c.status)}</span>
+        </div>
+      `,
+      )
+      .join('');
+
+    heroCard.innerHTML = `
+      <div class="studio-card-head">
+        <div>
+          <div class="mono-label">LIVE AUDIT · ${esc(r.durationMs)} MS</div>
+          <div class="studio-domain-title">${esc(r.domain)}</div>
+          <div class="muted" style="font-size:0.82rem">${esc(r.mailProvider)} · ${esc(passing)}/${esc(r.checks.length)} checks passing</div>
+        </div>
+        ${renderScoreRing(r.score, r.grade, 84)}
+      </div>
+      ${renderSpfMeter(spfLookups)}
+      <div class="studio-checks-grid">${rowsHtml}</div>
+      <div class="studio-card-foot">
+        <a class="mono" style="font-size:0.78rem;font-weight:600" href="${esc(data.reportUrl)}">Open full report &amp; fixes &rarr;</a>
+        <a class="btn btn-secondary btn-sm" href="/signup?domain=${encodeURIComponent(r.domain)}">Monitor 24/7</a>
+      </div>
+    `;
   }
 
   function bindCopyButtons(root) {
@@ -31,8 +137,10 @@
   }
 
   function renderReport(data) {
+    updateHeroStudioCard(data);
     const r = data.report;
-    const tone = r.score >= 85 ? 'pass' : r.score >= 65 ? 'warn' : 'fail';
+    const spf = r.checks.find((c) => c.key === 'spf');
+    const spfLookups = typeof spf?.details?.dnsLookups === 'number' ? spf.details.dnsLookups : 0;
     const checksHtml = r.checks
       .map((c) => {
         const raw = c.rawRecord ? `<div class="raw-record">${esc(c.rawRecord)}</div>` : '';
@@ -75,13 +183,11 @@
       <div class="panel">
         <div class="report-header">
           <div class="score-cluster">
-            <div class="score-badge ${tone}">
-              <span class="score-num">${esc(r.score)}</span>
-              <span class="score-grade">Grade ${esc(r.grade)}</span>
-            </div>
+            ${renderScoreRing(r.score, r.grade, 92)}
             <div>
+              <div class="mono-label">LIVE AUDIT COMPLETE · ${esc(r.durationMs)} MS</div>
               <h2 class="report-title">${esc(r.domain)}</h2>
-              <div class="meta-line">Mail provider: <strong>${esc(r.mailProvider)}</strong> | Scanned in ${esc(r.durationMs)} ms</div>
+              <div class="meta-line">Mail provider: <strong>${esc(r.mailProvider)}</strong></div>
               <div style="margin-top:4px">${esc(r.summary)}</div>
             </div>
           </div>
@@ -89,6 +195,9 @@
             <a class="btn btn-secondary btn-sm" href="${esc(data.reportUrl)}">Shareable report</a>
             <a class="btn btn-primary btn-sm" href="/signup?domain=${encodeURIComponent(r.domain)}">Monitor this domain</a>
           </div>
+        </div>
+        <div style="margin-bottom:18px;padding:12px 14px;background:var(--bg);border:1px solid var(--hairline);border-radius:var(--radius-control)">
+          ${renderSpfMeter(spfLookups)}
         </div>
         <div class="checks-list">${checksHtml}</div>
         <div class="fixes-section">
@@ -103,9 +212,9 @@
   async function runScan(domain) {
     if (!mount) return;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Scanning DNS...';
+    submitBtn.textContent = 'Scanning...';
     mount.innerHTML =
-      '<div class="panel"><p class="muted" style="margin:0">Querying live SPF, DMARC, DKIM, MX, MTA-STS, BIMI, and TLS certificates...</p></div>';
+      '<div class="panel"><p class="muted" style="margin:0">Querying live SPF, DMARC, DKIM, MX, MTA-STS, BIMI, DNSBL, and TLS certificates...</p></div>';
     try {
       const res = await fetch('/api/scan', {
         method: 'POST',

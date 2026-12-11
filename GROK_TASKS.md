@@ -98,22 +98,23 @@ All ready-to-publish launch posts, 7-day X benchmark threads, directory copy, di
 
 ### Daily Loop A: Value-First B2B Audit Wedge (Run every weekday)
 - [ ] **G-010 (Recurring Daily):** Collect 20 newly launched B2B SaaS / agency / revops domains using the public discovery sources in `LAUNCH_KIT.md` Section 6.
-- [ ] **G-011 (Recurring Daily):** Batch-audit them via the live Admin API:
+- [ ] **G-011 (Recurring Daily):** Batch-audit and generate compliant outreach drafts in 1 command (automatically filters out healthy domains in `founder`/`devops` mode and cites exact live failures + `https://getdeliverpulse.com/report/<domain>`):
   ```bash
-  DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<secret> \
-    node scripts/grok-ops.mjs audit domain1.com domain2.io ...
+  DELIVERPULSE_URL=https://getdeliverpulse.com ADMIN_API_KEY=<secret> \
+    node scripts/grok-ops.mjs outreach --type=founder --address="<business-mailing-address>" domain1.com domain2.io ...
   ```
-- [ ] **G-012 (Recurring Daily):** Filter strictly for domains scoring `< 75` with genuine critical issues (`SPF > 10 lookups`, `missing DMARC`, `SPF +all`, DNSBL blacklist listing, or `SSL expiring <= 14 days`).
-- [ ] **G-013 (Recurring Daily):** Send concise, genuinely helpful, compliant notifications using `LAUNCH_KIT.md` Section 5 (Templates A, B, and C) linking directly to their live `/report/<domain>` audit with exact copy-paste fixes and Print Client PDF button.
+  (You can also run `node scripts/grok-ops.mjs audit domain1.com ...` or public `POST /api/scan` if `ADMIN_API_KEY` is kept Render-only.)
+- [ ] **G-012 (Recurring Daily):** Filter strictly for domains scoring `<= 75` with genuine critical issues (`SPF > 10 lookups`, `missing DMARC`, `SPF +all`, DNSBL blacklist listing, or `SSL expiring <= 14 days`).
+- [ ] **G-013 (Recurring Daily):** Send concise, genuinely helpful, CAN-SPAM compliant notifications using `LAUNCH_KIT.md` Section 5 (Templates A, B, and C) linking directly to their live `/report/<domain>` audit with exact copy-paste fixes and Print Client PDF button.
 
 ### Launch Week Loop B: High-Intent Directories & Communities (Week 1)
-- [ ] **G-014:** Post **Show HN** on Hacker News linking `https://<your-domain>/benchmarks` using the exact title and technical maker comment in `LAUNCH_KIT.md` Section 1.
+- [ ] **G-014:** Post **Show HN** on Hacker News linking `https://getdeliverpulse.com/benchmarks` using the exact title and technical maker comment in `LAUNCH_KIT.md` Section 1 (now with live 1200x630 PNG Open Graph card at `/api/og/benchmarks.png`).
 - [ ] **G-015:** Launch on **Product Hunt** using the ready-to-paste kit in `LAUNCH_KIT.md` Section 2.
 - [ ] **G-016:** Submit to **AlternativeTo** (linking `/alternatives/mxtoolbox` and `/alternatives/easydmarc`), **BetaList**, **SaaSHub**, **Indie Hackers**, **DevHunt**, and **MicroLaunch** using `LAUNCH_KIT.md` Section 3.
 - [ ] **G-017:** Create the brand X account and execute the 7-day benchmark content calendar in `LAUNCH_KIT.md` Section 4.
 
 ### Weekly Loop C: Agency & MSP High-Ticket Push (Fastest Path to 10k MRR)
-- [ ] **G-018 (Recurring Weekly):** Target cold-email agencies, B2B outbound agencies, fractional RevOps consultants, and MSPs managing 20-250 client domains using `LAUNCH_KIT.md` Template B. Pitch **Growth (79 USD/mo, 50 domains, hourly, bulk CSV, API)** and **Agency (199 USD/mo, 250 domains, 15-min checks, DNSBL + printable client audit PDFs + live SVG badges)**.
+- [ ] **G-018 (Recurring Weekly):** Target cold-email agencies, B2B outbound agencies, fractional RevOps consultants, and MSPs managing 20-250 client domains using `LAUNCH_KIT.md` Template B (or `node scripts/grok-ops.mjs outreach --type=agency ...`). Lead with the free 5-client bulk checker (`https://getdeliverpulse.com/bulk-check`) + printable client PDFs, pitching **Growth (79 USD/mo, 50 domains, hourly, bulk CSV, API)** and **Agency (199 USD/mo, 250 domains, 15-min checks, 0.80 USD/domain)**.
 
 ---
 

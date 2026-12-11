@@ -43,28 +43,62 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       const { port } = server.address() as AddressInfo;
       const base = `http://127.0.0.1:${port}`;
 
-      // Landing page + size budget (< 150 KB constraint)
+      // Landing page + size budget (< 150 KB constraint) + v1.2 taste checks
       const homeRes = await fetch(`${base}/`);
       assert.equal(homeRes.status, 200);
       const homeHtml = await homeRes.text();
       assert.ok(homeHtml.includes('DeliverPulse'));
+      assert.ok(homeHtml.includes('Inter+Tight'));
+      assert.ok(!homeHtml.includes('Fraunces'));
+      assert.ok(!homeHtml.includes('high-margin'));
+      assert.ok(homeHtml.includes('SPF, DMARC and SSL drift,'));
+      assert.ok(homeHtml.includes('caught before spam.'));
+      assert.ok(homeHtml.includes('hero-studio-card'));
+      assert.ok(homeHtml.includes('spf-meter'));
+      assert.ok(homeHtml.includes('ops-band'));
       assert.ok(homeHtml.includes('application/ld+json'));
       assert.ok(homeHtml.includes('$29') && homeHtml.includes('$79') && homeHtml.includes('$199'));
+      assert.ok(homeHtml.includes('$0.80 / domain'));
       assert.ok(homeHtml.includes('rel="icon"'));
       assert.ok(Buffer.byteLength(homeHtml, 'utf8') < 150_000);
       assert.equal((await fetch(`${base}/favicon.ico`)).status, 204);
 
-      // Shareable report + invalid host rejection + print PDF button
+      // RFC 8461 MTA-STS policy endpoint (mode: testing)
+      const stsRes = await fetch(`${base}/.well-known/mta-sts.txt`);
+      assert.equal(stsRes.status, 200);
+      assert.ok(stsRes.headers.get('content-type')?.includes('text/plain'));
+      const stsText = await stsRes.text();
+      assert.ok(stsText.includes('version: STSv1'));
+      assert.ok(stsText.includes('mode: testing'));
+      assert.ok(stsText.includes('mx: feedback-smtp.us-east-1.amazonses.com'));
+
+      // Shareable report + invalid host rejection + score ring + SPF meter + sticky CTA + OG meta
       const reportRes = await fetch(`${base}/report/acme.com`);
       assert.equal(reportRes.status, 200);
       const reportHtml = await reportRes.text();
       assert.ok(reportHtml.includes('acme.com Email Deliverability Report'));
       assert.ok(reportHtml.includes('/api/badge/acme.com.svg'));
+      assert.ok(reportHtml.includes('/api/og/acme.com.png'));
+      assert.ok(reportHtml.includes('twitter:card'));
+      assert.ok(reportHtml.includes('spf-meter'));
+      assert.ok(reportHtml.includes('sticky-monitor-bar'));
       assert.ok(reportHtml.includes('Print / Save Client PDF'));
       assert.ok(reportHtml.includes('Start Free Monitoring'));
 
       const badReport = await fetch(`${base}/report/localhost`);
       assert.equal(badReport.status, 400);
+
+      // Real PNG Open Graph images (report + benchmark)
+      for (const ogPath of ['/api/og/acme.com.png', '/api/og/benchmarks.png']) {
+        const ogRes = await fetch(`${base}${ogPath}`);
+        assert.equal(ogRes.status, 200);
+        assert.ok(ogRes.headers.get('content-type')?.includes('image/png'));
+        const buf = Buffer.from(await ogRes.arrayBuffer());
+        assert.deepEqual(
+          Array.from(buf.subarray(0, 8)),
+          [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+        );
+      }
 
       // SVG status badge
       const badgeRes = await fetch(`${base}/api/badge/acme.com.svg`);
@@ -78,6 +112,7 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       assert.equal(benchRes.status, 200);
       const benchHtml = await benchRes.text();
       assert.ok(benchHtml.includes('2026 B2B SaaS Email Deliverability Benchmark'));
+      assert.ok(benchHtml.includes('ops-band'));
       assert.ok(benchHtml.includes('github.com'));
 
       for (const altSlug of ['mxtoolbox', 'easydmarc']) {

@@ -107,15 +107,16 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
 - Goal: Close the paid-plan signup checkout leak, automate zero-click domain onboarding and welcome emails, ship the free 5-domain Agency Bulk Checker (`/bulk-check`) targeting 79-199 USD/mo accounts, and automate production smoke verification and compliant B2B outreach generation in `scripts/grok-ops.mjs`.
 - Brief criteria covered: SC-4, SC-5, SC-8 (CR-002)
 - Scope:
-  - `T-017`: Log `CR-002`, bump `PROJECT_BRIEF.md` to v3, add Milestone M6 to `PLAN.md`, seed `BOARD.md` & `CHECKLIST.md`.
-  - `T-018`: Fix `/signup?plan=starter|growth|agency` direct Stripe Checkout handoff, zero-click `?domain=` auto-add on signup, and non-blocking Resend welcome email with tests.
-  - `T-019`: Ship rate-limited `POST /api/scan/bulk` (max 5 domains) + `/bulk-check` Agency Multi-Domain Lead Magnet UI + nav/sitemap links + tests.
-  - `T-020`: Add `smoke` and `outreach` subcommands to `scripts/grok-ops.mjs` with tests, update `GROK_TASKS.md`, `LAUNCH_KIT.md`, `CHAT.md` (`M-0005`), `HANDOFF.md`, `LEDGER.md`, run full QA + browser verification + PR #3 (`brief-change-approved`) green CI + merge.
+  - `T-017`: v1.2 Design & Taste Upgrade (`CHAT.md` `M-0005` 8 points), `/.well-known/mta-sts.txt`, per-report PNG OG cards, and 1440px/390px screenshots.
+  - `T-018`: Log `CR-002`, bump `PROJECT_BRIEF.md` to v3, add Milestone M6 to `PLAN.md`, seed `BOARD.md` & `CHECKLIST.md`.
+  - `T-019`: Fix `/signup?plan=starter|growth|agency` direct Stripe Checkout handoff, zero-click `?domain=` auto-add on signup, and non-blocking Resend welcome email with tests.
+  - `T-020`: Ship rate-limited `POST /api/scan/bulk` (max 5 domains) + `/bulk-check` Agency Multi-Domain Lead Magnet UI + nav/sitemap links + tests.
+  - `T-021`: Add `smoke` and `outreach` subcommands to `scripts/grok-ops.mjs` with tests, sync `GROK_TASKS.md`, `LAUNCH_KIT.md`, `CHAT.md` (`M-0006`), `HANDOFF.md`, `LEDGER.md`, run full QA + screenshots + PR #4 (`brief-change-approved`) green CI for Grok Bot taste review & merge.
 - Exit criteria:
   - [x] `/signup?plan=growth` displays selected plan summary and launches Stripe Checkout automatically after signup (falling back cleanly when Stripe is unconfigured)
   - [x] `/signup?domain=example.com` auto-adds and scans the domain immediately after signup, and Resend welcome email dispatches non-blockingly when configured
   - [x] `POST /api/scan/bulk` enforces max-5 limit, rate limiting, and SSRF validation; `/bulk-check` renders cleanly on desktop and mobile with zero console errors
   - [x] `scripts/grok-ops.mjs smoke` and `outreach` pass automated tests and produce truthful, CAN-SPAM compliant drafts from real audit failures
-  - [x] PR #3 passes `ci` and `agent-docs-check` green and merges cleanly to `main`
+  - [x] PR #4 passes `ci` and `agent-docs-check` green with 1440px/390px screenshots attached for Grok Bot review & merge
 - Risks and dependencies: Public bulk scan runs up to 5 scans in parallel; keep rate limits strict (10 req / 15 min / IP) and enforce per-check timeouts so server load stays bounded.
 

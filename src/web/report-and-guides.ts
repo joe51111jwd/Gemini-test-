@@ -2,16 +2,21 @@ import type { AppConfig } from '../config.js';
 import type { UserRecord } from '../db/types.js';
 import type { ScanReport } from '../scanner/types.js';
 import { esc, renderLayout } from './html.js';
+import { renderScoreRingSvg, renderSpfLookupMeter } from './ui-components.js';
 
 export function renderShareableReportPage(
   report: ScanReport,
   config: AppConfig,
   user?: UserRecord,
 ): string {
-  const tone = report.score >= 85 ? 'pass' : report.score >= 65 ? 'warn' : 'fail';
   const badgeUrl = `${config.baseUrl}/api/badge/${encodeURIComponent(report.domain)}.svg`;
   const reportUrl = `${config.baseUrl}/report/${encodeURIComponent(report.domain)}`;
+  const ogImageUrl = `${config.baseUrl}/api/og/${encodeURIComponent(report.domain)}.png`;
   const badgeMarkdown = `[![DeliverPulse Email Health](${badgeUrl})](${reportUrl})`;
+
+  const spfCheck = report.checks.find((c) => c.key === 'spf');
+  const spfLookups =
+    typeof spfCheck?.details?.dnsLookups === 'number' ? spfCheck.details.dnsLookups : 0;
 
   const checksHtml = report.checks
     .map(
@@ -51,26 +56,28 @@ export function renderShareableReportPage(
           .join('');
 
   const body = `
-    <section class="section" style="padding-top:36px">
+    <section class="section" style="padding:36px 0 48px">
       <div class="container">
         <div class="panel">
           <div class="report-header">
             <div class="score-cluster">
-              <div class="score-badge ${tone}">
-                <span class="score-num">${esc(report.score)}</span>
-                <span class="score-grade">Grade ${esc(report.grade)}</span>
-              </div>
+              ${renderScoreRingSvg(report.score, report.grade, 112)}
               <div>
+                <div class="mono-label">LIVE DNS-OVER-HTTPS &amp; TLS AUDIT</div>
                 <h1 class="report-title">${esc(report.domain)} Email Deliverability Report</h1>
-                <div class="meta-line">Mail provider: <strong>${esc(report.mailProvider)}</strong> | Checked ${esc(new Date(report.scannedAt).toUTCString())}</div>
-                <div style="margin-top:4px">${esc(report.summary)}</div>
+                <div class="meta-line">Mail provider: <strong>${esc(report.mailProvider)}</strong> · Checked ${esc(new Date(report.scannedAt).toUTCString())}</div>
+                <div style="margin-top:6px">${esc(report.summary)}</div>
               </div>
             </div>
             <div class="inline-actions no-print">
               <button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print / Save Client PDF</button>
               <a class="btn btn-secondary btn-sm" href="/report/${encodeURIComponent(report.domain)}?fresh=1">Re-run live check</a>
-              <a class="btn btn-primary btn-sm" href="/signup?domain=${encodeURIComponent(report.domain)}">Monitor ${esc(report.domain)} 24/7</a>
+              <a class="btn btn-primary btn-sm" href="/signup?domain=${encodeURIComponent(report.domain)}">Monitor ${esc(report.domain)}</a>
             </div>
+          </div>
+
+          <div style="margin-bottom:20px;padding:14px 16px;background:var(--bg);border:1px solid var(--hairline);border-radius:var(--radius-control)">
+            ${renderSpfLookupMeter(spfLookups, 10)}
           </div>
 
           <div class="checks-list">${checksHtml}</div>
@@ -102,12 +109,26 @@ export function renderShareableReportPage(
         </div>
       </div>
     </section>
+
+    <div class="sticky-monitor-bar no-print">
+      <div class="container sticky-monitor-inner">
+        <div>
+          <span class="mono-label" style="color:var(--accent)">24/7 DRIFT PROTECTION</span>
+          <div style="font-weight:500;font-size:0.95rem">Monitor <span class="mono">${esc(report.domain)}</span> automatically: free for 1 domain, Slack/webhook alerts from $29/mo.</div>
+        </div>
+        <div class="inline-actions">
+          <button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print Client PDF</button>
+          <a class="btn btn-primary btn-sm" href="/signup?domain=${encodeURIComponent(report.domain)}">Monitor ${esc(report.domain)} Free</a>
+        </div>
+      </div>
+    </div>
   `;
 
   return renderLayout({
     title: `${report.domain} Email Deliverability & DNS Audit (${report.score}/100, Grade ${report.grade}) | DeliverPulse`,
-    description: `Live SPF, DMARC, DKIM, MX, MTA-STS, BIMI, and SSL audit for ${report.domain}. Score: ${report.score}/100 (${report.grade}). ${report.summary}`,
+    description: `Live SPF, DMARC, DKIM, MX, MTA-STS, BIMI, DNSBL, and SSL audit for ${report.domain}. Score: ${report.score}/100 (${report.grade}). ${report.summary}`,
     canonicalUrl: reportUrl,
+    ogImageUrl,
     user,
     scripts: ['/public/scanner.js'],
     body,
@@ -115,14 +136,14 @@ export function renderShareableReportPage(
 }
 
 export function renderHealthBadgeSvg(domain: string, score: number, grade: string): string {
-  const color = score >= 85 ? '#0f766e' : score >= 65 ? '#b45309' : '#b91c1c';
+  const color = score >= 85 ? '#0d6b5e' : score >= 65 ? '#a16207' : '#b91c1c';
   const label = `DeliverPulse`;
   const value = `${score}/100 ${grade}`;
   const leftW = 92;
   const rightW = 78;
   const totalW = leftW + rightW;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="22" role="img" aria-label="${esc(domain)} ${esc(label)}: ${esc(value)}">
-  <rect width="${leftW}" height="22" rx="4" fill="#171a1f"/>
+  <rect width="${leftW}" height="22" rx="4" fill="#111111"/>
   <rect x="${leftW - 4}" width="${rightW + 4}" height="22" rx="4" fill="${color}"/>
   <rect x="${leftW - 4}" width="4" height="22" fill="${color}"/>
   <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,sans-serif" font-size="11">
@@ -232,7 +253,7 @@ export function renderGuidePage(slug: string, config: AppConfig, user?: UserReco
         ${sectionsHtml}
 
         <div class="scanner-box" style="margin-top:34px">
-          <h3 style="margin:0 0 10px">Check your domain right now</h3>
+          <div class="mono-label" style="margin-bottom:8px">CHECK YOUR DOMAIN RIGHT NOW</div>
           <form id="live-scanner-form" class="scanner-form">
             <input id="scanner-domain-input" class="scanner-input" type="text" placeholder="yourdomain.com" required />
             <button id="scanner-submit-btn" class="btn btn-primary" type="submit">Run Free Audit</button>
@@ -247,6 +268,7 @@ export function renderGuidePage(slug: string, config: AppConfig, user?: UserReco
     title: `${guide.title} | DeliverPulse`,
     description: guide.description,
     canonicalUrl: `${config.baseUrl}/guides/${guide.slug}`,
+    ogImageUrl: `${config.baseUrl}/api/og/benchmarks.png`,
     user,
     scripts: ['/public/scanner.js'],
     body,
