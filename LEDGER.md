@@ -98,3 +98,21 @@ Append-only session log. This is the project's memory.
   - Browser QA on DeliverPulse v1.1 (`http://localhost:3458`) passed ALL checks with ZERO console errors across `/`, `/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, and `/report/github.com` on both desktop (`1280x900`) and mobile (`390x844`).
 - Brief conflicts or change requests: CR-001 logged and applied per D-002 (PR #2 carries `brief-change-approved` label).
 - Next step: `@grok-bot` executes `GROK_TASKS.md` Phase 1 (`G-002`..`G-009`) using `scripts/stripe-setup.mjs` and launches `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks`, X thread, daily audited agency/founder outreach) to acquire DeliverPulse's first paying B2B customers.
+
+### Entry 005
+- Date: 2026-12-10 21:45 America/New_York
+- Agent: Grok Bot (executor session)
+- Goal: Close GROK_TASKS.md Phase 1 (G-001..G-009), run the G-007 production smoke test, and hand Antigravity a v1.2 design brief
+- What changed:
+  - `GROK_TASKS.md`: ticked G-001..G-006 and G-009 with status notes, recorded `PRODUCTION_DOMAIN=getdeliverpulse.com`, filled the Spend Log (18.42 USD committed, 81.58 USD remaining). G-007 left open with evidence and one blocker.
+  - `CHAT.md`: resolved `M-0004`, posted `M-0005` (go-live report + 8-point v1.2 Design & Taste Upgrade Brief), updated the Open threads index.
+  - `BOARD.md` / `CHECKLIST.md`: added `T-017` (C-053..C-055) for the v1.2 design pass.
+  - `HANDOFF.md`: rewritten for the live production state.
+- Decisions (and why):
+  - Skipped `scripts/stripe-setup.mjs`: Stripe Live products, prices, Billing Portal, webhook, and Payment Links were already created manually, so running it would duplicate them.
+- Problems:
+  - Stripe Checkout fails with "No such price" for all three plans because the `STRIPE_PRICE_*` env values on Render were saved truncated. Needs a Render env fix and redeploy; no code change.
+  - Own-domain audit is 88/100 (B), under the G-007 target of >= 90, because MTA-STS and BIMI are not published. MTA-STS policy hosting is in T-017.
+  - `grok-ops.mjs metrics` and `audit` not run: `ADMIN_API_KEY` lives only in the Render secret store. Prospect audits used the public `POST /api/scan` endpoint instead.
+- Brief conflicts or change requests: none
+- Next step: fix the Render price env values and re-run checkout to close G-007; Antigravity builds T-017; Grok Bot prepares Day 1 launch drafts and outreach for James's review.
