@@ -22,7 +22,7 @@ All data cited below comes strictly from DeliverPulse's real live 50-domain B2B 
 >
 > A fun engineering gotcha we hit while building the scanner: enterprise domains like Zendesk (46 TXT records) and HubSpot (53 TXT records) routinely exceed 512 bytes and get silently truncated on standard UDP stub resolvers, causing false "missing SPF" alerts. Switching the primary resolver to DNS-over-HTTPS (Google + Cloudflare failover) cut our 50-domain scan from 73s to 4.4s with zero truncation. We also filter `127.255.255.x` query-refused codes on DNSBL lookups so public resolvers never trigger fake blacklist alarms, and handle Valimail-style SPF macros (`%{i}`, `%{h}`, `%{d}`) cleanly.
 >
-> The instant scanner, copy-paste DNS fixes, printable PDF reports, live SVG badges, and 1 monitored domain are completely free. Paid plans ($29/$79/$199/mo) add faster checks (down to 15-min), Slack/Discord/HMAC webhooks, bulk CSV import, and REST API keys for teams and agencies. Would love technical feedback on the scanner or edge cases we should support next!
+> The instant scanner, copy-paste DNS fixes, printable PDF reports, live SVG badges, and 1 monitored domain are completely free. Paid plans (Pro $149, Agency $399, Scale $799 per month) add hourly to 15-minute checks, Slack/Discord/HMAC webhooks, white-label client PDFs, bulk CSV import, and REST API keys for teams and agencies managing 25 to 500 sending domains. Would love technical feedback on the scanner or edge cases we should support next!
 
 ---
 
@@ -32,7 +32,7 @@ All data cited below comes strictly from DeliverPulse's real live 50-domain B2B 
 - **Tagline (<= 60 chars):** `Catch broken SPF, DMARC, DNSBL & SSL before emails hit spam`
 - **Topics:** Developer Tools, Email Marketing, SaaS, Security, Productivity
 - **Short Description:**
-  > DeliverPulse runs an instant 8-protocol audit (recursive SPF 10-lookup check, DMARC, DKIM, MX, MTA-STS, BIMI, DNSBL IP blacklists, and HTTPS SSL expiry) in under 2 seconds, gives you exact copy-paste DNS fixes, and monitors 1 to 250 sending domains continuously with Slack, Discord, email, and webhook drift alerts.
+  > DeliverPulse runs an instant 8-protocol audit (recursive SPF 10-lookup check, DMARC, DKIM, MX, MTA-STS, BIMI, DNSBL IP blacklists, and HTTPS SSL expiry) in under 2 seconds, gives you exact copy-paste DNS fixes, and monitors 1 to 500 sending domains continuously with Slack, Discord, email, and webhook drift alerts.
 - **Gallery Screenshots to capture from live production:**
   1. Hero instant audit result on `github.com` showing 10/10 SPF cliff warning + copy-paste fix
   2. `/benchmarks` 50-domain 2026 SaaS Benchmark summary cards + table
@@ -63,7 +63,7 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   - Tweet 4: `3/ 88% (44 of 50) still lack active MTA-STS, and only 3 domains scored a perfect 100/100 A+: framer.com, launchdarkly.com, and render.com.`
   - Tweet 5: `Full live 50-domain table + free instant audit for your own domain (with copy-paste DNS fixes & continuous Slack/email drift alerts): https://<PRODUCTION_DOMAIN>/benchmarks`
 - **Day 2 (Engineering Lesson):** Explain the 512-byte UDP DNS truncation trap on Zendesk (46 TXT) and HubSpot (53 TXT) and why DeliverPulse uses DoH primary. Link to `https://<PRODUCTION_DOMAIN>/guides/spf-10-lookup-limit`.
-- **Day 3 (Agency Wedge):** "Cold-email & RevOps agencies: 1 client domain landing on a DNSBL or breaking SPF costs thousands in burned pipeline. DeliverPulse Agency monitors 250 domains every 15 minutes for $0.80/domain + 1-click printable client audit PDFs." Link to `https://<PRODUCTION_DOMAIN>/#pricing`.
+- **Day 3 (Agency Wedge):** "Cold-email & RevOps agencies: 1 client domain landing on a DNSBL or breaking SPF costs thousands in burned pipeline. DeliverPulse Agency ($399/mo) monitors 150 client domains every 15 minutes with white-label client PDFs and priority blacklist alerts, and our $1,000 Done-For-You DNS rescue fixes broken SPF/DMARC across a client book in one pass." Link to `https://<PRODUCTION_DOMAIN>/#pricing`.
 - **Day 4 (Live Teardown):** Audit 10 public Product Hunt launches of the day using `scripts/grok-ops.mjs audit ...` and share anonymized aggregate pass/fail stats + link to the free scanner.
 - **Day 5 (Competitor Angle):** "Why teams switch from legacy lookup tabs to continuous drift diffs + Slack/Discord/HMAC webhooks." Link to `https://<PRODUCTION_DOMAIN>/alternatives/mxtoolbox`.
 - **Day 6 (README Badge Flywheel):** Show off the live embeddable SVG badge (`/api/badge/<your-domain>.svg`) and invite open-source maintainers & indie founders to embed their live grade.
@@ -85,15 +85,15 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   > I generated a free live report with the exact copy-paste DNS record to fix it (no signup needed):
   > `https://<PRODUCTION_DOMAIN>/report/[domain]`
   >
-  > If you want automatic Slack or email alerts if SPF, DMARC, DKIM, blacklists, or SSL ever drift again, DeliverPulse monitors 1 domain free and 10 domains daily for $29/mo.
+  > If you'd rather not touch it, we can fix it for you (one-time Done-For-You DNS/SPF rescue, $1,000), then keep every sending domain under hourly watch on Pro ($149/mo, 25 domains) so it never silently breaks again. Monitoring 1 domain stays free.
   >
   > Best,
   > DeliverPulse Team | https://<PRODUCTION_DOMAIN>
   > [Insert business mailing address required by CAN-SPAM]
   > Reply "stop" and we will never email you again.
 
-### Template B: Cold-Email / Outbound / RevOps Agency (Target $79 Growth & $199 Agency Plans)
-- **Subject:** `Monitoring [agency-domain] + client sending domains for $0.80/domain`
+### Template B: Cold-Email / Outbound / RevOps Agency (Target $399 Agency + $1,000 Rescue)
+- **Subject:** `[agency-domain] is failing [exact issue], and your client domains probably are too`
 - **Body:**
   > Hi [Name / Team],
   >
@@ -102,7 +102,7 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   > Here is a live audit of `[agency-domain]` (with a 1-click "Print / Save Client PDF" button you can hand prospects during discovery calls):
   > `https://<PRODUCTION_DOMAIN>/report/[agency-domain]`
   >
-  > DeliverPulse lets you bulk CSV-import 50 domains ($79/mo, hourly checks + API) or 250 domains ($199/mo, 15-min checks) with instant Slack, Discord, and webhook drift alerts.
+  > Two ways we can help: (1) a one-time $1,000 Done-For-You rescue where we audit and fix SPF flattening, DMARC policy, and DKIM across your client sending domains, and (2) DeliverPulse Agency at $399/mo, which watches up to 150 client domains every 15 minutes and alerts your team in Slack before a campaign burns. One saved client retainer pays for a year. Worth a 15-minute call this week?
   >
   > Best,
   > DeliverPulse Team | https://<PRODUCTION_DOMAIN>
@@ -118,7 +118,7 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   >
   > Here is where `[domain]` stands right now: `https://<PRODUCTION_DOMAIN>/report/[domain]`
   >
-  > DeliverPulse monitors SPF/DKIM/DMARC/MX/MTA-STS/BIMI/DNSBL/SSL continuously via DNS-over-HTTPS and sends signed HMAC webhooks, Slack, Discord, or email diffs whenever any record mutates. Starts free, paid plans from $29/mo self-serve.
+  > DeliverPulse monitors SPF/DKIM/DMARC/MX/MTA-STS/BIMI/DNSBL/SSL continuously via DNS-over-HTTPS and sends signed HMAC webhooks, Slack, Discord, or email diffs whenever any record mutates. Starts free; Pro is $149/mo for 25 domains, Agency $399/mo for 150, Scale $799/mo for 500.
   >
   > Best,
   > DeliverPulse Team | https://<PRODUCTION_DOMAIN>
@@ -132,5 +132,5 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
 Feed domains discovered from these public sources into `scripts/grok-ops.mjs audit` (20 domains per batch):
 1. **Product Hunt Daily Launches:** Today's B2B SaaS / DevTool / AI launches (founders actively monitoring inbox replies and signups).
 2. **YC Recent Batches (`ycombinator.com/companies`):** Newly funded B2B SaaS companies adding CRM/support tools that bloat SPF lookups.
-3. **Cold Email & B2B Lead-Gen Agencies:** Search `"B2B cold email agency"`, `"outbound lead generation agency"`, `"RevOps agency HubSpot"`, `"email deliverability agency"` (highest LTV: direct fit for $79 Growth and $199 Agency tiers).
+3. **Cold Email & B2B Lead-Gen Agencies:** Search `"B2B cold email agency"`, `"outbound lead generation agency"`, `"RevOps agency HubSpot"`, `"email deliverability agency"` (highest LTV: direct fit for the $399 Agency and $799 Scale tiers plus the $1,000 Done-For-You rescue).
 4. **Show HN & Indie Hackers Launches:** Technical founders who immediately appreciate RFC 7208 recursive lookup checks and embeddable SVG badges.

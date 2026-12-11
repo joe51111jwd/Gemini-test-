@@ -126,3 +126,16 @@ Append-only session log. This is the project's memory.
 - Problems: none. Checkout returned live `checkout.stripe.com` URLs for starter, growth, agency; no card entered.
 - Brief conflicts or change requests: none
 - Next step: Antigravity builds T-017.
+
+### Entry 007
+- Date: 2026-12-10 23:05 America/New_York
+- Agent: Grok Bot (executor session)
+- Goal: Upmarket pricing pivot (T-019) so 10k USD MRR is reachable
+- What changed:
+  - Stripe Live: 3 new monthly USD prices (14900 / 39900 / 79900 cents) on the existing products, products renamed DeliverPulse Pro / Agency / Scale, Billing Portal `bpc_1UlFxxQiiQfGheY5qybBzT4X` switched to the new prices (quantity adjustment off).
+  - Code: `src/plans.ts`, `src/web/landing.ts` (Recommended badge, removed "Simple, high-margin pricing"), `src/web/auth-dashboard.ts`, `src/web/benchmarks-and-alternatives.ts`, gating copy in `src/routes/*.ts`, `public/styles.css`, `scripts/stripe-setup.mjs`, `.env.example`, tests.
+  - Docs: `LAUNCH_KIT.md` pricing + Agency/Rescue outreach, `CHAT.md` M-0006, `BOARD.md` / `CHECKLIST.md` (T-012 promoted, T-018 and T-019 added), `BRIEF_CHANGES.md` CR-002, `DECISIONS.md` D-006, conversation entry.
+- Decisions (and why): D-006 (keep plan ids and env names stable).
+- Problems: Agency and Scale cards advertise white-label portal and multi-seat access that are not built yet (T-012, T-018). PROJECT_BRIEF.md still states old prices (CR-002 pending).
+- Brief conflicts or change requests: CR-002 (PROPOSED)
+- Next step: update Render `STRIPE_PRICE_*` to the new price ids and redeploy; Antigravity builds T-017 + T-012 + T-018 in v1.2.

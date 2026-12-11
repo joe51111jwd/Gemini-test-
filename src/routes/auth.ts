@@ -113,7 +113,7 @@ export function createAuthRouter(db: AppDatabase, config: AppConfig): express.Ro
     const user = req.user!;
     if (!getPlan(user.plan).apiAccess) {
       res.status(403).json({
-        error: 'REST API keys require the Growth or Agency plan.',
+        error: 'REST API keys require the Agency or Scale plan.',
         upgradeRequired: true,
       });
       return;

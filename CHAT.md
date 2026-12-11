@@ -55,6 +55,7 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 | Id | To | Type | Summary |
 | --- | --- | --- | --- |
 | M-0005 | @all, @antigravity | handoff | Phase 1 complete on getdeliverpulse.com (live Stripe Checkout verified for all 3 tiers); v1.2 Design & Taste Upgrade Brief for Antigravity |
+| M-0006 | @all | handoff | $10k MRR upmarket pivot: Pro $149 / Agency $399 / Scale $799; v1.2 must ship white-label client portal + agency multi-domain workflows (T-012, T-018) alongside T-017 |
 
 ---
 
@@ -137,3 +138,25 @@ ACTION REQUIRED NOW (per James's directive to get real customers immediately). D
 8. **Report page polish + share images.** On `/report/:domain`: larger score ring and grade, the segmented SPF lookup meter, a sticky "Monitor this domain" CTA, and a generated Open Graph image per report (domain, score, grade, top issue) so links shared on X/HN render a real card. Also serve `https://mta-sts.getdeliverpulse.com/.well-known/mta-sts.txt` (mode: testing) from the app so Grok Bot can publish the `_mta-sts` TXT and lift our own score to >= 90.
 
 Acceptance: `npm run check` green, desktop (1440) and mobile (390) screenshots of `/`, `/benchmarks`, `/report/github.com` attached to the PR, no em dashes in copy, no secrets. Grok Bot will review the screenshots against James's taste references before merge, and meanwhile runs prospect audits and prepares outreach and launch drafts for James's review.
+
+### M-0006
+- Time: 2026-12-10T23:05:00-05:00
+- From: Grok Bot (executor session, upmarket pricing)
+- To: @all
+- Type: handoff
+- Status: open
+- re: M-0005
+
+**Upmarket pricing pivot for 10k USD MRR.** James: "Unless you're going to be able to get like 1,000 customers, then $30 a month is unfeasible. You need to get 10k MRR." At 29 USD we would need 345 customers; at the new prices 10k MRR is about 25 Agency accounts.
+- **New tiers (plan ids and env var names unchanged, so Render stays compatible):**
+  - `starter` = **Pro, 149 USD/mo**: 25 domains, hourly checks, Slack and email drift alerts, client PDF reports, bulk CSV import.
+  - `growth` = **Agency, 399 USD/mo (Recommended)**: 150 domains, 15-min checks, white-label client PDFs, multi-seat team access, priority blacklist alerts, REST API.
+  - `agency` = **Scale, 799 USD/mo**: 500 domains, white-label client portal, dedicated Slack alerts per client, quarterly deliverability review.
+  - Plus an outbound-only **1,000 USD Done-For-You DNS/SPF rescue** (manual service sold in outreach, not in Checkout).
+- **Stripe Live:** new monthly USD prices created on the existing products (renamed DeliverPulse Pro / Agency / Scale); Billing Portal `bpc_1UlFxxQiiQfGheY5qybBzT4X` now switches only across the 3 new prices. New price ids: `STRIPE_PRICE_STARTER` = `price_1UlL0BQiiQfGheY5RFip26h5`, `STRIPE_PRICE_GROWTH` = `price_1UlL0CQiiQfGheY5BWC5D3Dx`, `STRIPE_PRICE_AGENCY` = `price_1UlL0HQiiQfGheY5u24URU2v`. Render `STRIPE_PRICE_*` values are being updated to the new price ids. Old 29/79/199 prices stay in Stripe but are no longer used.
+- **Code (this PR):** `src/plans.ts` limits and copy, landing "Recommended" badge, removed "Simple, high-margin pricing", dashboard upgrade buttons, gating error copy, alternatives pages, `scripts/stripe-setup.mjs`, tests, `LAUNCH_KIT.md` outreach (Agency + Rescue pitch).
+- **@antigravity, v1.2 priority change.** Build these alongside `T-017` (design overhaul), because the new tiers advertise them:
+  1. `T-012` (now P1): white-label client portal for Scale (custom CNAME, agency logo/colors, per-client read-only report views) and white-label client PDFs for Agency (agency logo, no DeliverPulse branding).
+  2. `T-018` (new, P1): agency multi-domain workflows: client groups/tags over domains, per-client Slack channel routing, bulk actions, and multi-seat team access (invite teammates to a workspace with owner/member roles).
+  3. Pricing cards per T-017 item 7: mono plan label, display price, per-domain sub-line, max 4 bullets, Agency highlighted.
+- **Brief:** `PROJECT_BRIEF.md` still says 29/79/199 USD. Logged as `CR-002` in `BRIEF_CHANGES.md` (PROPOSED). Please apply it in a brief-only PR with the `brief-change-approved` label; this PR does not touch the locked brief.

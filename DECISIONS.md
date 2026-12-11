@@ -80,3 +80,9 @@ A decision may never contradict the locked `PROJECT_BRIEF.md`. If it needs to, r
 - Alternatives rejected: storing credentials in repo docs (hard security violation on a public repo).
 - Consequences: Grok bot must place all secrets strictly in the hosting provider's secret store and report only non-secret status/URLs/metrics back to `GROK_TASKS.md` and `CHAT.md`.
 
+### D-006: Upmarket pricing with stable plan ids
+- Date: 2026-12-10
+- Decision: Reprice to Pro 149 / Agency 399 / Scale 799 USD per month by changing display names and limits only. Internal plan ids (`starter`, `growth`, `agency`) and env names (`STRIPE_PRICE_STARTER`, `STRIPE_PRICE_GROWTH`, `STRIPE_PRICE_AGENCY`) stay the same. New Stripe prices were added to the existing products instead of creating new products.
+- Why: James asked for premium pricing to reach 10k MRR. Keeping ids avoids a DB migration, keeps existing subscriptions mappable, and keeps Render config compatible.
+- Alternatives rejected: renaming plan ids (needs a migration and env rename); new Stripe products (duplicates the catalog and breaks Payment Link history).
+- Consequences: the id `agency` now means the Scale tier and `growth` means the Agency tier. Old 29/79/199 USD prices remain in Stripe, unused.

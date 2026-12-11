@@ -24,11 +24,12 @@ Kanban board. The work queue for every agent.
 ## Backlog
 <!-- Ideas and later work. Not yet committed. -->
 - T-010 | P2 | unassigned | CHECKLIST.md#t-010 | DMARC aggregate XML (rua) report ingestion and parser (post-v1)
-- T-012 | P3 | unassigned | CHECKLIST.md#t-012 | White-label custom CNAME domain support for Agency client portals (post-v1)
 
 ## Next
 <!-- Ready to start, ordered. Top card is picked first. -->
 - T-017 | P1 | antigravity | CHECKLIST.md#t-017 | v1.2 Design & Taste Upgrade per CHAT.md M-0005 before Show HN / Product Hunt (M5)
+- T-012 | P1 | antigravity | CHECKLIST.md#t-012 | White-label client portal (custom CNAME) for Scale + white-label client PDFs for Agency, per CHAT.md M-0006 (M5)
+- T-018 | P1 | antigravity | CHECKLIST.md#t-018 | Agency multi-domain workflows + multi-seat team access, per CHAT.md M-0006 (M5)
 
 ## In Progress
 <!-- One card per agent. -->
@@ -57,3 +58,4 @@ Kanban board. The work queue for every agent.
 - T-014 | P1 | Antigravity | CHECKLIST.md#t-014 | Build 1-command Stripe setup CLI (scripts/stripe-setup.mjs) and run real 50-domain SaaS benchmark scan (M5) | commit c37bc1f, 2026-12-10
 - T-015 | P1 | Antigravity | CHECKLIST.md#t-015 | Ship /benchmarks, /alternatives/mxtoolbox, /alternatives/easydmarc, print-ready client PDF reports, and conversion upgrades (M5) | commit b374337, 2026-12-10
 - T-016 | P1 | Antigravity | CHECKLIST.md#t-016 | Author LAUNCH_KIT.md with real benchmark copy & prospect pipeline, update GROK_TASKS.md & CHAT.md M-0004, QA, PR #2, and merge (M5) | PR #2, 2026-12-10
+- T-019 | P1 | Grok Bot | CHECKLIST.md#t-019 | Upmarket pricing pivot to Pro 149 / Agency 399 / Scale 799 USD for 10k MRR (M5) | PR #4, 2026-12-10

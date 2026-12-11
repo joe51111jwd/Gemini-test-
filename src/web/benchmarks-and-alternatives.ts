@@ -147,7 +147,7 @@ export const ALTERNATIVE_PAGES: Record<string, AlternativeDef> = {
     competitor: 'MXToolbox',
     title: 'DeliverPulse vs MXToolbox: Modern SPF, DMARC, DNSBL & SSL Drift Monitoring',
     description:
-      'Compare DeliverPulse vs MXToolbox for B2B SaaS teams and agencies. Get recursive SPF 10-lookup drift alerts, Slack/Discord/HMAC webhooks, bulk CSV import, and transparent $29-$199/mo pricing.',
+      'Compare DeliverPulse vs MXToolbox for B2B SaaS teams and agencies. Get recursive SPF 10-lookup drift alerts, Slack/Discord/HMAC webhooks, bulk CSV import, and transparent $149-$799/mo pricing.',
     lead: 'MXToolbox pioneered one-off DNS lookups, but modern SaaS and agency teams need automated multi-domain drift monitoring, Slack/Discord/webhook alerts, and clean client PDF reports without legacy UI friction.',
     rows: [
       {
@@ -162,12 +162,12 @@ export const ALTERNATIVE_PAGES: Record<string, AlternativeDef> = {
       },
       {
         feature: 'Slack, Discord & HMAC-signed JSON webhooks',
-        deliverpulse: 'Included from Starter ($29/mo)',
+        deliverpulse: 'Included from Pro ($149/mo)',
         competitor: 'Email-first / enterprise add-ons',
       },
       {
-        feature: 'Agency 50 to 250 domain portfolio pricing',
-        deliverpulse: '$79/mo (50 domains) / $199/mo (250 domains)',
+        feature: 'Agency 150 to 500 domain portfolio pricing',
+        deliverpulse: '$399/mo (150 domains) / $799/mo (500 domains)',
         competitor: 'Higher per-domain tier jumps ($129-$399+/mo)',
       },
       {
@@ -179,10 +179,10 @@ export const ALTERNATIVE_PAGES: Record<string, AlternativeDef> = {
     reasons: [
       {
         heading: 'Built for continuous drift detection, not manual lookup tabs',
-        text: 'Instead of remembering to paste your domain into five separate diagnostic tabs, DeliverPulse snapshots all 8 deliverability and TLS signals on a fixed schedule (down to 15-minute cadence on Agency) and diffs every DNS mutation.',
+        text: 'Instead of remembering to paste your domain into five separate diagnostic tabs, DeliverPulse snapshots all 8 deliverability and TLS signals on a fixed schedule (down to 15-minute cadence on Agency and Scale) and diffs every DNS mutation.',
       },
       {
-        heading: 'Predictable agency economics ($0.80/domain/mo at 250 domains)',
+        heading: 'Predictable agency economics ($1.60/domain/mo at 500 domains)',
         text: 'Import client domains via CSV, track custom DKIM selectors per domain, export CSV/JSON histories, and hand prospects clean print-ready PDF audit reports.',
       },
     ],
@@ -192,12 +192,12 @@ export const ALTERNATIVE_PAGES: Record<string, AlternativeDef> = {
     competitor: 'EasyDMARC',
     title: 'DeliverPulse vs EasyDMARC: Fast Self-Serve Deliverability & DNS Monitoring',
     description:
-      'Compare DeliverPulse vs EasyDMARC. Transparent self-serve pricing ($0-$199/mo), zero sales calls, instant copy-paste DNS fixes, SSL expiry + DNSBL monitoring, and REST API keys.',
-    lead: 'Need fast, self-serve SPF, DMARC, DKIM, DNSBL, and SSL monitoring across 10 to 250 domains without enterprise sales calls or complex per-email-volume pricing?',
+      'Compare DeliverPulse vs EasyDMARC. Transparent self-serve pricing ($0-$799/mo), zero sales calls, instant copy-paste DNS fixes, SSL expiry + DNSBL monitoring, and REST API keys.',
+    lead: 'Need fast, self-serve SPF, DMARC, DKIM, DNSBL, and SSL monitoring across 25 to 500 domains without enterprise sales calls or complex per-email-volume pricing?',
     rows: [
       {
         feature: 'Pricing model',
-        deliverpulse: 'Flat domain tiers ($0 / $29 / $79 / $199)',
+        deliverpulse: 'Flat domain tiers ($0 / $149 / $399 / $799)',
         competitor: 'Volume-based + custom enterprise quotes',
       },
       {
@@ -212,7 +212,7 @@ export const ALTERNATIVE_PAGES: Record<string, AlternativeDef> = {
       },
       {
         feature: 'REST API keys & HMAC webhooks for DevOps/RevOps',
-        deliverpulse: 'Included from Growth ($79/mo)',
+        deliverpulse: 'Included from Agency ($399/mo)',
         competitor: 'Enterprise plans',
       },
     ],

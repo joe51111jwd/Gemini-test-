@@ -49,7 +49,11 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       const homeHtml = await homeRes.text();
       assert.ok(homeHtml.includes('DeliverPulse'));
       assert.ok(homeHtml.includes('application/ld+json'));
-      assert.ok(homeHtml.includes('$29') && homeHtml.includes('$79') && homeHtml.includes('$199'));
+      assert.ok(
+        homeHtml.includes('$149') && homeHtml.includes('$399') && homeHtml.includes('$799'),
+      );
+      assert.ok(!homeHtml.includes('high-margin'));
+      assert.ok(homeHtml.includes('Recommended'));
       assert.ok(homeHtml.includes('rel="icon"'));
       assert.ok(Buffer.byteLength(homeHtml, 'utf8') < 150_000);
       assert.equal((await fetch(`${base}/favicon.ico`)).status, 204);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 1-command idempotent Stripe Live setup for DeliverPulse.
- * Provisions Products, recurring Monthly Prices ($29/$79/$199), Webhook Endpoint,
+ * Provisions Products, recurring Monthly Prices ($149 Pro / $399 Agency / $799 Scale), Webhook Endpoint,
  * and Customer Billing Portal configuration in James's existing Stripe account.
  *
  * Usage:
@@ -17,26 +17,26 @@ const PLANS_TO_PROVISION = [
   {
     key: 'starter',
     envVar: 'STRIPE_PRICE_STARTER',
-    name: 'DeliverPulse Starter',
+    name: 'DeliverPulse Pro',
     description:
-      '10 monitored domains, daily DNS/SSL/DNSBL checks, Slack/Discord/webhook/email alerts.',
-    unitAmountCents: 2900,
+      '25 monitored domains, hourly checks, Slack & email drift alerts, client PDF reports.',
+    unitAmountCents: 14900,
   },
   {
     key: 'growth',
     envVar: 'STRIPE_PRICE_GROWTH',
-    name: 'DeliverPulse Growth',
+    name: 'DeliverPulse Agency',
     description:
-      '50 monitored domains, hourly checks, bulk CSV import, REST API keys, 15 alert channels.',
-    unitAmountCents: 7900,
+      '150 monitored domains, 15-min checks, white-label client PDFs, multi-seat team access, priority blacklist alerts.',
+    unitAmountCents: 39900,
   },
   {
     key: 'agency',
     envVar: 'STRIPE_PRICE_AGENCY',
-    name: 'DeliverPulse Agency',
+    name: 'DeliverPulse Scale',
     description:
-      '250 monitored domains, 15-minute checks, white-label client PDFs, 50 alert channels.',
-    unitAmountCents: 19900,
+      '500 monitored domains, white-label client portal, dedicated Slack alerts, quarterly deliverability review.',
+    unitAmountCents: 79900,
   },
 ];
 
