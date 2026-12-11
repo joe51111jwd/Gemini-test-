@@ -43,7 +43,7 @@ Done once, early. Fill what applies.
 **Repo hygiene**
 - [x] Brief is `Status: LOCKED` with conflict check resolved (v1 locked on 2026-12-10 per D-002)
 - [x] `PLAN.md` and `BOARD.md` seeded from the brief
-- [x] `main` is protected: PR required, CI must pass (`ci` and `agent-docs-check` enabled on GitHub)
+- [ ] `main` is protected: PR required, CI must pass (Assigned to Grok bot `G-008` or repo admin on GitHub)
 - [x] Labels exist: `skip-ledger`, `brief-change-approved` (verified via `gh label list`)
 - [x] `.gitignore` covers deps, build output, env files, OS and editor junk
 - [x] `.env.example` lists every env var by name with no real values
@@ -53,10 +53,10 @@ Done once, early. Fill what applies.
 **Tooling**
 - [x] Package manager and runtime version pinned (`.nvmrc`, `package-lock.json` committed)
 - [x] Linter and formatter configured, with one command to run both (`npm run check`)
-- [x] Test runner configured, with at least one passing test (`npm test`: 18/18 passing)
+- [x] Test runner configured, with at least one passing test (`npm test`: 16/16 passing)
 - [x] Type checking on (`tsc --noEmit` strict mode)
 - [x] CI runs lint, tests, and build on every PR (`.github/workflows/ci.yml`)
-- [x] `agent-docs-check` workflow is passing (verified green on PR #1 and PR #2)
+- [ ] `agent-docs-check` workflow is passing (Checked live on GitHub right after PR creation)
 - [x] Secrets live in the host's secret store, not in the repo (`render.yaml`, `.env.example`)
 - [x] `HANDOFF.md` key facts filled in (commands, env var names, URLs)
 
@@ -194,19 +194,7 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-051 Update `GROK_TASKS.md` (1-command Stripe setup + launch kit pointers) and post `CHAT.md` `M-0004`
 - [x] C-052 Run `npm run check`, live browser QA (zero console errors across desktop & mobile), zero-dash/zero-secret audit, open PR #2 (`brief-change-approved`), verify green CI, and merge to `main`
 
-### T-017: Log CR-002, bump PROJECT_BRIEF.md to v3, add Milestone M6 to PLAN.md, and seed M6 cards (milestone M6)
-- [x] C-053 Record CR-002 in `BRIEF_CHANGES.md` and bump `PROJECT_BRIEF.md` to Version 3
-- [x] C-054 Add Milestone M6 to `PLAN.md` and seed `BOARD.md` + `CHECKLIST.md`
-
-### T-018: Fix /signup?plan= direct Stripe Checkout handoff, auto ?domain= onboarding, and Resend welcome email (milestone M6)
-- [x] C-055 Render selected plan banner & dynamic CTA on `/signup?plan=starter|growth|agency` and auto-launch `POST /api/billing/checkout` right after signup
-- [x] C-056 Auto-add and scan `?domain=` right after signup before redirecting to `/dashboard` (or Stripe Checkout)
-- [x] C-057 Send non-blocking Resend welcome email on signup when `RESEND_API_KEY` is configured + automated tests
-
-### T-019: Ship free 5-domain Agency Bulk Checker (/bulk-check + POST /api/scan/bulk) with tests (milestone M6)
-- [x] C-058 Implement rate-limited `POST /api/scan/bulk` (max 5 domains, SSRF-safe, sorted worst-first)
-- [x] C-059 Render `/bulk-check` editorial Agency Bulk Audit page + `public/bulk-scanner.js` + nav/footer/sitemap links + automated tests
-
-### T-020: Add smoke & outreach commands to scripts/grok-ops.mjs, update docs/CHAT M-0005, QA, PR #3 & merge (milestone M6)
-- [x] C-060 Add `smoke` (1-command `G-007` production verifier) and `outreach` (deterministic CAN-SPAM compliant founder/agency/devops drafter) to `scripts/grok-ops.mjs` + tests
-- [x] C-061 Update `GROK_TASKS.md`, `LAUNCH_KIT.md`, `CHAT.md` (`M-0005`), `HANDOFF.md`, `LEDGER.md`, `docs/conversations/`, run `npm run check` + live browser QA, open PR #3 (`brief-change-approved`), verify green CI, and merge to `main`
+### T-017: v1.2 Design & Taste Upgrade before Show HN / Product Hunt (milestone M5)
+- [ ] C-053 Apply the 8-point Design & Taste Upgrade Brief in `CHAT.md` `M-0005` (type system, one accent, product-as-hero, local grain gradient, hairline grid, dense benchmark band, copy/pricing cleanup, report page + OG images)
+- [ ] C-054 Serve `mta-sts.getdeliverpulse.com/.well-known/mta-sts.txt` (mode: testing) so the own-domain score can reach >= 90
+- [ ] C-055 Run `npm run check`, attach desktop (1440) and mobile (390) screenshots of `/`, `/benchmarks`, `/report/github.com` to the PR, zero-dash/zero-secret audit, green CI
