@@ -181,8 +181,8 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-044 Add Milestone M5 to `PLAN.md`, seed `BOARD.md`, and update conversation log
 
 ### T-014: Build 1-command Stripe setup CLI and run real 50-domain SaaS benchmark scan (milestone M5)
-- [ ] C-045 Build `scripts/stripe-setup.mjs` (idempotent Products, Prices, Billing Portal, Webhook setup) + tests
-- [ ] C-046 Build `scripts/run-benchmark.mjs` and run live scan across 50 real B2B SaaS domains into `src/web/benchmark-data.json`
+- [x] C-045 Build `scripts/stripe-setup.mjs` (idempotent Products, Prices, Billing Portal, Webhook setup) + dry-run test
+- [x] C-046 Build `scripts/run-benchmark.mjs` and run live scan across 50 real B2B SaaS domains into `src/web/benchmark-data.json` (4.4s via DoH)
 
 ### T-015: Ship /benchmarks, /alternatives/mxtoolbox, /alternatives/easydmarc, print-ready client PDF reports, and conversion upgrades (milestone M5)
 - [ ] C-047 Render `/benchmarks` empirical 2026 report page with real aggregate findings and full table

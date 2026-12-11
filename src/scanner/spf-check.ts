@@ -28,7 +28,7 @@ async function countSpfLookups(
       const target = clean.slice('include:'.length);
       state.includes.push(target);
       if (state.lookups > SPF_MAX_LOOKUPS) state.limitExceeded = true;
-      if (target && !state.visited.has(target)) {
+      if (target && !target.includes('%{') && !state.visited.has(target)) {
         state.visited.add(target);
         const childTxt = await resolvers.resolveTxt(target);
         const childSpf = childTxt.find((t) => /^v=spf1(\s|$)/i.test(t.trim()));
@@ -42,7 +42,7 @@ async function countSpfLookups(
       state.lookups += 1;
       const target = clean.slice('redirect='.length);
       if (state.lookups > SPF_MAX_LOOKUPS) state.limitExceeded = true;
-      if (target && !state.visited.has(target)) {
+      if (target && !target.includes('%{') && !state.visited.has(target)) {
         state.visited.add(target);
         const childTxt = await resolvers.resolveTxt(target);
         const childSpf = childTxt.find((t) => /^v=spf1(\s|$)/i.test(t.trim()));

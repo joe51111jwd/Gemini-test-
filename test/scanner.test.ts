@@ -217,4 +217,27 @@ describe('DeliverPulse DNS and SSL scanner engine', () => {
     assert.equal(listings[0]?.name, 'SpamCop');
     assert.ok(report.fixes.some((f) => f.check === 'dnsbl' && f.priority === 'critical'));
   });
+
+  it('counts SPF macro includes cleanly without triggering false void lookups', async () => {
+    const queried: string[] = [];
+    const resolvers = makeResolvers({
+      async resolveTxt(host) {
+        queried.push(host);
+        if (host === 'macro.io') {
+          return ['v=spf1 include:%{i}._ip.%{h}._ehlo.%{d}._spf.vali.email ~all'];
+        }
+        return [];
+      },
+    });
+
+    const report = await scanDomain('macro.io', { resolvers });
+    const spf = report.checks.find((c) => c.key === 'spf');
+    assert.equal(spf?.status, 'pass');
+    assert.equal(spf?.details.dnsLookups, 1);
+    assert.equal(spf?.details.voidLookups, 0);
+    assert.equal(
+      queried.some((q) => q.includes('%{')),
+      false,
+    );
+  });
 });
