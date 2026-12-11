@@ -9,7 +9,9 @@ export function createBillingRouter(billing: StripeBillingService): express.Rout
   router.post('/checkout', requireApiAuth, async (req: AuthenticatedRequest, res) => {
     const rawPlan = typeof req.body?.plan === 'string' ? req.body.plan.toLowerCase() : '';
     if (!isPlanId(rawPlan) || rawPlan === 'free') {
-      res.status(400).json({ error: 'Select a valid paid plan: starter, growth, or agency.' });
+      res.status(400).json({
+        error: 'Select a valid paid plan: starter (Pro), growth (Agency), or agency (Scale).',
+      });
       return;
     }
 

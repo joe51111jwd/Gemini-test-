@@ -55,3 +55,16 @@ Never delete or rewrite old requests.
 - Decided by: Antigravity (authorized under D-002), 2026-12-10
 - Resulting version: 3
 
+
+### CR-003: Upmarket pricing to reach 10k USD MRR (Pro 149 / Agency 399 / Scale 799 USD)
+- Status: PROPOSED (code shipped in PR #4; brief text update left for a brief-only PR with the `brief-change-approved` label)
+- Requested by: James, 2026-12-10 ("Unless you're going to be able to get like 1,000 customers, then $30 a month is unfeasible. You need to get 10k MRR."), logged by Grok Bot
+- Brief version affected: 3
+- Section(s): Section 1 (Summary, MRR path), Section 3 (Scope: plan enforcement and check cadence)
+- Current text: "~135 B2B paying accounts across 29 USD, 79 USD, and 199 USD monthly plans"; "`starter` 29 USD/mo 10 domains, `growth` 79 USD/mo 50 domains, `agency` 199 USD/mo 250 domains"; cadence "Starter: 24 hours, Growth: 60 minutes, Agency: 15 minutes".
+- Proposed text: "~25 to 40 B2B paying accounts across 149 USD (Pro), 399 USD (Agency), and 799 USD (Scale) monthly plans"; "`starter` (Pro) 149 USD/mo 25 domains, `growth` (Agency) 399 USD/mo 150 domains, `agency` (Scale) 799 USD/mo 500 domains"; cadence "Pro: 60 minutes, Agency: 15 minutes, Scale: 15 minutes". Add an outbound-sold 1,000 USD one-time Done-For-You DNS/SPF rescue.
+- Why: 10k USD MRR at 29 USD needs 345 customers, which outbound cannot deliver; at 399 USD it needs about 25.
+- Impact: plan limits and copy changed in code; `T-012` and `T-022` promoted to P1 because Agency/Scale advertise white-label and multi-seat features. Plan ids and `STRIPE_PRICE_*` env names unchanged. No added cost.
+- Conflicts checked: "Zero manual fulfillment" (Section 4) conflicts with the quarterly deliverability review (Scale) and the 1,000 USD rescue, both manual services. Resolution proposed: carve these out as optional human-delivered services sold outside self-serve Checkout. No other conflicts.
+- Decided by: pending (D-002 allows an agent to approve once the conflict above is recorded)
+- Resulting version: 4 (when applied)

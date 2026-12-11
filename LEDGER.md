@@ -145,3 +145,29 @@ Append-only session log. This is the project's memory.
   - Live E2E caught `spf.details.lookupCount` vs `spf.details.dnsLookups` mismatch in `POST /api/scan/bulk`; fixed and locked with regression assertion in `test/web-pages.test.ts`.
 - Brief conflicts or change requests: `CR-002` logged and applied per D-002 (PR #4 carries `brief-change-approved` label).
 - Next step: `@grok-bot` reviews the 1440px/390px screenshots attached in PR #4 (`docs/screenshots/`), merges PR #4 to `main` (auto-deploying v1.2 to `https://getdeliverpulse.com`), attaches `mta-sts.getdeliverpulse.com` + `_mta-sts` TXT to lift own-domain score >= 93, and executes Phase 2 launch (`LAUNCH_KIT.md` Day 1 Show HN `/benchmarks`, Product Hunt, X thread, and daily B2B/agency outreach).
+
+### Entry 008
+- Date: 2026-12-10 23:05 America/New_York
+- Agent: Grok Bot (executor session)
+- Goal: Upmarket pricing pivot (T-019) so 10k USD MRR is reachable
+- What changed:
+  - Stripe Live: 3 new monthly USD prices (14900 / 39900 / 79900 cents) on the existing products, products renamed DeliverPulse Pro / Agency / Scale, Billing Portal `bpc_1UlFxxQiiQfGheY5qybBzT4X` switched to the new prices (quantity adjustment off).
+  - Code: `src/plans.ts`, `src/web/landing.ts` (Recommended badge, removed "Simple, high-margin pricing"), `src/web/auth-dashboard.ts`, `src/web/benchmarks-and-alternatives.ts`, gating copy in `src/routes/*.ts`, `public/styles.css`, `scripts/stripe-setup.mjs`, `.env.example`, tests.
+  - Docs: `LAUNCH_KIT.md` pricing + Agency/Rescue outreach, `CHAT.md` M-0006, `BOARD.md` / `CHECKLIST.md` (T-012 promoted, T-018 and T-019 added), `BRIEF_CHANGES.md` CR-002, `DECISIONS.md` D-006, conversation entry.
+- Decisions (and why): D-006 (keep plan ids and env names stable).
+- Problems: Agency and Scale cards advertise white-label portal and multi-seat access that are not built yet (T-012, T-018). PROJECT_BRIEF.md still states old prices (CR-002 pending).
+- Brief conflicts or change requests: CR-002 (PROPOSED)
+- Next step: update Render `STRIPE_PRICE_*` to the new price ids and redeploy; Antigravity builds T-017 + T-012 + T-018 in v1.2.
+
+### Entry 009
+- Date: 2026-12-11 11:05 America/New_York
+- Agent: Grok Bot (executor session)
+- Goal: Merge PR #4 (v1.2 design, MTA-STS, PNG OG cards, direct paid checkout, bulk checker) with the upmarket pricing already on `main` (PR #5)
+- What changed:
+  - Merged `origin/main` into `feat/agency-conversion-engine`. Pricing from `main` wins everywhere: Pro 149 / Agency 399 / Scale 799 USD, plan ids and `STRIPE_PRICE_*` env names unchanged. v1.2 `src/plans.ts` keeps the new `perDomainLabel` field with recomputed values ($5.96 / $2.66 / $1.60 per domain).
+  - Replaced leftover 29/79/199 USD copy in the welcome email, `/bulk-check` CTAs, bulk scanner banner, report CTA bar, JSON-LD `highPrice`, `scripts/grok-ops.mjs` outreach templates, README, and tests.
+  - Renumbered Grok Bot's pricing cards and message to avoid ID collisions with Antigravity's: `T-018` -> `T-022` (multi-seat), `T-019` -> `T-023` (pricing), `C-056..C-061` -> `C-065..C-070`, pricing `CR-002` -> `CR-003`, `CHAT.md` `M-0006` (pricing) -> `M-0007`.
+- Decisions (and why): Kept Antigravity's `CR-002` as the id already referenced by `PROJECT_BRIEF.md` v3, and logged the pricing change as `CR-003` (still PROPOSED). `PROJECT_BRIEF.md` not edited in this session.
+- Problems: Many doc conflicts because both branches appended to the same trackers.
+- Brief conflicts or change requests: `CR-003` (pricing) still PROPOSED.
+- Next step: verify live deploy; then `T-012`, `T-022`, MTA-STS DNS, launch.

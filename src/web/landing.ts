@@ -32,13 +32,13 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
         <div>
           <div class="plan-head-row">
             <span class="plan-name">${esc(p.name)}</span>
-            ${id === 'growth' ? '<span class="plan-badge">Most popular</span>' : ''}
+            ${id === 'growth' ? '<span class="plan-badge">Recommended</span>' : ''}
           </div>
           <div class="plan-price">$${esc(p.monthlyUsd)} <span>/mo</span></div>
           <div class="plan-per-domain">${esc(p.perDomainLabel)}</div>
           <ul class="plan-list">
             ${p.features
-              .slice(0, 4)
+              .slice(0, 5)
               .map((f) => `<li>${esc(f)}</li>`)
               .join('')}
           </ul>
@@ -161,7 +161,7 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
         <div class="section-head">
           <div class="mono-label">TRANSPARENT PRICING</div>
           <h2>Pricing that scales with your domain portfolio.</h2>
-          <p>Start free on one domain. Upgrade self-serve via Stripe when your portfolio grows, and cancel anytime in two clicks.</p>
+          <p>A single client domain landing in spam costs thousands in lost pipeline. Agency monitors 150 client domains every 15 minutes for $399/mo (about $2.66 per domain), less than one lost client retainer. Cancel anytime via the Stripe Billing Portal.</p>
         </div>
         <div class="grid-4">${pricingCards}</div>
       </div>
@@ -184,7 +184,7 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
           </div>
           <div class="faq-item">
             <h3>Can agencies import dozens of client domains at once?</h3>
-            <p class="muted" style="margin:0">Yes. Growth (50 domains) and Agency (250 domains) include bulk CSV import, custom DKIM selectors, REST API keys, and printable client audit PDFs. You can test 5 domains free on <a href="/bulk-check">/bulk-check</a>.</p>
+            <p class="muted" style="margin:0">Yes. Pro (up to 25 domains), Agency (up to 150 domains) and Scale (up to 500 domains) include bulk CSV import, custom DKIM selector tracking and shareable report URLs. Agency and Scale add REST API keys. You can test 5 domains free on <a href="/bulk-check">/bulk-check</a>.</p>
           </div>
           <div class="faq-item">
             <h3>How does billing and cancellation work?</h3>
@@ -213,7 +213,7 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
       offers: {
         '@type': 'AggregateOffer',
         lowPrice: '0',
-        highPrice: '199',
+        highPrice: '799',
         priceCurrency: 'USD',
       },
     },

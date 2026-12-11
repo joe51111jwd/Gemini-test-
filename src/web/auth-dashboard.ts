@@ -29,7 +29,7 @@ export function renderAuthPage(
   const subtitle = isSignup
     ? selectedPlan
       ? `${selectedPlan.maxDomains} monitored domains, ${selectedPlan.checkIntervalLabel.toLowerCase()}. Create your workspace below to continue directly to secure Stripe Checkout.`
-      : 'Start monitoring your first domain for free. Upgrade to Starter, Growth, or Agency anytime.'
+      : 'Start monitoring your first domain for free. Upgrade to Pro, Agency, or Scale anytime.'
     : 'Access your monitored domains, drift history, alert channels, and billing settings.';
 
   const planBanner = selectedPlan
@@ -158,7 +158,7 @@ export function renderDashboardPage(user: UserRecord, config: AppConfig, notice?
           <div id="history-mount"></div>
 
           <div class="panel">
-            <h2 style="margin:0 0 8px;font-size:1.12rem">Bulk CSV / List Import (Growth &amp; Agency)</h2>
+            <h2 style="margin:0 0 8px;font-size:1.12rem">Bulk CSV / List Import (Pro, Agency &amp; Scale)</h2>
             <p class="muted" style="margin:0 0 10px;font-size:0.86rem">Paste one domain per line or comma-separated to onboard client portfolios fast.</p>
             <form id="bulk-domain-form">
               <textarea id="bulk-domains-input" class="form-control mono" rows="3" placeholder="client1.com&#10;client2.io"></textarea>
@@ -172,9 +172,9 @@ export function renderDashboardPage(user: UserRecord, config: AppConfig, notice?
             <h2 style="margin:0 0 8px;font-size:1.12rem">Upgrade Plan (Stripe)</h2>
             <p class="muted" style="margin:0 0 12px;font-size:0.86rem">Unlock faster checks, higher domain limits, Slack/Discord/webhooks, bulk import, and API access.</p>
             <div class="stack" style="gap:8px">
-              <button class="btn btn-secondary btn-sm" type="button" data-upgrade-plan="starter">Starter - $29/mo (10 domains, daily)</button>
-              <button class="btn btn-primary btn-sm" type="button" data-upgrade-plan="growth">Growth - $79/mo (50 domains, hourly, API)</button>
-              <button class="btn btn-secondary btn-sm" type="button" data-upgrade-plan="agency">Agency - $199/mo (250 domains, 15-min)</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-upgrade-plan="starter">Pro - $149/mo (25 domains, hourly)</button>
+              <button class="btn btn-primary btn-sm" type="button" data-upgrade-plan="growth">Agency - $399/mo (150 domains, 15-min, white-label) - Recommended</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-upgrade-plan="agency">Scale - $799/mo (500 domains, client portal)</button>
             </div>
           </div>
 
@@ -186,9 +186,9 @@ export function renderDashboardPage(user: UserRecord, config: AppConfig, notice?
                 <label for="channel-type">Type</label>
                 <select id="channel-type" class="form-control">
                   <option value="email">Email (Resend)</option>
-                  <option value="slack">Slack Incoming Webhook (Starter+)</option>
-                  <option value="discord">Discord Webhook (Starter+)</option>
-                  <option value="webhook">HMAC JSON Webhook (Starter+)</option>
+                  <option value="slack">Slack Incoming Webhook (Pro+)</option>
+                  <option value="discord">Discord Webhook (Pro+)</option>
+                  <option value="webhook">HMAC JSON Webhook (Pro+)</option>
                 </select>
               </div>
               <div class="form-group">
@@ -208,7 +208,7 @@ export function renderDashboardPage(user: UserRecord, config: AppConfig, notice?
           </div>
 
           <div class="panel">
-            <h2 style="margin:0 0 8px;font-size:1.12rem">REST API Key (Growth &amp; Agency)</h2>
+            <h2 style="margin:0 0 8px;font-size:1.12rem">REST API Key (Agency &amp; Scale)</h2>
             <p class="muted" style="margin:0 0 10px;font-size:0.84rem">Authenticate automated CI/CD or agency scripts with <code>Authorization: Bearer dp_live_...</code>.</p>
             <button id="generate-apikey-btn" class="btn btn-secondary btn-sm" type="button">Generate / Rotate API Key</button>
             <div id="apikey-output" style="margin-top:10px"></div>

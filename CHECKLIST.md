@@ -215,3 +215,13 @@ Before you say "done", "finished", or "complete", all of these are true:
 ### T-021: Add smoke & outreach commands to scripts/grok-ops.mjs with CLI E2E tests (milestone M6)
 - [x] C-063 Add `smoke` and `outreach` subcommands to `scripts/grok-ops.mjs` + real CLI E2E tests (`test/grok-ops.test.ts`)
 - [x] C-064 Sync `GROK_TASKS.md`, `LAUNCH_KIT.md`, `README.md`, `CHAT.md` (`M-0006`), `HANDOFF.md`, `LEDGER.md` (Entry 007), and conversation log
+
+### T-022: Agency multi-domain workflows and multi-seat team access (milestone M5)
+- [ ] C-065 Client groups/tags over monitored domains, with per-client Slack channel routing and bulk pause/resume/delete
+- [ ] C-066 Multi-seat workspaces: invite teammates by email, owner/member roles, seat checks for Agency and Scale
+- [ ] C-067 Tests for group routing and seat permissions, `npm run check` green
+
+### T-023: Upmarket pricing pivot to Pro 149 / Agency 399 / Scale 799 USD (milestone M5)
+- [x] C-068 New live Stripe monthly prices on existing products, products renamed, Billing Portal switched to new prices
+- [x] C-069 `src/plans.ts` limits and copy, landing, dashboard, alternatives pages, gating copy, `stripe-setup.mjs`, tests, `LAUNCH_KIT.md`
+- [x] C-070 `npm run check` green, CHAT.md M-0007, CR-003 logged

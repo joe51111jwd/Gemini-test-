@@ -37,9 +37,9 @@ describe('Auth, API keys, and Stripe Billing lifecycle', () => {
       DATABASE_PATH: ':memory:',
       SESSION_SECRET: 'test-session-secret-0123456789abcdef',
       STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
-      STRIPE_PRICE_STARTER: 'price_starter_29',
-      STRIPE_PRICE_GROWTH: 'price_growth_79',
-      STRIPE_PRICE_AGENCY: 'price_agency_199',
+      STRIPE_PRICE_STARTER: 'price_pro_149',
+      STRIPE_PRICE_GROWTH: 'price_agency_399',
+      STRIPE_PRICE_AGENCY: 'price_scale_799',
     });
 
     const instance = createApp(config, { stripeAdapter: createMockStripeAdapter() });
@@ -83,7 +83,7 @@ describe('Auth, API keys, and Stripe Billing lifecycle', () => {
       });
       assert.equal(checkoutRes.status, 200);
       const checkoutData = (await checkoutRes.json()) as { url: string };
-      assert.ok(checkoutData.url.includes('price_growth_79'));
+      assert.ok(checkoutData.url.includes('price_agency_399'));
 
       // 5. Reject forged Stripe webhook signature
       const badWebhookRes = await fetch(`${base}/api/billing/webhook`, {
@@ -143,7 +143,7 @@ describe('Auth, API keys, and Stripe Billing lifecycle', () => {
       assert.equal(meViaKeyRes.status, 200);
       const meData = (await meViaKeyRes.json()) as { user: { plan: string; monthlyUsd: number } };
       assert.equal(meData.user.plan, 'growth');
-      assert.equal(meData.user.monthlyUsd, 79);
+      assert.equal(meData.user.monthlyUsd, 399);
 
       // 8. Billing portal works for upgraded customer
       const portalRes = await fetch(`${base}/api/billing/portal`, {

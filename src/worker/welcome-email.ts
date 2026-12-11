@@ -28,7 +28,7 @@ export async function sendWelcomeEmail(
     'Quick 2-minute setup:',
     '1. Add your primary sending domain in your dashboard (instant live DNS + SSL scan).',
     '2. Connect Slack, Discord, or an HMAC webhook for real-time SPF, DMARC, DNSBL, and SSL drift alerts.',
-    '3. Managing 10 to 250 client domains? Upgrade self-serve anytime via Stripe Checkout (Starter $29, Growth $79, Agency $199/mo).',
+    '3. Managing 25 to 500 client domains? Upgrade self-serve anytime via Stripe Checkout (Pro $149, Agency $399, Scale $799/mo).',
     '',
     'DeliverPulse Team',
     config.baseUrl,

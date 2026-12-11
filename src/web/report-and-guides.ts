@@ -114,7 +114,7 @@ export function renderShareableReportPage(
       <div class="container sticky-monitor-inner">
         <div>
           <span class="mono-label" style="color:var(--accent)">24/7 DRIFT PROTECTION</span>
-          <div style="font-weight:500;font-size:0.95rem">Monitor <span class="mono">${esc(report.domain)}</span> automatically: free for 1 domain, Slack/webhook alerts from $29/mo.</div>
+          <div style="font-weight:500;font-size:0.95rem">Monitor <span class="mono">${esc(report.domain)}</span> automatically: free for 1 domain, Slack/webhook alerts from $149/mo.</div>
         </div>
         <div class="inline-actions">
           <button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print Client PDF</button>

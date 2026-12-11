@@ -24,10 +24,11 @@ Kanban board. The work queue for every agent.
 ## Backlog
 <!-- Ideas and later work. Not yet committed. -->
 - T-010 | P2 | unassigned | CHECKLIST.md#t-010 | DMARC aggregate XML (rua) report ingestion and parser (post-v1)
-- T-012 | P3 | unassigned | CHECKLIST.md#t-012 | White-label custom CNAME domain support for Agency client portals (post-v1)
 
 ## Next
 <!-- Ready to start, ordered. Top card is picked first. -->
+- T-012 | P1 | antigravity | CHECKLIST.md#t-012 | White-label client portal (custom CNAME) for Scale + white-label client PDFs for Agency, per CHAT.md M-0007 (M5)
+- T-022 | P1 | antigravity | CHECKLIST.md#t-022 | Agency multi-domain workflows + multi-seat team access, per CHAT.md M-0007 (M5)
 
 ## In Progress
 <!-- One card per agent. -->
@@ -61,3 +62,4 @@ Kanban board. The work queue for every agent.
 - T-019 | P1 | Antigravity | CHECKLIST.md#t-019 | Fix /signup?plan= direct Stripe Checkout handoff, auto ?domain= onboarding, and Resend welcome email (M6) | commit 58521cc, 2026-12-10
 - T-020 | P1 | Antigravity | CHECKLIST.md#t-020 | Ship free 5-domain Agency Bulk Checker (/bulk-check + POST /api/scan/bulk) with tests (M6) | commit effab59, 2026-12-10
 - T-021 | P1 | Antigravity | CHECKLIST.md#t-021 | Add smoke & outreach commands to scripts/grok-ops.mjs with CLI E2E tests (M6) | PR #4, 2026-12-10
+- T-023 | P1 | Grok Bot | CHECKLIST.md#t-023 | Upmarket pricing pivot to Pro 149 / Agency 399 / Scale 799 USD for 10k MRR (M5) | PR #5 (2a635e9), 2026-12-10

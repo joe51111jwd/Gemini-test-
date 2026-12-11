@@ -37,7 +37,7 @@
       ).length;
       const spfCliff = data.results.filter((r) => r.spfLookups >= 9).length;
       const truncatedNote = data.truncated
-        ? `<div class="success-banner" style="margin-bottom:14px">Free bulk triage scans up to ${esc(data.maxFreeDomains)} domains at once. <a href="/signup?plan=agency"><strong>Upgrade to Agency ($199/mo)</strong></a> to CSV-import and monitor up to 250 client domains every 15 minutes.</div>`
+        ? `<div class="success-banner" style="margin-bottom:14px">Free bulk triage scans up to ${esc(data.maxFreeDomains)} domains at once. <a href="/signup?plan=growth"><strong>Upgrade to Agency ($399/mo)</strong></a> to CSV-import and monitor up to 150 client domains every 15 minutes.</div>`
         : '';
       const invalidNote =
         Array.isArray(data.invalid) && data.invalid.length > 0

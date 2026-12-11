@@ -128,7 +128,7 @@ export function createDomainAndScanRouter(
     const plan = getPlan(user.plan);
     if (!plan.bulkCsvImport) {
       res.status(403).json({
-        error: 'Bulk CSV domain import requires the Growth or Agency plan.',
+        error: 'Bulk CSV domain import requires the Pro plan or higher.',
         upgradeRequired: true,
       });
       return;

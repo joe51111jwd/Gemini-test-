@@ -43,14 +43,14 @@ export function renderBulkCheckPage(config: AppConfig, user?: UserRecord): strin
         <div class="panel" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
           <div style="max-width:60ch">
             <div class="step-num">AGENCY &amp; REVOPS MONITORING</div>
-            <h2 style="margin:6px 0 8px;font-weight:500;letter-spacing:-0.025em;font-size:1.65rem">Managing 10 to 250 client domains?</h2>
+            <h2 style="margin:6px 0 8px;font-weight:500;letter-spacing:-0.025em;font-size:1.65rem">Managing 25 to 500 client domains?</h2>
             <p class="muted" style="margin:0">
-              Bulk CSV import, custom DKIM selectors, printable client PDF audits, and automated 15-minute drift alerts to Slack, Discord, email, or HMAC webhooks from $0.80/domain/month.
+              Bulk CSV import, custom DKIM selectors, printable client PDF audits, and automated 15-minute drift alerts to Slack, Discord, email, or HMAC webhooks from $1.60/domain/month.
             </p>
           </div>
           <div class="inline-actions">
-            <a class="btn btn-secondary" href="${esc(growthHref)}">Growth - $79/mo (50 domains)</a>
-            <a class="btn btn-primary" href="${esc(agencyHref)}">Agency - $199/mo (250 domains)</a>
+            <a class="btn btn-primary" href="${esc(growthHref)}">Agency - $399/mo (150 domains)</a>
+            <a class="btn btn-secondary" href="${esc(agencyHref)}">Scale - $799/mo (500 domains)</a>
           </div>
         </div>
       </div>
