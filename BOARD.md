@@ -28,14 +28,13 @@ Kanban board. The work queue for every agent.
 
 ## Next
 <!-- Ready to start, ordered. Top card is picked first. -->
-- T-011 | P1 | unassigned | CHECKLIST.md#t-011 | Add DNSBL/RBL IP blacklist checks for MX/apex hosts with false-positive filtering and tests (M5)
 - T-014 | P1 | unassigned | CHECKLIST.md#t-014 | Build 1-command Stripe setup CLI (scripts/stripe-setup.mjs) and run real 50-domain SaaS benchmark scan (M5)
 - T-015 | P1 | unassigned | CHECKLIST.md#t-015 | Ship /benchmarks, /alternatives/mxtoolbox, /alternatives/easydmarc, print-ready client PDF reports, and conversion upgrades (M5)
 - T-016 | P1 | unassigned | CHECKLIST.md#t-016 | Author LAUNCH_KIT.md with real benchmark copy & prospect pipeline, update GROK_TASKS.md & CHAT.md M-0004, QA, PR #2, and merge (M5)
 
 ## In Progress
 <!-- One card per agent. -->
-- T-013 | P1 | Antigravity | CHECKLIST.md#t-013 | Log CR-001, bump PROJECT_BRIEF.md to v2, and seed M5 customer acquisition cards (M5)
+- T-011 | P1 | Antigravity | CHECKLIST.md#t-011 | Add DNSBL/RBL IP blacklist checks for MX/apex hosts with false-positive filtering and tests (M5)
 
 ## Blocked
 <!-- Format:
@@ -56,3 +55,4 @@ Kanban board. The work queue for every agent.
 - T-007 | P1 | Antigravity | CHECKLIST.md#t-007 | Build DeliverPulse conversion landing page, live scanner, shareable reports, SEO guides, and customer dashboard (M3) | commit 26c7393, 2026-12-10
 - T-008 | P1 | Antigravity | CHECKLIST.md#t-008 | Build Grok Bot Admin Ops API, CLI, GROK_TASKS.md (<= 100 USD budget + playbooks), and CHAT.md handoff (M3) | commit 666af9e, 2026-12-10
 - T-009 | P1 | Antigravity | CHECKLIST.md#t-009 | Run full QA, live browser verification, update framework docs, open PR, and verify green CI (M4) | PR #1, 2026-12-10
+- T-013 | P1 | Antigravity | CHECKLIST.md#t-013 | Log CR-001, bump PROJECT_BRIEF.md to v2, and seed M5 customer acquisition cards (M5) | commit 37b8350, 2026-12-10

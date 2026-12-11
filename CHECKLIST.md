@@ -170,8 +170,8 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [ ] C-039 Backlog item (deferred after v1 launch)
 
 ### T-011: Add DNSBL/RBL IP blacklist checks for MX/apex hosts with false-positive filtering and tests (milestone M5)
-- [ ] C-040 Implement `src/scanner/dnsbl-check.ts` querying SpamCop, Barracuda, and SORBS while filtering `127.255.255.*` query-refused codes
-- [ ] C-041 Wire DNSBL check into `scanDomain` (100-point scale preserved) and add unit tests for listed, clean, and refused cases
+- [x] C-040 Implement `src/scanner/dnsbl-check.ts` querying SpamCop, Barracuda, and SORBS while filtering `127.255.255.*` query-refused codes
+- [x] C-041 Wire DNSBL check into `scanDomain` (100-point scale preserved) and add unit tests for listed, clean, and refused cases
 
 ### T-012: White-label custom CNAME domain support for Agency client portals (post-v1)
 - [ ] C-042 Backlog item (deferred after v1 launch)

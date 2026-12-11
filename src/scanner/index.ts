@@ -6,6 +6,7 @@ import { analyzeSpf } from './spf-check.js';
 import { analyzeDkim, analyzeDmarc } from './dmarc-dkim-check.js';
 import { analyzeMtaStsAndBimi, analyzeMx } from './mx-transport-check.js';
 import { analyzeSsl } from './ssl-check.js';
+import { analyzeDnsbl } from './dnsbl-check.js';
 
 const NETWORK_TIMEOUT_MS = 3000;
 
@@ -198,6 +199,11 @@ export async function scanDomain(
     analyzeSsl(domain, resolvers),
   ]);
 
+  const mxRecords = Array.isArray(mxRes.check.details.records)
+    ? (mxRes.check.details.records as MxRecord[])
+    : [];
+  const dnsblRes = await analyzeDnsbl(domain, mxRecords, resolvers);
+
   const checks = [
     spfRes.check,
     dmarcRes.check,
@@ -206,6 +212,7 @@ export async function scanDomain(
     sslRes.check,
     tlsPolicyRes.mtaSts,
     tlsPolicyRes.bimi,
+    dnsblRes.check,
   ];
 
   const score = Math.min(
@@ -225,6 +232,7 @@ export async function scanDomain(
     ...mxRes.fixes,
     ...sslRes.fixes,
     ...tlsPolicyRes.fixes,
+    ...dnsblRes.fixes,
   ].sort((a, b) => priorityRank[a.priority] - priorityRank[b.priority]);
 
   const failCount = checks.filter((c) => c.status === 'fail').length;
