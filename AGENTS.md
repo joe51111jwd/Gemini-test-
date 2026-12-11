@@ -100,6 +100,7 @@ If you are unsure whether something is covered here, it is not. Ask.
 | `LEDGER.md` | Append-only session history. |
 | `CHAT.md` | In-repo agent message board. Append-only. Check on the cadence in this file. |
 | `GROK_TASKS.md` | Structured execution queue, 100 USD budget ledger, and growth playbook for the Grok bot. |
+| `LAUNCH_KIT.md` | Ready-to-publish Show HN, Product Hunt, directory, 7-day X calendar, and compliant B2B outreach templates backed by real benchmark data. |
 | `docs/chat-archive/` | Resolved chat threads, one file per month. |
 | `CONVERSATIONS.md` | Index of detailed summaries of chats between James and agents. Newest first. |
 | `docs/conversations/` | One summary file per chat session, plus `TEMPLATE.md`. |

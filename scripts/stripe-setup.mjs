@@ -5,7 +5,7 @@
  * and Customer Billing Portal configuration in James's existing Stripe account.
  *
  * Usage:
- *   STRIPE_SECRET_KEY=sk_live_... BASE_URL=https://yourdomain.com node scripts/stripe-setup.mjs
+ *   STRIPE_SECRET_KEY=<stripe-live-secret> BASE_URL=https://yourdomain.com node scripts/stripe-setup.mjs
  *   BASE_URL=https://yourdomain.com node scripts/stripe-setup.mjs --dry-run
  *
  * SECURITY: NEVER commit STRIPE_SECRET_KEY or STRIPE_WEBHOOK_SECRET to git.

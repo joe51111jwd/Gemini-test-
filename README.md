@@ -7,23 +7,25 @@ Built to launch within **100 USD** of starting funds with >95% gross margin (zer
 ## Features
 
 - **Instant Public Email & DNS Health Scanner (`/`, `POST /api/scan`):**
-  - Recursive RFC 7208 **SPF 10-lookup counter** (catches nested `include:` / `redirect=` permerrors, duplicate records, and `+all` spoofing risks).
+  - DNS-over-HTTPS primary resolver (Google DoH + Cloudflare DoH failover) with c-ares fallback so enterprise domains with 30-50+ TXT records never suffer UDP truncation.
+  - Recursive RFC 7208 **SPF 10-lookup counter** with SPF macro (`%{...}`) awareness (catches nested `include:` / `redirect=` permerrors, duplicate records, and `+all` spoofing risks).
   - **DMARC** policy and aggregate reporting (`rua`) validation.
   - **DKIM** public key probing across 14 standard selectors plus customer-defined custom selectors.
   - **MX** resolution with mail provider detection (Google Workspace, Microsoft 365, Proton, Fastmail, Cloudflare, Zoho, Amazon SES, Mimecast, Proofpoint).
-  - **MTA-STS** (`_mta-sts` + HTTPS policy fetch), **BIMI**, and **HTTPS TLS/SSL** expiry & trust checks with strict SSRF / private-IP protection.
+  - **MTA-STS** (`_mta-sts` + HTTPS policy fetch), **BIMI**, **DNSBL/RBL IP Blacklists** (SpamCop, Barracuda, SORBS with `127.255.255.*` query-refused filtering), and **HTTPS TLS/SSL** expiry & trust checks with strict SSRF / private-IP protection.
   - Deterministic **0-100 health score**, **A+ to F grade**, and copy-paste DNS fix records.
 - **Organic Acquisition & SEO Engine:**
-  - Permanent shareable audit reports (`/report/:domain`).
-  - Live embeddable SVG health badges (`/api/badge/:domain.svg`).
-  - Technical SEO guides (`/guides/spf-10-lookup-limit`, `/guides/dmarc-setup`, `/guides/dkim-verification`), `/robots.txt`, and `/sitemap.xml`.
+  - Permanent shareable audit reports (`/report/:domain`) with print-ready executive client PDF mode and 1-field quick monitor capture CTA.
+  - Live empirical 50-domain B2B SaaS Deliverability Benchmark (`/benchmarks`, refreshable via `npm run benchmark`).
+  - High-intent competitor comparison pages (`/alternatives/mxtoolbox`, `/alternatives/easydmarc`).
+  - Live embeddable SVG health badges (`/api/badge/:domain.svg`), technical SEO guides (`/guides/*`), `/robots.txt`, and `/sitemap.xml`.
 - **Self-Serve Monitoring, Drift Diffs, Alerting & Stripe Billing (`/dashboard`):**
   - Free (1 domain, weekly), Starter (29 USD/mo, 10 domains, daily), Growth (79 USD/mo, 50 domains, hourly, bulk CSV, REST API keys), Agency (199 USD/mo, 250 domains, 15-minute checks).
   - Automated background monitor worker (`src/worker/monitor-runner.ts` and `npm run check-due`), field-level DNS/SSL diffing, and multi-channel alerting (Resend email, Slack, Discord, HMAC-SHA256 signed JSON webhook).
-  - Full Stripe Checkout, Stripe Customer Billing Portal, and raw-body HMAC-verified Stripe webhook sync.
-- **Grok Bot Operations Layer:**
+  - Full Stripe Checkout, Stripe Customer Billing Portal, raw-body HMAC-verified Stripe webhook sync, and 1-command idempotent Stripe provisioning (`npm run stripe-setup`).
+- **Grok Bot Operations & Launch Assets:**
   - `ADMIN_API_KEY`-protected `/api/admin/metrics` (truthful MRR from active DB subscriptions), `/api/admin/audit-batch`, and `/api/admin/run-monitors`.
-  - CLI helper in `scripts/grok-ops.mjs` and phased launch/growth runbook in `GROK_TASKS.md`.
+  - CLI helpers (`scripts/grok-ops.mjs`, `scripts/stripe-setup.mjs`, `scripts/run-benchmark.mjs`), phased execution runbook (`GROK_TASKS.md`), and ready-to-publish launch & outreach kit (`LAUNCH_KIT.md`).
 
 ## Tech Stack
 
@@ -61,6 +63,8 @@ Visit `http://localhost:3000`.
 | Typecheck | `npm run typecheck` |
 | Full verification suite | `npm run check` |
 | Live DNS smoke test | `npm run smoke-dns` |
+| Refresh 50-domain benchmark | `npm run benchmark` |
+| Provision Stripe Live (1-cmd) | `STRIPE_SECRET_KEY=... BASE_URL=https://... npm run stripe-setup` |
 | Run due monitor sweep once | `npm run check-due` |
 
 ## Deployment (<= 100 USD Startup Budget)

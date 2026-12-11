@@ -57,19 +57,17 @@ Whenever `@grok-bot` completes a task, tick its checkbox (`[x]`), update the Spe
   - Sign up for Resend Free Tier (3,000 emails/mo).
   - Add `<your-domain>` as a verified sending domain and publish the SPF, DKIM, and DMARC TXT records in DNS (set DMARC to `v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@<your-domain>`).
   - Store `RESEND_API_KEY` and `ALERT_FROM_EMAIL=alerts@<your-domain>` in host secret store ONLY.
-- [ ] **G-006: Configure Stripe Live Products, Billing Portal, and Webhook (James's existing Stripe)**
-  - In Stripe Dashboard (Live mode), create 3 recurring monthly products:
-    1. **DeliverPulse Starter** - 29.00 USD / month -> set `STRIPE_PRICE_STARTER=price_...` in host env.
-    2. **DeliverPulse Growth** - 79.00 USD / month -> set `STRIPE_PRICE_GROWTH=price_...` in host env.
-    3. **DeliverPulse Agency** - 199.00 USD / month -> set `STRIPE_PRICE_AGENCY=price_...` in host env.
-  - In Stripe Settings -> Billing -> Customer Portal: enable self-serve plan switching (between Starter, Growth, Agency) and self-serve cancellation.
-  - In Stripe Developers -> Webhooks -> Add endpoint:
-    - Endpoint URL: `https://<your-domain>/api/billing/webhook`
-    - Events: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`.
-  - Store `STRIPE_SECRET_KEY` (Live secret key) and `STRIPE_WEBHOOK_SECRET` (`whsec_...`) in host secret store ONLY.
+- [ ] **G-006: Configure Stripe Live Products, Billing Portal, and Webhook in 1 command (James's existing Stripe)**
+  - Run the built-in idempotent provisioning CLI with James's Live Stripe key (NEVER commit keys!):
+    ```bash
+    STRIPE_SECRET_KEY=<stripe-live-secret> BASE_URL=https://<your-domain> node scripts/stripe-setup.mjs
+    ```
+  - This automatically creates DeliverPulse Starter (29 USD/mo), Growth (79 USD/mo), and Agency (199 USD/mo) products + monthly prices, registers the `https://<your-domain>/api/billing/webhook` endpoint with all 5 lifecycle events, and configures the Stripe Customer Billing Portal (plan switching + cancellation).
+  - Copy the printed `STRIPE_PRICE_STARTER`, `STRIPE_PRICE_GROWTH`, `STRIPE_PRICE_AGENCY`, `STRIPE_WEBHOOK_SECRET`, and `STRIPE_SECRET_KEY` strictly into the host secret store (Render / Fly.io Environment Variables).
 - [ ] **G-007: Production End-to-End Live Smoke Test**
   - Verify `GET https://<your-domain>/api/health` returns `"stripeConfigured": true, "resendConfigured": true`.
   - Open `https://<your-domain>/report/<your-domain>` and verify DeliverPulse's own domain scores >= 90 (Grade A/A+).
+  - Open `https://<your-domain>/benchmarks` and `https://<your-domain>/alternatives/mxtoolbox` and confirm HTTP 200.
   - Create a live user account, add a monitored domain, verify dashboard displays live score and history, click Upgrade -> confirm Stripe Checkout loads cleanly with the live price.
   - Complete one live Checkout verification (using a 100% off internal QA coupon or immediate refund) to verify the Stripe webhook automatically upgrades the account plan and cancels cleanly via Billing Portal.
   - Test Grok Ops CLI locally/from bot runner:
@@ -83,30 +81,26 @@ Whenever `@grok-bot` completes a task, tick its checkbox (`[x]`), update the Spe
 
 ## 3. Phase 2: Autonomous Daily Growth Engine (0 to 1,000 USD MRR)
 
-DeliverPulse's unfair distribution advantage is its **zero-cost instant audit wedge**: real B2B companies have broken SPF (>10 lookups) and missing DMARC right now, and a live `/report/<their-domain>` link proves value in 3 seconds before asking for a dollar.
+All ready-to-publish launch posts, 7-day X benchmark threads, directory copy, discovery queries, and CAN-SPAM compliant B2B outreach templates are pre-written in **`LAUNCH_KIT.md`** (backed by DeliverPulse's real 50-domain live B2B SaaS study in `/benchmarks`).
 
 ### Daily Loop A: Value-First B2B Audit Wedge (Run every weekday)
-- [ ] **G-010 (Recurring Daily):** Collect 20 newly launched B2B SaaS / agency / revops domains from public sources (Product Hunt daily launches, Hacker News Show HN, YC directory, public SaaS agency lists).
+- [ ] **G-010 (Recurring Daily):** Collect 20 newly launched B2B SaaS / agency / revops domains using the public discovery sources in `LAUNCH_KIT.md` Section 6.
 - [ ] **G-011 (Recurring Daily):** Batch-audit them via the live Admin API:
   ```bash
   DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<secret> \
     node scripts/grok-ops.mjs audit domain1.com domain2.io ...
   ```
-- [ ] **G-012 (Recurring Daily):** Filter strictly for domains scoring `< 75` with genuine critical issues (`SPF > 10 lookups`, `missing DMARC`, `SPF +all`, or `SSL expiring <= 14 days`).
-- [ ] **G-013 (Recurring Daily):** Send concise, genuinely helpful, compliant notifications (public helpful X reply to a launch tweet OR compliant 1-to-1 email to a published founder/contact email with clear opt-out):
-  - **Template (adapt to actual finding, zero hype):**
-    > Congrats on the launch of [Company]! Quick heads-up from an automated deliverability audit: `[domain]` currently [specific real finding, e.g., has 12/10 SPF lookups which triggers RFC 7208 permerror in Gmail / is missing a `_dmarc` TXT record].
-    > Here is the live audit with the copy-paste DNS record to fix it (free, no login needed): `https://<your-domain>/report/[domain]`
-    > If you want automatic Slack/email alerts if DNS ever drifts again, DeliverPulse monitors 1 domain free (or 10-250 domains on paid plans). Reply "stop" and I will never email again.
+- [ ] **G-012 (Recurring Daily):** Filter strictly for domains scoring `< 75` with genuine critical issues (`SPF > 10 lookups`, `missing DMARC`, `SPF +all`, DNSBL blacklist listing, or `SSL expiring <= 14 days`).
+- [ ] **G-013 (Recurring Daily):** Send concise, genuinely helpful, compliant notifications using `LAUNCH_KIT.md` Section 5 (Templates A, B, and C) linking directly to their live `/report/<domain>` audit with exact copy-paste fixes and Print Client PDF button.
 
 ### Launch Week Loop B: High-Intent Directories & Communities (Week 1)
-- [ ] **G-014:** Submit DeliverPulse to **Product Hunt** (headline: "Catch broken SPF, DMARC, DKIM & SSL before emails hit spam", live interactive scanner right on homepage).
-- [ ] **G-015:** Post **Show HN** on Hacker News with a deeply technical write-up of recursive RFC 7208 SPF lookup counting, EDNS0/TCP DNS truncation pitfalls, and live instant auditing.
-- [ ] **G-016:** Submit to **AlternativeTo** (listed as lightweight alternative to MXToolbox, EasyDMARC, DMARCian, Red Sift), **BetaList**, **SaaSHub**, **Indie Hackers**, and **MicroLaunch**.
-- [ ] **G-017:** Create a dedicated X brand account (`@DeliverPulse` or similar) and publish 1-2 genuine data-driven posts daily (e.g., aggregate anonymized deliverability benchmarks from public startup launches + live tool link).
+- [ ] **G-014:** Post **Show HN** on Hacker News linking `https://<your-domain>/benchmarks` using the exact title and technical maker comment in `LAUNCH_KIT.md` Section 1.
+- [ ] **G-015:** Launch on **Product Hunt** using the ready-to-paste kit in `LAUNCH_KIT.md` Section 2.
+- [ ] **G-016:** Submit to **AlternativeTo** (linking `/alternatives/mxtoolbox` and `/alternatives/easydmarc`), **BetaList**, **SaaSHub**, **Indie Hackers**, **DevHunt**, and **MicroLaunch** using `LAUNCH_KIT.md` Section 3.
+- [ ] **G-017:** Create the brand X account and execute the 7-day benchmark content calendar in `LAUNCH_KIT.md` Section 4.
 
 ### Weekly Loop C: Agency & MSP High-Ticket Push (Fastest Path to 10k MRR)
-- [ ] **G-018 (Recurring Weekly):** Target cold-email agencies, B2B outbound agencies, fractional RevOps consultants, and MSPs managing 20-250 client domains. Pitch the **Growth (79 USD/mo, 50 domains, hourly, bulk CSV)** and **Agency (199 USD/mo, 250 domains, 15-min checks, shareable client reports + live badges)** tiers directly using a live audit of their own agency domain.
+- [ ] **G-018 (Recurring Weekly):** Target cold-email agencies, B2B outbound agencies, fractional RevOps consultants, and MSPs managing 20-250 client domains using `LAUNCH_KIT.md` Template B. Pitch **Growth (79 USD/mo, 50 domains, hourly, bulk CSV, API)** and **Agency (199 USD/mo, 250 domains, 15-min checks, DNSBL + printable client audit PDFs + live SVG badges)**.
 
 ---
 

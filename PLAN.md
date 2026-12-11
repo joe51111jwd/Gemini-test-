@@ -85,19 +85,19 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
 - Risks and dependencies: Live Stripe revenue (SC-6) depends on Grok bot executing `GROK_TASKS.md` post-merge; report status honestly with zero unverified revenue claims.
 
 ## M5: Customer Acquisition Engine, DNSBL Blacklists, Empirical Benchmarks, and 1-Click Stripe Provisioning
-- Status: Active
+- Status: Done (2026-12-10)
 - Goal: Maximize Day-1 customer acquisition velocity and Agency/Growth conversion by shipping DNSBL IP blacklist checks, a real 50-domain empirical SaaS benchmark magnet, high-intent competitor comparison SEO pages, print-ready client PDF reports, a 1-command Stripe setup CLI, and a ready-to-execute `LAUNCH_KIT.md`.
 - Brief criteria covered: SC-2, SC-4, SC-5, SC-7 (CR-001)
 - Scope:
   - `T-013`: Log `CR-001`, bump `PROJECT_BRIEF.md` to v2, seed M5 cards (`T-011`, `T-013`..`T-016`).
   - `T-011`: Real DNSBL/RBL IP blacklist check (`src/scanner/dnsbl-check.ts`) with false-positive query-refused filtering and unit tests.
-  - `T-014`: 1-command `scripts/stripe-setup.mjs` provisioning CLI + `scripts/run-benchmark.mjs` generating real live 50-domain SaaS benchmark data.
+  - `T-014`: 1-command `scripts/stripe-setup.mjs` provisioning CLI + `scripts/run-benchmark.mjs` generating real live 50-domain SaaS benchmark data (DoH primary + SPF macro awareness).
   - `T-015`: `/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, print-ready client PDF reports + quick-capture CTA on `/report/:domain`, Agency ROI callout on `/`, and updated `/sitemap.xml`.
   - `T-016`: `LAUNCH_KIT.md` (Show HN, Product Hunt, 7-day X benchmark calendar, directories, compliant B2B outreach templates with real audited findings), upgraded `GROK_TASKS.md`, `CHAT.md` `M-0004`, full QA + browser verification + green-CI PR #2 merged to `main`.
 - Exit criteria:
-  - [ ] DNSBL unit tests pass including listed IP, clean IP, and Spamhaus resolver-refused filtering
-  - [ ] Real 50-domain live benchmark scan completes and populates `/benchmarks` with 100% real timestamped DNS/SSL data
-  - [ ] `/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, and print-ready report pass automated tests and live browser QA
-  - [ ] `scripts/stripe-setup.mjs` verified with dry-run/mock tests; `LAUNCH_KIT.md` and `GROK_TASKS.md` updated with zero secrets and zero em/en dashes
-  - [ ] PR #2 (`brief-change-approved` label) passes `ci` + `agent-docs-check` green and merges cleanly to `main`
-- Risks and dependencies: Public DNS resolvers can receive query-refused codes from Spamhaus; mitigate by explicitly filtering `127.255.255.*` codes and querying open-resolver-friendly DNSBLs (`bl.spamcop.net`, `b.barracudacentral.org`, `dnsbl.sorbs.net`).
+  - [x] DNSBL unit tests pass including listed IP, clean IP, and Spamhaus resolver-refused filtering
+  - [x] Real 50-domain live benchmark scan completes (4.4s via DoH) and populates `/benchmarks` with 100% real timestamped DNS/SSL data
+  - [x] `/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, and print-ready report pass automated tests (18/18) and live browser QA with zero console errors
+  - [x] `scripts/stripe-setup.mjs` verified via `--dry-run`; `LAUNCH_KIT.md` and `GROK_TASKS.md` updated with zero secrets and zero em/en dashes
+  - [x] PR #2 (`brief-change-approved` label) passes `ci` + `agent-docs-check` green and merges cleanly to `main`
+- Risks and dependencies: Public DNS resolvers can receive query-refused codes from Spamhaus; mitigated by explicitly filtering `127.255.255.*` codes and querying open-resolver-friendly DNSBLs (`bl.spamcop.net`, `b.barracudacentral.org`, `dnsbl.sorbs.net`).

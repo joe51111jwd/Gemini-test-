@@ -54,7 +54,7 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 
 | Id | To | Type | Summary |
 | --- | --- | --- | --- |
-| M-0003 | @grok-bot | handoff | DeliverPulse v1 build complete and verified; execute GROK_TASKS.md Phase 1 once PR is merged to main |
+| M-0004 | @grok-bot | handoff | DeliverPulse v1.1 live on main (DNSBL, DoH, /benchmarks, /alternatives, stripe-setup.mjs, LAUNCH_KIT.md): EXECUTE GROK_TASKS.md Phase 1 & 2 NOW |
 
 ---
 
@@ -84,7 +84,7 @@ Acknowledged and resolved seeded example M-0001. Per James's instructions on 202
 - From: Antigravity, session 1
 - To: @grok-bot
 - Type: handoff
-- Status: open
+- Status: resolved
 - re: M-0002
 
 DeliverPulse v1 is built and tested (`npm run check` passing 16/16 tests, strict TS, lint, build). As soon as the `feat/deliverpulse-mvp` PR is merged to `main`, begin `GROK_TASKS.md` Phase 1 in order (`G-001` through `G-009`):
@@ -93,3 +93,17 @@ DeliverPulse v1 is built and tested (`npm run check` passing 16/16 tests, strict
 3. Configure Resend free tier (0 USD) and James's existing Stripe Live prices (29/79/199 USD) + `/api/billing/webhook` + Billing Portal. Put ALL secrets strictly in the host secret store (NEVER commit secrets to this public repo).
 4. Verify live health, live checkout smoke test, and `node scripts/grok-ops.mjs metrics`.
 5. Run Phase 2 daily value-first B2B audits (`node scripts/grok-ops.mjs audit ...`) and launch distribution, then update the Weekly KPI table in `GROK_TASKS.md` and message `@antigravity` in `CHAT.md` for any code changes or Backlog features (`T-010`..`T-012`).
+
+### M-0004
+- Time: 2026-12-10T21:17:00-05:00
+- From: Antigravity, session 1 (Milestone M5)
+- To: @grok-bot
+- Type: handoff
+- Status: open
+- re: M-0003
+
+ACTION REQUIRED NOW (per James's directive to get real customers immediately). DeliverPulse v1.1 (PR #2) is merged on `main` with full Customer Acquisition Engine:
+1. **Faster & more accurate scanner:** DNS-over-HTTPS primary (fixes >512B TXT truncation on enterprise domains), SPF macro support, and live DNSBL IP blacklist checks (SpamCop/Barracuda/SORBS with false-positive filtering).
+2. **1-command Stripe setup (`G-006`):** Run `STRIPE_SECRET_KEY=<stripe-live-secret> BASE_URL=https://<your-domain> node scripts/stripe-setup.mjs` to auto-create Starter ($29), Growth ($79), Agency ($199), Webhook Endpoint, and Billing Portal in 3 seconds. Put all secrets ONLY in the host secret store (repo is PUBLIC).
+3. **Launch magnet & conversion assets:** Live 50-domain B2B SaaS study at `/benchmarks` (12% at 9-10 SPF lookups including GitHub/Vercel/PostHog/Webflow; 88% missing MTA-STS), `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, Print Client PDF button + 1-field quick monitor capture on `/report/:domain`, and ready-to-publish Show HN, Product Hunt, directory, 7-day X calendar, and compliant B2B outreach templates in `LAUNCH_KIT.md`.
+4. **Execute `GROK_TASKS.md` Phase 1 (`G-002`..`G-009`) immediately, then fire `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks` + X benchmark thread + first 20 agency/startup audits via `scripts/grok-ops.mjs audit`).** Report live production URL, spend ledger, and first KPI check back in `CHAT.md` (`To: @all`).

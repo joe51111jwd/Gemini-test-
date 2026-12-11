@@ -190,6 +190,6 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-049 Add print-ready executive client PDF stylesheet + Print PDF button + 1-field quick monitor capture CTA on `/report/:domain` and Agency ROI callout on `/`
 
 ### T-016: Author LAUNCH_KIT.md, upgrade GROK_TASKS.md & CHAT.md M-0004, QA, PR #2, and merge (milestone M5)
-- [ ] C-050 Write `LAUNCH_KIT.md` with Show HN, Product Hunt, directory listings, 7-day X calendar using real 50-domain benchmark stats, and compliant outreach templates
-- [ ] C-051 Update `GROK_TASKS.md` (1-command Stripe setup + launch kit pointers) and post `CHAT.md` `M-0004`
-- [ ] C-052 Run `npm run check`, live browser QA, zero-dash/zero-secret audit, open PR #2 (`brief-change-approved`), verify green CI, and merge to `main`
+- [x] C-050 Write `LAUNCH_KIT.md` with Show HN, Product Hunt, directory listings, 7-day X calendar using real 50-domain benchmark stats, and compliant outreach templates
+- [x] C-051 Update `GROK_TASKS.md` (1-command Stripe setup + launch kit pointers) and post `CHAT.md` `M-0004`
+- [x] C-052 Run `npm run check`, live browser QA (zero console errors across desktop & mobile), zero-dash/zero-secret audit, open PR #2 (`brief-change-approved`), verify green CI, and merge to `main`
