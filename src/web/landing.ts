@@ -9,11 +9,13 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
   const pricingCards = PLAN_ORDER.map((id) => {
     const p = PLANS[id];
     const featured = id === 'growth' ? ' featured' : '';
+    const badge = id === 'growth' ? '<div class="plan-badge">Recommended</div>' : '';
     const ctaHref = user ? '/dashboard' : `/signup?plan=${id}`;
     const ctaLabel = id === 'free' ? 'Start free' : `Choose ${p.name}`;
     return `
       <article class="plan-card${featured}">
         <div>
+          ${badge}
           <div class="plan-name">${esc(p.name)}</div>
           <div class="plan-price">$${esc(p.monthlyUsd)} <span>/month</span></div>
           <p class="plan-tagline">${esc(p.tagline)}</p>
@@ -96,8 +98,8 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
-          <h2>Simple, high-margin pricing that scales with your domain portfolio</h2>
-          <p>A single client domain landing in spam costs thousands in lost pipeline. Monitor 50 domains hourly for $1.58/domain or 250 agency domains every 15 minutes for $0.80/domain. Cancel anytime via Stripe Billing Portal.</p>
+          <h2>Pricing that scales with your domain portfolio</h2>
+          <p>A single client domain landing in spam costs thousands in lost pipeline. Agency monitors 150 client domains every 15 minutes for $399/mo (about $2.66 per domain), less than one lost client retainer. Cancel anytime via Stripe Billing Portal.</p>
         </div>
         <div class="grid-4">${pricingCards}</div>
       </div>
@@ -119,7 +121,7 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
           </div>
           <div class="panel">
             <h3 style="margin-top:0">Can agencies import dozens of client domains at once?</h3>
-            <p class="muted" style="margin-bottom:0">Yes. Growth (up to 50 domains) and Agency (up to 250 domains) include bulk CSV/newline domain import, custom DKIM selector tracking, REST API keys, and shareable report URLs.</p>
+            <p class="muted" style="margin-bottom:0">Yes. Pro (up to 25 domains), Agency (up to 150 domains, Recommended), and Scale (up to 500 domains) include bulk CSV/newline domain import, custom DKIM selector tracking, REST API keys, and shareable report URLs.</p>
           </div>
           <div class="panel">
             <h3 style="margin-top:0">How does billing and cancellation work?</h3>

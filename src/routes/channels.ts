@@ -48,7 +48,7 @@ export function createChannelsRouter(
     }
     if (type !== 'email' && user.plan === 'free') {
       res.status(403).json({
-        error: 'Slack, Discord, and webhook alert channels require Starter or higher.',
+        error: 'Slack, Discord, and webhook alert channels require Pro or higher.',
         upgradeRequired: true,
       });
       return;

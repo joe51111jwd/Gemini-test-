@@ -198,3 +198,13 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [ ] C-053 Apply the 8-point Design & Taste Upgrade Brief in `CHAT.md` `M-0005` (type system, one accent, product-as-hero, local grain gradient, hairline grid, dense benchmark band, copy/pricing cleanup, report page + OG images)
 - [ ] C-054 Serve `mta-sts.getdeliverpulse.com/.well-known/mta-sts.txt` (mode: testing) so the own-domain score can reach >= 90
 - [ ] C-055 Run `npm run check`, attach desktop (1440) and mobile (390) screenshots of `/`, `/benchmarks`, `/report/github.com` to the PR, zero-dash/zero-secret audit, green CI
+
+### T-018: Agency multi-domain workflows and multi-seat team access (milestone M5)
+- [ ] C-056 Client groups/tags over monitored domains, with per-client Slack channel routing and bulk pause/resume/delete
+- [ ] C-057 Multi-seat workspaces: invite teammates by email, owner/member roles, seat checks for Agency and Scale
+- [ ] C-058 Tests for group routing and seat permissions, `npm run check` green
+
+### T-019: Upmarket pricing pivot to Pro 149 / Agency 399 / Scale 799 USD (milestone M5)
+- [x] C-059 New live Stripe monthly prices on existing products, products renamed, Billing Portal switched to new prices
+- [x] C-060 `src/plans.ts` limits and copy, landing, dashboard, alternatives pages, gating copy, `stripe-setup.mjs`, tests, `LAUNCH_KIT.md`
+- [x] C-061 `npm run check` green, CHAT.md M-0006, CR-002 logged

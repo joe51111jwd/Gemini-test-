@@ -43,7 +43,7 @@ describe('SQLite schema migrations and repositories', () => {
       });
       assert.equal(dom.checkIntervalMinutes, 10080);
 
-      // Upgrading plan atomically updates check interval on existing domains
+      // Upgrading plan atomically updates check interval on existing domains (Agency = 15 min)
       const upgraded = users.syncSubscription({
         userId: user.id,
         plan: 'growth',
@@ -55,11 +55,11 @@ describe('SQLite schema migrations and repositories', () => {
       assert.equal(upgraded?.plan, 'growth');
 
       const refreshedDom = domains.findByIdForUser(dom.id, user.id);
-      assert.equal(refreshedDom?.checkIntervalMinutes, 60);
+      assert.equal(refreshedDom?.checkIntervalMinutes, 15);
 
       // Metrics strictly reflect active DB subscriptions
       const metrics = alerts.getBusinessMetrics();
-      assert.equal(metrics.mrrUsd, 79);
+      assert.equal(metrics.mrrUsd, 399);
       assert.equal(metrics.activePaidSubscribers, 1);
       assert.equal(metrics.subscribersByPlan.growth, 1);
     } finally {
