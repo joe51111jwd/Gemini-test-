@@ -41,3 +41,17 @@ Never delete or rewrite old requests.
 - Conflicts checked: No contradictions with existing brief sections, stack, or constraints. Zero fake data (benchmark stats come strictly from real live scans run by `scripts/run-benchmark.mjs`); zero secrets in git; strictly CAN-SPAM/X-ToS compliant outreach copy.
 - Decided by: Antigravity (authorized under D-002), 2026-12-10
 - Resulting version: 2
+
+### CR-002: Add direct paid-plan Stripe checkout handoff on signup, free 5-domain Agency Bulk Checker (/bulk-check), welcome email activation, and grok-ops smoke + outreach automation
+- Status: APPROVED (per D-002: James's 2026-12-10 autonomous brief rule)
+- Requested by: Antigravity (executing James's 2026-12-10 directive: "dont ask anymore questions. just act. you need to get costmers"), 2026-12-10
+- Brief version affected: 2
+- Section(s): Section 3 (Scope), Section 6 (Success criteria), Section 9 (Version history)
+- Current text: Public scanning supports single-domain checks (`POST /api/scan`), `/signup?plan=` redirects to Free `/dashboard` instead of continuing straight into Stripe Checkout, and `scripts/grok-ops.mjs` exposes `metrics`, `audit`, and `run-monitors`.
+- Proposed text: Fix the paid-signup conversion funnel so `/signup?plan=starter|growth|agency` displays the selected plan and launches Stripe Checkout immediately after account creation (and auto-adds `?domain=` when arriving from a report); send a non-blocking Resend welcome email on signup when configured; ship a rate-limited free 5-domain Agency Bulk Checker (`/bulk-check` + `POST /api/scan/bulk`) converting agencies/MSPs directly into Growth (79 USD) and Agency (199 USD) plans; and extend `scripts/grok-ops.mjs` with `smoke` (1-command `G-007` production check) and `outreach` (deterministic CAN-SPAM compliant founder/agency/devops outreach drafter from live audit failures).
+- Why: Eliminates a real paid-checkout drop-off leak on pricing CTA clicks, adds the highest-LTV agency multi-domain lead magnet, and automates `@grok-bot`'s production smoke test and daily prospect outreach generation.
+- Impact: Adds Milestone M6 (`T-017`..`T-020`) to `PLAN.md`, `BOARD.md`, and `CHECKLIST.md`; zero additional infrastructure cost (stays within 100 USD cap and 0 USD per-scan cost).
+- Conflicts checked: No contradictions with existing brief sections, stack, or constraints. Rate-limited public bulk endpoint (max 5 domains/call, SSRF-protected); strictly CAN-SPAM compliant outreach copy based solely on live scan results; zero secrets in git.
+- Decided by: Antigravity (authorized under D-002), 2026-12-10
+- Resulting version: 3
+
