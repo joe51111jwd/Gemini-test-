@@ -16,6 +16,7 @@
    - Accounts/KYC/Stripe status: "i alr have a bank acc connected and stripe. all kyc stuff is done".
    - Business model choice: "you pick whateer makes money".
    - Brief lock approval gate: "dont require approval. remove that".
+3. After PR #1 was opened with 4 green GitHub Actions checks, James merged PR #1 (`e083113`), selected merging + scheduling a recurring check-in, and followed up with: "dont ask anymore questions. just act. you need to get costmers".
 
 ## What James referred to
 - **Repos and projects:** `joe51111jwd/Gemini-test-` (this public GitHub repo, newly bootstrapped from `joe51111jwd/agent-framework`).

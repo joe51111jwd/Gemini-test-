@@ -24,14 +24,18 @@ Kanban board. The work queue for every agent.
 ## Backlog
 <!-- Ideas and later work. Not yet committed. -->
 - T-010 | P2 | unassigned | CHECKLIST.md#t-010 | DMARC aggregate XML (rua) report ingestion and parser (post-v1)
-- T-011 | P2 | unassigned | CHECKLIST.md#t-011 | DNSBL/RBL IP blacklist lookup checks for MX hosts (post-v1)
 - T-012 | P3 | unassigned | CHECKLIST.md#t-012 | White-label custom CNAME domain support for Agency client portals (post-v1)
 
 ## Next
 <!-- Ready to start, ordered. Top card is picked first. -->
+- T-011 | P1 | unassigned | CHECKLIST.md#t-011 | Add DNSBL/RBL IP blacklist checks for MX/apex hosts with false-positive filtering and tests (M5)
+- T-014 | P1 | unassigned | CHECKLIST.md#t-014 | Build 1-command Stripe setup CLI (scripts/stripe-setup.mjs) and run real 50-domain SaaS benchmark scan (M5)
+- T-015 | P1 | unassigned | CHECKLIST.md#t-015 | Ship /benchmarks, /alternatives/mxtoolbox, /alternatives/easydmarc, print-ready client PDF reports, and conversion upgrades (M5)
+- T-016 | P1 | unassigned | CHECKLIST.md#t-016 | Author LAUNCH_KIT.md with real benchmark copy & prospect pipeline, update GROK_TASKS.md & CHAT.md M-0004, QA, PR #2, and merge (M5)
 
 ## In Progress
 <!-- One card per agent. -->
+- T-013 | P1 | Antigravity | CHECKLIST.md#t-013 | Log CR-001, bump PROJECT_BRIEF.md to v2, and seed M5 customer acquisition cards (M5)
 
 ## Blocked
 <!-- Format:
