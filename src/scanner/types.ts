@@ -1,6 +1,6 @@
 export type CheckStatus = 'pass' | 'warn' | 'fail';
 
-export type CheckKey = 'spf' | 'dmarc' | 'dkim' | 'mx' | 'ssl' | 'mta_sts' | 'bimi';
+export type CheckKey = 'spf' | 'dmarc' | 'dkim' | 'mx' | 'ssl' | 'mta_sts' | 'bimi' | 'dnsbl';
 
 export type Grade = 'A+' | 'A' | 'B' | 'C' | 'D' | 'F';
 

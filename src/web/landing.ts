@@ -58,9 +58,9 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
         </div>
 
         <div class="proof-strip">
-          <div><strong>7 live protocol checks:</strong> SPF (RFC 7208 recursive lookup count), DMARC, DKIM, MX, MTA-STS, BIMI, SSL</div>
-          <div><strong>Zero agents to install:</strong> Pure external DNS &amp; TLS verification</div>
-          <div><strong>Instant alerts:</strong> Email, Slack, Discord, or signed webhooks</div>
+          <div><strong>8 live protocol checks:</strong> SPF (RFC 7208 recursive lookup count), DMARC, DKIM, MX, MTA-STS, BIMI, DNSBL IP blacklists, SSL</div>
+          <div><strong>Zero agents to install:</strong> Pure external DoH DNS &amp; TLS verification</div>
+          <div><strong>2026 live data:</strong> <a href="/benchmarks">12% of top SaaS leaders sit at 9-10 SPF lookups</a></div>
         </div>
 
         <div id="scan-results-mount" class="scan-results" aria-live="polite"></div>
@@ -77,7 +77,7 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
           <article class="feature-step">
             <div class="step-num">01 / AUDIT</div>
             <h3>RFC-accurate live diagnostics</h3>
-            <p>Recursively resolves nested SPF includes to catch the 10-lookup permerror trap, validates DMARC alignment, probes 14+ DKIM selectors, detects mail providers, and checks TLS expiry.</p>
+            <p>Recursively resolves nested SPF includes via DNS-over-HTTPS, validates DMARC alignment, probes 14+ DKIM selectors, checks SpamCop/Barracuda/SORBS DNSBL blacklists, and inspects TLS expiry.</p>
           </article>
           <article class="feature-step">
             <div class="step-num">02 / MONITOR</div>
@@ -86,8 +86,8 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
           </article>
           <article class="feature-step">
             <div class="step-num">03 / ALERT</div>
-            <h3>Self-serve alerts &amp; client reports</h3>
-            <p>Route alerts straight to Slack, Discord, email, or HMAC-signed webhooks. Share live audit links, embed SVG status badges, or export CSV/JSON client reports in one click.</p>
+            <h3>Self-serve alerts &amp; client PDF reports</h3>
+            <p>Route alerts straight to Slack, Discord, email, or HMAC-signed webhooks. Export print-ready client audit PDFs, share live report URLs, or embed SVG badges in one click.</p>
           </article>
         </div>
       </div>
@@ -97,7 +97,7 @@ export function renderLandingPage(config: AppConfig, user?: UserRecord): string 
       <div class="container">
         <div class="section-head">
           <h2>Simple, high-margin pricing that scales with your domain portfolio</h2>
-          <p>Start free with unlimited instant scans and 1 monitored domain. Upgrade or cancel anytime via self-serve Stripe Billing Portal.</p>
+          <p>A single client domain landing in spam costs thousands in lost pipeline. Monitor 50 domains hourly for $1.58/domain or 250 agency domains every 15 minutes for $0.80/domain. Cancel anytime via Stripe Billing Portal.</p>
         </div>
         <div class="grid-4">${pricingCards}</div>
       </div>

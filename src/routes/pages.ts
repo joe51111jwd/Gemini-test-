@@ -13,6 +13,11 @@ import {
   renderHealthBadgeSvg,
   renderShareableReportPage,
 } from '../web/report-and-guides.js';
+import {
+  ALTERNATIVE_PAGES,
+  renderAlternativePage,
+  renderBenchmarksPage,
+} from '../web/benchmarks-and-alternatives.js';
 import { renderAuthPage, renderDashboardPage } from '../web/auth-dashboard.js';
 
 export function createPagesRouter(
@@ -124,6 +129,19 @@ export function createPagesRouter(
     res.type('image/svg+xml').send(renderHealthBadgeSvg(hostname, score, grade));
   });
 
+  router.get('/benchmarks', (req: AuthenticatedRequest, res) => {
+    res.type('html').send(renderBenchmarksPage(config, req.user));
+  });
+
+  router.get('/alternatives/:slug', (req: AuthenticatedRequest, res) => {
+    const html = renderAlternativePage(String(req.params.slug ?? ''), config, req.user);
+    if (!html) {
+      res.status(404).type('text/plain').send('Comparison page not found.');
+      return;
+    }
+    res.type('html').send(html);
+  });
+
   router.get('/guides/:slug', (req: AuthenticatedRequest, res) => {
     const html = renderGuidePage(String(req.params.slug ?? ''), config, req.user);
     if (!html) {
@@ -144,6 +162,8 @@ export function createPagesRouter(
   router.get('/sitemap.xml', (_req, res) => {
     const urls = [
       `${config.baseUrl}/`,
+      `${config.baseUrl}/benchmarks`,
+      ...Object.keys(ALTERNATIVE_PAGES).map((slug) => `${config.baseUrl}/alternatives/${slug}`),
       ...Object.keys(SEO_GUIDES).map((slug) => `${config.baseUrl}/guides/${slug}`),
     ];
     const items = urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n');

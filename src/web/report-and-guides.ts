@@ -66,7 +66,8 @@ export function renderShareableReportPage(
                 <div style="margin-top:4px">${esc(report.summary)}</div>
               </div>
             </div>
-            <div class="inline-actions">
+            <div class="inline-actions no-print">
+              <button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print / Save Client PDF</button>
               <a class="btn btn-secondary btn-sm" href="/report/${encodeURIComponent(report.domain)}?fresh=1">Re-run live check</a>
               <a class="btn btn-primary btn-sm" href="/signup?domain=${encodeURIComponent(report.domain)}">Monitor ${esc(report.domain)} 24/7</a>
             </div>
@@ -75,11 +76,21 @@ export function renderShareableReportPage(
           <div class="checks-list">${checksHtml}</div>
 
           <div class="fixes-section">
-            <h3>Actionable DNS &amp; SSL Fixes</h3>
+            <h3>Actionable DNS, Blacklist &amp; SSL Fixes</h3>
             ${fixesHtml}
           </div>
 
-          <div class="fixes-section">
+          <div class="fixes-section no-print">
+            <h3>Get Alerted Automatically If ${esc(report.domain)} Breaks</h3>
+            <p class="muted" style="margin-top:0">Receive instant alerts via email, Slack, Discord, or webhook the moment SPF lookups exceed 10, DMARC changes, an IP lands on a DNSBL, or SSL nears expiry.</p>
+            <form action="/signup" method="GET" class="scanner-form" style="max-width:560px">
+              <input type="hidden" name="domain" value="${esc(report.domain)}" />
+              <input class="scanner-input" type="email" name="email" placeholder="you@company.com" required />
+              <button class="btn btn-primary" type="submit">Start Free Monitoring</button>
+            </form>
+          </div>
+
+          <div class="fixes-section no-print">
             <h3>Embed Live Status Badge</h3>
             <p class="muted" style="margin-top:0">Show your real-time email authentication grade in your GitHub README or status page:</p>
             <div style="margin-bottom:10px"><img src="${esc(badgeUrl)}" alt="DeliverPulse grade for ${esc(report.domain)}" /></div>

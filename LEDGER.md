@@ -80,3 +80,21 @@ Append-only session log. This is the project's memory.
   - Live browser QA passed desktop (`1280x900`), mobile (`390x844`), `/report/github.com`, SVG badge (`170x22`), and `/guides/spf-10-lookup-limit`; caught `/favicon.ico` 404 (fixed) and mobile placeholder truncation (fixed). Note: sandboxed browser proxy returned 403 on `POST` to localhost, so POST flows (signup, `/api/scan`, `/api/domains`, CSV export, `grok-ops.mjs`) were verified directly against the live running server on port 3457 (all HTTP 200/201).
 - Brief conflicts or change requests: none
 - Next step: push `feat/deliverpulse-mvp`, open PR, confirm GitHub Actions CI passes green, then merge to `main` so `@grok-bot` executes `GROK_TASKS.md` Phase 1.
+
+### Entry 004
+- Date: 2026-12-10 21:19 America/New_York
+- Agent: Antigravity
+- Goal: Complete Milestone M5 Customer Acquisition Engine (T-011, T-013..T-016) after PR #1 merged (`e083113`)
+- What changed:
+  - Governance (T-013): `BRIEF_CHANGES.md` (`CR-001`), `PROJECT_BRIEF.md` (bumped to v2 per D-002), `PLAN.md` (Milestone M5), `BOARD.md`, `CHECKLIST.md`, `AGENTS.md`, `docs/conversations/2026-12-10-antigravity-deliverpulse-bootstrap.md`.
+  - Scanner Accuracy & DNSBL (T-011, T-014): `src/scanner/dnsbl-check.ts` (SpamCop/Barracuda/SORBS checks with `127.255.255.*` query-refused filter), `src/scanner/index.ts` (upgraded primary live DNS resolver to Google DoH + Cloudflare DoH failover with c-ares fallback, cutting 50-domain live scan from 73s to 4.4s and fixing >512B TXT truncation on enterprise domains like Zendesk/HubSpot), `src/scanner/spf-check.ts` (RFC 7208 `%{...}` SPF macro handling), `test/scanner.test.ts` (18/18 tests passing).
+  - Provisioning & Empirical Benchmark (T-014): `scripts/stripe-setup.mjs` (1-command idempotent Stripe Starter/Growth/Agency + Webhook + Billing Portal CLI, verified via `--dry-run`), `scripts/run-benchmark.mjs` -> live 50-domain dataset in `src/web/benchmark-data.json` (avg 91.5/100; 12% at 9-10 SPF lookups including GitHub, Vercel, PostHog, Webflow; 100% DMARC enforcement; 88% missing MTA-STS).
+  - Acquisition & Conversion Web UI (T-015): `src/web/benchmarks-and-alternatives.ts` (`/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`), print-ready client PDF `@media print` styles + Print PDF button + 1-field quick monitor capture CTA on `/report/:domain`, Agency ROI callout on `/`, expanded `/sitemap.xml`, `test/web-pages.test.ts`.
+  - Launch Kit & Handoff (T-016): `LAUNCH_KIT.md` (Show HN, Product Hunt, directory copy, 7-day benchmark X calendar, 3 CAN-SPAM compliant B2B outreach templates, daily prospect sources), updated `GROK_TASKS.md`, `CHAT.md` (`M-0004`), `README.md`, `HANDOFF.md`.
+- Decisions (and why):
+  - Switched live DNS primary resolver to DNS-over-HTTPS (Google + Cloudflare) after 50-domain live benchmark revealed c-ares UDP truncation on 36/50 enterprise domains with 30-50+ TXT records; DoH achieved 0 false-missing SPF and 16.5x faster bulk scans.
+- Problems:
+  - `create_trigger` tool failed with platform OAuth precondition error (`no valid offline grant for OAuth client`), so recurring check-in could not be scheduled automatically; noted plainly for James in handoff and reply.
+  - Browser QA on DeliverPulse v1.1 (`http://localhost:3458`) passed ALL checks with ZERO console errors across `/`, `/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, and `/report/github.com` on both desktop (`1280x900`) and mobile (`390x844`).
+- Brief conflicts or change requests: CR-001 logged and applied per D-002 (PR #2 carries `brief-change-approved` label).
+- Next step: `@grok-bot` executes `GROK_TASKS.md` Phase 1 (`G-002`..`G-009`) using `scripts/stripe-setup.mjs` and launches `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks`, X thread, daily audited agency/founder outreach) to acquire DeliverPulse's first paying B2B customers.

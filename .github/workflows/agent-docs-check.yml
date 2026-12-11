@@ -148,3 +148,12 @@ jobs:
 
           echo "::warning title=No conversation entry::This PR changes code but adds nothing under docs/conversations/. If James talked to an agent while this was built, add an entry (see CONVERSATIONS.md and docs/conversations/TEMPLATE.md). This is only a hint and does not fail the check."
           exit 0
+
+  agent-docs-check:
+    name: agent-docs-check
+    runs-on: ubuntu-latest
+    needs: [ledger-and-handoff, brief-lock]
+    steps:
+      - name: Confirm required agent docs checks passed
+        run: echo "All required agent-docs-check jobs passed."
+

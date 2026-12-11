@@ -16,6 +16,7 @@
    - Accounts/KYC/Stripe status: "i alr have a bank acc connected and stripe. all kyc stuff is done".
    - Business model choice: "you pick whateer makes money".
    - Brief lock approval gate: "dont require approval. remove that".
+3. After PR #1 was opened with 4 green GitHub Actions checks, James merged PR #1 (`e083113`), selected merging + scheduling a recurring check-in, and followed up with: "dont ask anymore questions. just act. you need to get costmers".
 
 ## What James referred to
 - **Repos and projects:** `joe51111jwd/Gemini-test-` (this public GitHub repo, newly bootstrapped from `joe51111jwd/agent-framework`).
@@ -40,11 +41,17 @@
 - Built DeliverPulse editorial web UI (`T-007`, commit `26c7393`): landing page with live instant scanner, permanent `/report/:domain`, live SVG status badges (`/api/badge/:domain.svg`), 3 technical SEO guides, `/robots.txt`, `/sitemap.xml`, auth pages, and full `/dashboard`.
 - Built Grok Bot Ops layer (`T-008`, commit `666af9e`): `ADMIN_API_KEY`-protected `/api/admin/metrics`, `/api/admin/audit-batch`, `/api/admin/run-monitors`, `scripts/grok-ops.mjs` CLI, complete `GROK_TASKS.md` (<= 100 USD budget ledger + Phase 1-3 playbooks), and `CHAT.md` `M-0003` handoff.
 - Completed QA (`T-009`): `npm run check` passed 16/16 tests, live E2E server + CLI passed, live browser QA verified desktop (1280x900) and mobile (390x844) layouts + `/report/github.com` + SVG badge + SEO guide, fixed `/favicon.ico` 404 and mobile input placeholder, verified zero secrets and zero em/en dashes.
-- Not done on purpose: did not deploy live with James's Stripe/hosting/card or claim live revenue (this VM has no payment/Stripe credentials; `@grok-bot` executes live deployment, <= 100 USD spend, and revenue growth via `GROK_TASKS.md` Phase 1-3).
+- Completed Milestone M5 customer acquisition engine (`T-011`, `T-013`..`T-016`, PR #2):
+  - Logged `CR-001` and bumped `PROJECT_BRIEF.md` to v2 per D-002.
+  - Added DNSBL/RBL IP blacklist checks (`src/scanner/dnsbl-check.ts`) with false-positive query-refused filtering, upgraded live DNS resolver to DNS-over-HTTPS primary (fixing >512B enterprise TXT truncation and cutting 50-domain live scan from 73s to 4.4s), and added RFC 7208 SPF macro handling.
+  - Built 1-command idempotent Stripe Live provisioner (`scripts/stripe-setup.mjs`) and ran live 50-domain SaaS benchmark (`scripts/run-benchmark.mjs` -> `src/web/benchmark-data.json`: avg 91.5/100; 12% at 9-10 SPF lookups including GitHub, Vercel, PostHog, Webflow; 100% DMARC enforcement; 88% missing MTA-STS).
+  - Shipped `/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, print-ready client PDF reports + 1-field quick monitor CTA on `/report/:domain`, Agency ROI callout on `/`, and `LAUNCH_KIT.md` (Show HN, Product Hunt, directory copy, 7-day X benchmark calendar, 3 compliant B2B outreach templates).
+  - Verified 18/18 tests passing (`npm run check`), live browser QA passing with ZERO console errors across desktop and mobile, and posted `CHAT.md` `M-0004` to `@grok-bot`.
+  - Note: attempted `create_trigger` for recurring Grok bot check-ins as requested, which failed due to a platform OAuth grant precondition error (`no valid offline grant for OAuth client`); reported transparently.
+- Not done on purpose: did not spend funds directly, send cold emails from James's personal Gmail before a public production URL exists, or claim live Stripe revenue (this VM lacks Stripe/hosting/card access; `@grok-bot` executes Phase 1-3 via `GROK_TASKS.md` and `LAUNCH_KIT.md`).
 
 ## Open questions and next steps
-- [ ] Decision for James: merge the `feat/deliverpulse-mvp` PR into `main` so `@grok-bot` sees `GROK_TASKS.md` and `CHAT.md` `M-0003` on `main` and begins Phase 1 execution.
-- [ ] Next step for `@grok-bot`: run `GROK_TASKS.md` Phase 1 (`G-001`..`G-009`), then daily Phase 2 growth loops and weekly Phase 3 KPI tracking.
+- [ ] Next step for `@grok-bot`: execute `GROK_TASKS.md` Phase 1 (`G-002`..`G-009`, including 1-command `scripts/stripe-setup.mjs`) immediately, then execute `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks`, X benchmark thread, daily audited agency/founder outreach).
 
 ## Glossary of James's shorthand
 - "10kmrr": 10,000 USD in Monthly Recurring Revenue.
@@ -54,3 +61,4 @@
 ## Update log
 - 2026-12-10 15:26: Initial entry created after bootstrap interview and brief v1 lock.
 - 2026-12-10 15:50: Updated with completed DeliverPulse v1 implementation, live QA results, and `GROK_TASKS.md` handoff.
+- 2026-12-10 21:20: Updated after PR #1 merge, James's "dont ask anymore questions. just act. you need to get costmers" directive, and completed Milestone M5 customer acquisition engine (PR #2).

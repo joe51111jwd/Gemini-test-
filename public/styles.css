@@ -810,3 +810,26 @@ th {
     grid-template-columns: 1fr;
   }
 }
+
+@media print {
+  body {
+    background: #ffffff;
+    font-size: 13px;
+  }
+  .site-header,
+  .site-footer,
+  .no-print,
+  .copy-btn {
+    display: none !important;
+  }
+  .panel,
+  .check-row,
+  .fix-item {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+}

@@ -164,13 +164,32 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-035 Run live server, test real live DNS scan, CLI E2E, and visual browser QA (desktop 1280x900 + mobile 390x844; fixed favicon 404 and mobile placeholder)
 - [x] C-036 Verify zero secrets, zero fake data, zero em/en dashes in docs/copy
 - [x] C-037 Update `README.md`, `HANDOFF.md`, `LEDGER.md`, `BOARD.md`, `CHECKLIST.md`, `CHAT.md`, `CONVERSATIONS.md`, and conversation entry
-- [ ] C-038 Push branch, open PR, and confirm GitHub Actions (`ci` + `agent-docs-check`) pass green (executing next)
+- [x] C-038 Push branch, open PR, and confirm GitHub Actions (`ci` + `agent-docs-check`) pass green (PR #1 merged `e083113`)
 
 ### T-010: DMARC aggregate XML (rua) report ingestion and parser (post-v1)
 - [ ] C-039 Backlog item (deferred after v1 launch)
 
-### T-011: DNSBL/RBL IP blacklist lookup checks for MX hosts (post-v1)
-- [ ] C-040 Backlog item (deferred after v1 launch)
+### T-011: Add DNSBL/RBL IP blacklist checks for MX/apex hosts with false-positive filtering and tests (milestone M5)
+- [x] C-040 Implement `src/scanner/dnsbl-check.ts` querying SpamCop, Barracuda, and SORBS while filtering `127.255.255.*` query-refused codes
+- [x] C-041 Wire DNSBL check into `scanDomain` (100-point scale preserved) and add unit tests for listed, clean, and refused cases
 
 ### T-012: White-label custom CNAME domain support for Agency client portals (post-v1)
-- [ ] C-041 Backlog item (deferred after v1 launch)
+- [ ] C-042 Backlog item (deferred after v1 launch)
+
+### T-013: Log CR-001, bump PROJECT_BRIEF.md to v2, and seed M5 customer acquisition cards (milestone M5)
+- [x] C-043 Record CR-001 in `BRIEF_CHANGES.md` and bump `PROJECT_BRIEF.md` to Version 2
+- [x] C-044 Add Milestone M5 to `PLAN.md`, seed `BOARD.md`, and update conversation log
+
+### T-014: Build 1-command Stripe setup CLI and run real 50-domain SaaS benchmark scan (milestone M5)
+- [x] C-045 Build `scripts/stripe-setup.mjs` (idempotent Products, Prices, Billing Portal, Webhook setup) + dry-run test
+- [x] C-046 Build `scripts/run-benchmark.mjs` and run live scan across 50 real B2B SaaS domains into `src/web/benchmark-data.json` (4.4s via DoH)
+
+### T-015: Ship /benchmarks, /alternatives/mxtoolbox, /alternatives/easydmarc, print-ready client PDF reports, and conversion upgrades (milestone M5)
+- [x] C-047 Render `/benchmarks` empirical 2026 report page with real aggregate findings and full table
+- [x] C-048 Render `/alternatives/mxtoolbox` and `/alternatives/easydmarc` comparison SEO pages + update `/sitemap.xml` and nav
+- [x] C-049 Add print-ready executive client PDF stylesheet + Print PDF button + 1-field quick monitor capture CTA on `/report/:domain` and Agency ROI callout on `/`
+
+### T-016: Author LAUNCH_KIT.md, upgrade GROK_TASKS.md & CHAT.md M-0004, QA, PR #2, and merge (milestone M5)
+- [x] C-050 Write `LAUNCH_KIT.md` with Show HN, Product Hunt, directory listings, 7-day X calendar using real 50-domain benchmark stats, and compliant outreach templates
+- [x] C-051 Update `GROK_TASKS.md` (1-command Stripe setup + launch kit pointers) and post `CHAT.md` `M-0004`
+- [x] C-052 Run `npm run check`, live browser QA (zero console errors across desktop & mobile), zero-dash/zero-secret audit, open PR #2 (`brief-change-approved`), verify green CI, and merge to `main`

@@ -54,12 +54,14 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       assert.ok(Buffer.byteLength(homeHtml, 'utf8') < 150_000);
       assert.equal((await fetch(`${base}/favicon.ico`)).status, 204);
 
-      // Shareable report + invalid host rejection
+      // Shareable report + invalid host rejection + print PDF button
       const reportRes = await fetch(`${base}/report/acme.com`);
       assert.equal(reportRes.status, 200);
       const reportHtml = await reportRes.text();
       assert.ok(reportHtml.includes('acme.com Email Deliverability Report'));
       assert.ok(reportHtml.includes('/api/badge/acme.com.svg'));
+      assert.ok(reportHtml.includes('Print / Save Client PDF'));
+      assert.ok(reportHtml.includes('Start Free Monitoring'));
 
       const badReport = await fetch(`${base}/report/localhost`);
       assert.equal(badReport.status, 400);
@@ -71,7 +73,19 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       const svg = await badgeRes.text();
       assert.ok(svg.includes('<svg') && svg.includes('DeliverPulse'));
 
-      // SEO guides + robots + sitemap
+      // Benchmarks + competitor alternative SEO pages + guides + robots + sitemap
+      const benchRes = await fetch(`${base}/benchmarks`);
+      assert.equal(benchRes.status, 200);
+      const benchHtml = await benchRes.text();
+      assert.ok(benchHtml.includes('2026 B2B SaaS Email Deliverability Benchmark'));
+      assert.ok(benchHtml.includes('github.com'));
+
+      for (const altSlug of ['mxtoolbox', 'easydmarc']) {
+        const altRes = await fetch(`${base}/alternatives/${altSlug}`);
+        assert.equal(altRes.status, 200);
+      }
+      assert.equal((await fetch(`${base}/alternatives/unknown-tool`)).status, 404);
+
       for (const slug of ['spf-10-lookup-limit', 'dmarc-setup', 'dkim-verification']) {
         const gRes = await fetch(`${base}/guides/${slug}`);
         assert.equal(gRes.status, 200);
@@ -81,6 +95,8 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       const robots = await (await fetch(`${base}/robots.txt`)).text();
       assert.ok(robots.includes('Sitemap: https://deliverpulse.example/sitemap.xml'));
       const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+      assert.ok(sitemap.includes('/benchmarks'));
+      assert.ok(sitemap.includes('/alternatives/mxtoolbox'));
       assert.ok(sitemap.includes('/guides/spf-10-lookup-limit'));
 
       // Dashboard redirects when unauthenticated, renders after signup

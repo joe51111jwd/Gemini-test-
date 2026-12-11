@@ -192,4 +192,52 @@ describe('DeliverPulse DNS and SSL scanner engine', () => {
     assert.equal(dkim?.status, 'pass');
     assert.deepEqual(dkim?.details.foundSelectors, ['custom2026']);
   });
+
+  it('flags listed DNSBL IPs with critical penalty while ignoring resolver query-refused codes (127.255.255.254)', async () => {
+    const resolvers = makeResolvers({
+      async resolveMx() {
+        return [{ priority: 10, exchange: 'mail.badrep.io' }];
+      },
+      async resolveAddresses(host) {
+        if (host === 'mail.badrep.io' || host === 'badrep.io') return ['198.51.100.7'];
+        // Real SpamCop listing
+        if (host === '7.100.51.198.bl.spamcop.net') return ['127.0.0.2'];
+        // Query-refused error code on Barracuda (must NOT cause false positive)
+        if (host === '7.100.51.198.b.barracudacentral.org') return ['127.255.255.254'];
+        return [];
+      },
+    });
+
+    const report = await scanDomain('badrep.io', { resolvers });
+    const dnsbl = report.checks.find((c) => c.key === 'dnsbl');
+    assert.equal(dnsbl?.status, 'fail');
+    assert.equal(dnsbl?.score, -25);
+    const listings = dnsbl?.details.listings as Array<{ name: string }>;
+    assert.equal(listings.length, 1);
+    assert.equal(listings[0]?.name, 'SpamCop');
+    assert.ok(report.fixes.some((f) => f.check === 'dnsbl' && f.priority === 'critical'));
+  });
+
+  it('counts SPF macro includes cleanly without triggering false void lookups', async () => {
+    const queried: string[] = [];
+    const resolvers = makeResolvers({
+      async resolveTxt(host) {
+        queried.push(host);
+        if (host === 'macro.io') {
+          return ['v=spf1 include:%{i}._ip.%{h}._ehlo.%{d}._spf.vali.email ~all'];
+        }
+        return [];
+      },
+    });
+
+    const report = await scanDomain('macro.io', { resolvers });
+    const spf = report.checks.find((c) => c.key === 'spf');
+    assert.equal(spf?.status, 'pass');
+    assert.equal(spf?.details.dnsLookups, 1);
+    assert.equal(spf?.details.voidLookups, 0);
+    assert.equal(
+      queried.some((q) => q.includes('%{')),
+      false,
+    );
+  });
 });
