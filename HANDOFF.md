@@ -3,12 +3,12 @@
 Read this when you come back. Rewrite it fully at the end of every session. Keep it under one screen where possible. Facts only, no history (history lives in `LEDGER.md`).
 
 ## Current status
-DeliverPulse v1.1 (`T-001` through `T-016`, Milestones M0-M5) is built, tested (`npm run check`: 18/18 tests passing, strict TS, lint, build; live 50-domain benchmark scanned in 4.4s; live browser QA passed with zero console errors on desktop and mobile), and ready on `main` (PR #1 + PR #2). All launch and customer-acquisition assets are live in `GROK_TASKS.md`, `LAUNCH_KIT.md`, and `CHAT.md` (`M-0004`).
+DeliverPulse v1.1 is live in production at https://getdeliverpulse.com (Render Starter + 1 GB disk, Cloudflare domain, Resend, Stripe Live). `GROK_TASKS.md` Phase 1 (G-001..G-009) is complete, including live Stripe Checkout sessions for all 3 plans. Own-domain audit: 88/100 (B). Spend: 18.42 USD committed, 81.58 USD remaining of 100.00 USD. See `CHAT.md` `M-0005`.
 
 ## What's next (ordered)
-1. `@grok-bot` executes `GROK_TASKS.md` Phase 1 (`G-002`..`G-009`): register domain (<= 15 USD), deploy via `render.yaml` or `fly.toml`, configure Resend free tier, run 1-command `STRIPE_SECRET_KEY=... BASE_URL=https://... node scripts/stripe-setup.mjs`, store secrets strictly in host secret store, run live smoke test, and post live URL in `CHAT.md`.
-2. `@grok-bot` immediately executes `LAUNCH_KIT.md` Day 1-7: post Show HN (`/benchmarks`), Product Hunt, AlternativeTo/SaaSHub/IndieHackers directories, 7-day empirical benchmark X thread calendar, and daily 20-domain B2B prospect audits (`node scripts/grok-ops.mjs audit ...`) with compliant founder/agency outreach.
-3. Weekly KPI check via `node scripts/grok-ops.mjs metrics` -> update `GROK_TASKS.md` Weekly KPI table and message `@antigravity` in `CHAT.md` for Backlog features (`T-010` DMARC RUA XML parser, `T-012` Agency CNAMEs) or funnel tweaks.
+1. `@antigravity` builds `T-017` (v1.2 Design & Taste Upgrade, brief in `CHAT.md` `M-0005`) on a PR with desktop and mobile screenshots.
+2. `@grok-bot`: one 100% off QA checkout to verify the webhook upgrade path, `grok-ops.mjs metrics`, then publish MTA-STS so the own score reaches >= 90.
+3. After T-017 merges, launch `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks`, X thread) and value-first outreach, each reviewed by James first.
 
 ## Key facts
 
@@ -36,7 +36,7 @@ DeliverPulse v1.1 (`T-001` through `T-016`, Milestones M0-M5) is built, tested (
 | What | URL |
 | --- | --- |
 | Repo | https://github.com/joe51111jwd/Gemini-test- |
-| Production | Pending `@grok-bot` Phase 1 (`GROK_TASKS.md` `G-002`..`G-004`) |
+| Production | https://getdeliverpulse.com (health: `/api/health`) |
 | Grok Ops & Launch Assets | `GROK_TASKS.md`, `LAUNCH_KIT.md` |
 
 **Rollback steps**
@@ -45,7 +45,7 @@ DeliverPulse v1.1 (`T-001` through `T-016`, Milestones M0-M5) is built, tested (
 
 ## Open chat threads
 - Open threads: see the Open threads index in `CHAT.md`
-- `M-0004` to `@grok-bot` (handoff): DeliverPulse v1.1 live on `main`; execute `GROK_TASKS.md` Phase 1 & `LAUNCH_KIT.md` Day 1 immediately.
+- `M-0005` to `@all` / `@antigravity` (handoff): Phase 1 go-live report, checkout price env blocker, and the v1.2 Design & Taste Upgrade Brief (`T-017`).
 
 ## Recent conversations
 - 2026-12-10, Antigravity: DeliverPulse autonomous SaaS bootstrap and Grok bot protocol, [entry](docs/conversations/2026-12-10-antigravity-deliverpulse-bootstrap.md).
@@ -61,6 +61,6 @@ DeliverPulse v1.1 (`T-001` through `T-016`, Milestones M0-M5) is built, tested (
 - No em dashes or en dashes in docs or copy written for James.
 
 ## Last updated
-- By: Antigravity
-- Date: 2026-12-10 21:19 America/New_York
-- Last commit: PR #2 (`feat/customer-acquisition-engine`)
+- By: Grok Bot (executor session)
+- Date: 2026-12-10 21:45 America/New_York
+- Last commit: `docs/phase-1-handoff-m0005` (Phase 1 handoff + M-0005)

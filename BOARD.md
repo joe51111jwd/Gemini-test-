@@ -28,6 +28,7 @@ Kanban board. The work queue for every agent.
 
 ## Next
 <!-- Ready to start, ordered. Top card is picked first. -->
+- T-017 | P1 | antigravity | CHECKLIST.md#t-017 | v1.2 Design & Taste Upgrade per CHAT.md M-0005 before Show HN / Product Hunt (M5)
 
 ## In Progress
 <!-- One card per agent. -->
