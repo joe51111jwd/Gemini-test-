@@ -1,35 +1,75 @@
 import type { AppConfig } from '../config.js';
 import type { UserRecord } from '../db/types.js';
-import { getPlan } from '../plans.js';
+import { PAID_PLANS, getPlan, isPlanId } from '../plans.js';
 import { esc, renderLayout } from './html.js';
+
+export interface AuthPageContext {
+  plan?: string;
+  domain?: string;
+  email?: string;
+}
 
 export function renderAuthPage(
   mode: 'login' | 'signup',
   config: AppConfig,
   user?: UserRecord,
+  ctx: AuthPageContext = {},
 ): string {
   const isSignup = mode === 'signup';
-  const title = isSignup ? 'Create your DeliverPulse account' : 'Log in to DeliverPulse';
+  const selectedPlan =
+    isSignup && ctx.plan && isPlanId(ctx.plan) && PAID_PLANS.includes(ctx.plan)
+      ? getPlan(ctx.plan)
+      : null;
+
+  const title = isSignup
+    ? selectedPlan
+      ? `Start DeliverPulse ${selectedPlan.name} ($${selectedPlan.monthlyUsd}/mo)`
+      : 'Create your DeliverPulse account'
+    : 'Log in to DeliverPulse';
   const subtitle = isSignup
-    ? 'Start monitoring your first domain for free. Upgrade to Pro, Agency, or Scale anytime.'
+    ? selectedPlan
+      ? `${selectedPlan.maxDomains} monitored domains, ${selectedPlan.checkIntervalLabel.toLowerCase()}. Create your workspace below to continue directly to secure Stripe Checkout.`
+      : 'Start monitoring your first domain for free. Upgrade to Pro, Agency, or Scale anytime.'
     : 'Access your monitored domains, drift history, alert channels, and billing settings.';
+
+  const planBanner = selectedPlan
+    ? `<div class="success-banner" style="margin-bottom:16px">
+        <strong>Selected plan: ${esc(selectedPlan.name)} ($${esc(selectedPlan.monthlyUsd)}/mo)</strong><br/>
+        <span>${esc(selectedPlan.tagline)} - redirects directly to Stripe Checkout after signup.</span>
+      </div>`
+    : '';
+
+  const domainBanner =
+    isSignup && ctx.domain
+      ? `<div class="raw-record" style="margin-bottom:16px;word-break:normal;overflow-wrap:anywhere">
+          Auto-onboarding: <strong>${esc(ctx.domain)}</strong> will be added and scanned immediately after signup.
+        </div>`
+      : '';
+
+  const submitLabel = isSignup
+    ? selectedPlan
+      ? `Create Account & Checkout ($${selectedPlan.monthlyUsd}/mo)`
+      : 'Create Free Account'
+    : 'Log In';
 
   const body = `
     <section class="container">
       <div class="auth-wrap panel">
-        <h1 style="font-family:var(--font-serif);margin:0 0 8px;font-size:1.75rem">${esc(title)}</h1>
-        <p class="muted" style="margin:0 0 20px;font-size:0.94rem">${esc(subtitle)}</p>
+        <h1 style="font-weight:500;letter-spacing:-0.028em;margin:0 0 8px;font-size:1.75rem">${esc(title)}</h1>
+        <p class="muted" style="margin:0 0 18px;font-size:0.94rem">${esc(subtitle)}</p>
+        ${planBanner}
+        ${domainBanner}
         <div id="auth-feedback"></div>
         <form id="auth-form" data-auth-mode="${mode}">
           <div class="form-group">
             <label for="auth-email">Work email</label>
-            <input id="auth-email" class="form-control" type="email" required autocomplete="email" placeholder="you@company.com" />
+            <input id="auth-email" class="form-control" type="email" required autocomplete="email" placeholder="you@company.com" value="${esc(ctx.email ?? '')}" />
           </div>
           <div class="form-group">
             <label for="auth-password">Password ${isSignup ? '(8+ characters)' : ''}</label>
             <input id="auth-password" class="form-control" type="password" required minlength="8" autocomplete="${isSignup ? 'new-password' : 'current-password'}" />
           </div>
-          <button class="btn btn-primary" type="submit" style="width:100%">${isSignup ? 'Create Free Account' : 'Log In'}</button>
+          <button class="btn btn-primary" type="submit" style="width:100%">${esc(submitLabel)}</button>
         </form>
         <p class="muted" style="margin:18px 0 0;font-size:0.88rem;text-align:center">
           ${
@@ -58,7 +98,7 @@ export function renderDashboardPage(user: UserRecord, config: AppConfig, notice?
     <section class="container" id="dashboard-root">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:28px">
         <div>
-          <h1 style="font-family:var(--font-serif);margin:0 0 4px;font-size:1.9rem">Monitoring Workspace</h1>
+          <h1 style="font-weight:500;letter-spacing:-0.028em;margin:0 0 4px;font-size:1.9rem">Monitoring Workspace</h1>
           <div class="muted" style="font-size:0.9rem">
             Signed in as <strong class="mono">${esc(user.email)}</strong> |
             Plan: <strong id="plan-badge">${esc(plan.name)}</strong> |

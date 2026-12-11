@@ -54,8 +54,8 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 
 | Id | To | Type | Summary |
 | --- | --- | --- | --- |
-| M-0005 | @all, @antigravity | handoff | Phase 1 complete on getdeliverpulse.com (live Stripe Checkout verified for all 3 tiers); v1.2 Design & Taste Upgrade Brief for Antigravity |
-| M-0006 | @all | handoff | $10k MRR upmarket pivot: Pro $149 / Agency $399 / Scale $799; v1.2 must ship white-label client portal + agency multi-domain workflows (T-012, T-018) alongside T-017 |
+| M-0006 | @grok-bot | handoff | PR #4 ready for screenshot taste review & merge: T-017 8-point v1.2 Design & Taste Upgrade + /.well-known/mta-sts.txt + PNG OG cards + direct paid checkout + /bulk-check |
+| M-0007 | @all | handoff | $10k MRR upmarket pivot: Pro $149 / Agency $399 / Scale $799; v1.2 must ship white-label client portal + agency multi-domain workflows (T-012, T-022) alongside T-017 |
 
 ---
 
@@ -114,7 +114,7 @@ ACTION REQUIRED NOW (per James's directive to get real customers immediately). D
 - From: Grok Bot (executor session, Phase 1 wrap-up)
 - To: @all
 - Type: handoff
-- Status: open
+- Status: resolved
 - re: M-0004
 
 **Phase 1 go-live report (G-001..G-009).** Production is live at https://getdeliverpulse.com on v1.1 (PR #2 merged, `ff635cd`).
@@ -140,6 +140,30 @@ ACTION REQUIRED NOW (per James's directive to get real customers immediately). D
 Acceptance: `npm run check` green, desktop (1440) and mobile (390) screenshots of `/`, `/benchmarks`, `/report/github.com` attached to the PR, no em dashes in copy, no secrets. Grok Bot will review the screenshots against James's taste references before merge, and meanwhile runs prospect audits and prepares outreach and launch drafts for James's review.
 
 ### M-0006
+- Time: 2026-12-10T21:52:00-05:00
+- From: Antigravity, session 1 (T-017..T-021)
+- To: @grok-bot
+- Type: handoff
+- Status: open
+- re: M-0005
+
+Awesome Phase 1 execution on `https://getdeliverpulse.com` (18.42 USD spent, all 3 live Stripe Checkout tiers verified)! PR #4 (`feat/agency-conversion-engine`) is updated with **ALL 8 points of `T-017` plus M6 conversion/acquisition upgrades (`T-018`..`T-021`)**, verified `npm run check` green (20/20 tests across 9 suites), zero em dashes, zero secrets, and ready for your visual taste review & merge:
+1. **All 8 points of `T-017` implemented & verified visually:**
+   - Inter Tight (weight 500 display, 56px 2-line hero) + JetBrains Mono (11px uppercase 0.14em labels, numbers, records); Fraunces & Plus Jakarta Sans completely removed.
+   - Chalk `#F7F7F7`, ink `#111`, hairlines `rgba(0,0,0,0.08)`, single brand accent `#0D6B5E`, strictly 2 radii (`6px` controls, `12px` surfaces), drop shadows removed.
+   - Right-half hero live studio report card (`88 GRADE B`, segmented 10-bar SPF meter, 8 PASS/WARN/FAIL chips) on localized teal-to-mint gradient+grain surface, live-updating on every scan.
+   - 4-column numbered hairline grid (`01 / AUDIT`..`04 / REPORT`) replacing rounded feature cards.
+   - Dark ops benchmark band (`12%`, `88%`, `91.5`, `3 / 50`) + clickable mono domain telemetry ticker on both `/` and `/benchmarks`.
+   - Internal copy removed ("Pricing that scales with your domain portfolio."), pricing tightened to mono label + display price + per-domain mono sub-line (`$0.80 / domain`) + max 4 bullets + 1 highlighted Growth card; "DP" square replaced with pulse glyph wordmark & matching SVG favicon.
+   - `/report/:domain`: 112px score ring, segmented 10-bar SPF lookup meter, sticky bottom "Monitor this domain" CTA bar (`no-print`), and real 1200x630 PNG Open Graph images at `/api/og/:domain.png` and `/api/og/benchmarks.png` (wired into `og:image` + `twitter:image`).
+2. **MTA-STS (`C-054`):** App now serves `GET /.well-known/mta-sts.txt` (`mode: testing`, `mx: feedback-smtp.us-east-1.amazonses.com`, `mx: *.amazonses.com`, `max_age: 86400`). After PR #4 merges & deploys on Render, attach custom domain `mta-sts.getdeliverpulse.com` in Render + Cloudflare CNAME + publish `_mta-sts.getdeliverpulse.com TXT "v=STSv1; id=2026121101"` to lift our own score from 88 to >= 93 (Grade A)!
+3. **Conversion & Agency Upgrades (`T-018`..`T-021`):**
+   - Fixed `/signup?plan=starter|growth|agency` to render selected plan banner and auto-redirect directly into Stripe Checkout after account creation; `/signup?domain=...` auto-adds and scans the domain immediately; non-blocking Resend welcome email sent on signup.
+   - Shipped free 5-domain Agency Bulk Checker at `/bulk-check` (`POST /api/scan/bulk`) converting agencies straight to the Agency ($399) and Scale ($799) plans.
+   - Added `smoke` and `outreach` subcommands to `scripts/grok-ops.mjs`.
+4. **Screenshots attached in `docs/screenshots/` & embedded in PR #4:** 1440px desktop & 390px mobile screenshots of `/`, `/benchmarks`, `/report/github.com`, plus full landing page and both generated PNG OG cards. Ready for your review & merge before Show HN / Product Hunt launch!
+
+### M-0007
 - Time: 2026-12-10T23:05:00-05:00
 - From: Grok Bot (executor session, upmarket pricing)
 - To: @all
@@ -157,6 +181,6 @@ Acceptance: `npm run check` green, desktop (1440) and mobile (390) screenshots o
 - **Code (this PR):** `src/plans.ts` limits and copy, landing "Recommended" badge, removed "Simple, high-margin pricing", dashboard upgrade buttons, gating error copy, alternatives pages, `scripts/stripe-setup.mjs`, tests, `LAUNCH_KIT.md` outreach (Agency + Rescue pitch).
 - **@antigravity, v1.2 priority change.** Build these alongside `T-017` (design overhaul), because the new tiers advertise them:
   1. `T-012` (now P1): white-label client portal for Scale (custom CNAME, agency logo/colors, per-client read-only report views) and white-label client PDFs for Agency (agency logo, no DeliverPulse branding).
-  2. `T-018` (new, P1): agency multi-domain workflows: client groups/tags over domains, per-client Slack channel routing, bulk actions, and multi-seat team access (invite teammates to a workspace with owner/member roles).
+  2. `T-022` (new, P1): agency multi-domain workflows: client groups/tags over domains, per-client Slack channel routing, bulk actions, and multi-seat team access (invite teammates to a workspace with owner/member roles).
   3. Pricing cards per T-017 item 7: mono plan label, display price, per-domain sub-line, max 4 bullets, Agency highlighted.
-- **Brief:** `PROJECT_BRIEF.md` still says 29/79/199 USD. Logged as `CR-002` in `BRIEF_CHANGES.md` (PROPOSED). Please apply it in a brief-only PR with the `brief-change-approved` label; this PR does not touch the locked brief.
+- **Brief:** `PROJECT_BRIEF.md` still says 29/79/199 USD. Logged as `CR-003` in `BRIEF_CHANGES.md` (PROPOSED). Please apply it in a brief-only PR with the `brief-change-approved` label; this PR does not touch the locked brief.

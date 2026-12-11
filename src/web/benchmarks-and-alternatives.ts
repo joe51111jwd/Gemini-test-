@@ -2,6 +2,7 @@ import type { AppConfig } from '../config.js';
 import type { UserRecord } from '../db/types.js';
 import benchmarkData from './benchmark-data.json' with { type: 'json' };
 import { esc, renderLayout } from './html.js';
+import { renderBenchmarkOpsBand } from './ui-components.js';
 
 interface BenchmarkRow {
   domain: string;
@@ -24,11 +25,8 @@ export function renderBenchmarksPage(config: AppConfig, user?: UserRecord): stri
   const s = benchmarkData.summary;
   const total = benchmarkData.totalDomains;
   const rows = benchmarkData.domains as BenchmarkRow[];
-  const cliffDomains = rows.filter((r) => r.spfLookups >= 9);
-  const perfectDomains = rows.filter((r) => r.score === 100);
   const mtaStsMissingPct = Math.round(((total - s.mtaStsActive) / total) * 100);
   const spfCliffPct = Math.round((s.spfNearOrOverLimit / total) * 100);
-  const dmarcRejectPct = Math.round((s.dmarcReject / total) * 100);
 
   const tableRows = rows
     .map((r) => {
@@ -50,43 +48,12 @@ export function renderBenchmarksPage(config: AppConfig, user?: UserRecord): stri
     .join('');
 
   const body = `
-    <section class="hero" style="padding:48px 0 36px">
-      <div class="container">
-        <div class="hero-eyebrow">Empirical Live DNS &amp; TLS Study (${esc(new Date(benchmarkData.generatedAt).toISOString().slice(0, 10))})</div>
-        <h1 style="max-width:24ch">2026 B2B SaaS Email Deliverability Benchmark (50 Live Domains)</h1>
-        <p class="hero-lead">
-          We ran DeliverPulse's live DNS-over-HTTPS, recursive RFC 7208 SPF, DMARC, DKIM, MTA-STS, BIMI, DNSBL, and TLS scanner against ${esc(total)} leading B2B SaaS and developer domains. Every score below is live measured data.
-        </p>
+    ${renderBenchmarkOpsBand({ standalone: true })}
 
-        <div class="grid-4" style="margin-top:26px">
-          <div class="panel">
-            <div class="step-num">AVG DELIVERABILITY SCORE</div>
-            <div class="plan-price" style="margin:6px 0">${esc(s.avgScore)}<span>/100</span></div>
-            <div class="muted" style="font-size:0.85rem">Only ${esc(perfectDomains.length)} of ${esc(total)} scored 100/100 A+ (${esc(perfectDomains.map((d) => d.domain).join(', '))}).</div>
-          </div>
-          <div class="panel">
-            <div class="step-num">AT SPF 9-10 LOOKUP CLIFF</div>
-            <div class="plan-price" style="margin:6px 0">${esc(spfCliffPct)}% <span>(${esc(s.spfNearOrOverLimit)}/${esc(total)})</span></div>
-            <div class="muted" style="font-size:0.85rem">${esc(cliffDomains.map((d) => `${d.domain} (${d.spfLookups}/10)`).join(', '))} are 1 include away from SPF permerror.</div>
-          </div>
-          <div class="panel">
-            <div class="step-num">DMARC ENFORCEMENT</div>
-            <div class="plan-price" style="margin:6px 0">100% <span>(${esc(dmarcRejectPct)}% reject)</span></div>
-            <div class="muted" style="font-size:0.85rem">${esc(s.dmarcReject)} use p=reject, ${esc(s.dmarcQuarantine)} use p=quarantine, 0 use p=none. Enforced DMARC is now table stakes.</div>
-          </div>
-          <div class="panel">
-            <div class="step-num">MISSING MTA-STS</div>
-            <div class="plan-price" style="margin:6px 0">${esc(mtaStsMissingPct)}% <span>(${esc(total - s.mtaStsActive)}/${esc(total)})</span></div>
-            <div class="muted" style="font-size:0.85rem">Only ${esc(s.mtaStsActive)} SaaS leaders enforce SMTP TLS via MTA-STS; ${esc(s.bimiActive)} publish BIMI brand logos.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding:40px 0">
+    <section class="section" style="padding:36px 0 56px" id="benchmark-scanner">
       <div class="container">
-        <div class="scanner-box" style="margin-bottom:28px">
-          <h2 style="margin:0 0 8px;font-size:1.15rem">How does your domain compare against these 50 SaaS leaders?</h2>
+        <div class="scanner-box" style="max-width:740px;margin-bottom:24px">
+          <div class="mono-label" style="margin-bottom:8px">BENCHMARK YOUR DOMAIN</div>
           <form id="live-scanner-form" class="scanner-form">
             <input id="scanner-domain-input" class="scanner-input" type="text" placeholder="yourdomain.com" required />
             <button id="scanner-submit-btn" class="btn btn-primary" type="submit">Run Free Audit</button>
@@ -96,8 +63,8 @@ export function renderBenchmarksPage(config: AppConfig, user?: UserRecord): stri
 
         <div class="panel" style="margin-top:24px">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px">
-            <h2 style="margin:0;font-size:1.25rem">Full 50-Domain Live Audit Table (Sorted Lowest Score First)</h2>
-            <span class="muted" style="font-size:0.84rem">Click any domain to inspect its live DNS records, fixes, and SVG badge.</span>
+            <h2 style="margin:0;font-size:1.25rem;font-weight:500;letter-spacing:-0.02em">Full 50-Domain Live Audit Table (Lowest Score First)</h2>
+            <span class="mono-label">CLICK ANY DOMAIN FOR FULL DNS REPORT</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -125,6 +92,7 @@ export function renderBenchmarksPage(config: AppConfig, user?: UserRecord): stri
     title: '2026 B2B SaaS Email Deliverability Benchmark (50 Live Domains) | DeliverPulse',
     description: `Live SPF, DMARC, DKIM, MTA-STS, BIMI, DNSBL, and SSL audit of 50 top B2B SaaS domains. ${spfCliffPct}% sit at the 9-10 SPF lookup cliff and ${mtaStsMissingPct}% lack MTA-STS.`,
     canonicalUrl: `${config.baseUrl}/benchmarks`,
+    ogImageUrl: `${config.baseUrl}/api/og/benchmarks.png`,
     user,
     scripts: ['/public/scanner.js'],
     body,
@@ -138,7 +106,7 @@ interface AlternativeDef {
   description: string;
   lead: string;
   rows: Array<{ feature: string; deliverpulse: string; competitor: string }>;
-  reasons: Array<{ heading: string; text: string }>;
+  reasons: Array<{ index: string; heading: string; text: string }>;
 }
 
 export const ALTERNATIVE_PAGES: Record<string, AlternativeDef> = {
@@ -178,10 +146,12 @@ export const ALTERNATIVE_PAGES: Record<string, AlternativeDef> = {
     ],
     reasons: [
       {
+        index: '01 / CONTINUOUS DRIFT',
         heading: 'Built for continuous drift detection, not manual lookup tabs',
-        text: 'Instead of remembering to paste your domain into five separate diagnostic tabs, DeliverPulse snapshots all 8 deliverability and TLS signals on a fixed schedule (down to 15-minute cadence on Agency and Scale) and diffs every DNS mutation.',
+        text: 'Instead of pasting your domain into five separate diagnostic tabs, DeliverPulse snapshots all 8 deliverability and TLS signals on a fixed schedule (down to 15-minute cadence on Agency and Scale) and diffs every DNS mutation.',
       },
       {
+        index: '02 / AGENCY ECONOMICS',
         heading: 'Predictable agency economics ($1.60/domain/mo at 500 domains)',
         text: 'Import client domains via CSV, track custom DKIM selectors per domain, export CSV/JSON histories, and hand prospects clean print-ready PDF audit reports.',
       },
@@ -218,10 +188,12 @@ export const ALTERNATIVE_PAGES: Record<string, AlternativeDef> = {
     ],
     reasons: [
       {
+        index: '01 / FULL STACK',
         heading: 'All-in-one external DNS, blacklist, and SSL posture monitor',
         text: 'DeliverPulse protects more than DMARC: it catches accidental SPF lookup overflows, deleted DKIM keys, DNSBL IP listings, and expiring HTTPS certificates in one clean dashboard.',
       },
       {
+        index: '02 / SELF-SERVE',
         heading: 'Start auditing in 2 seconds with zero credit card required',
         text: 'Test any domain live right below, copy the exact TXT fixes, and monitor your first domain free before upgrading via Stripe.',
       },
@@ -253,7 +225,7 @@ export function renderAlternativePage(
     <article class="section prose" style="padding-top:44px">
       <div class="container">
         <div class="hero-eyebrow">Comparison / DeliverPulse vs ${esc(alt.competitor)}</div>
-        <h1 style="max-width:26ch">${esc(alt.title)}</h1>
+        <h1 style="max-width:24ch">${esc(alt.title)}</h1>
         <p class="hero-lead">${esc(alt.lead)}</p>
 
         <div class="panel" style="margin:26px 0">
@@ -271,11 +243,12 @@ export function renderAlternativePage(
           </div>
         </div>
 
-        <div class="grid-3" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:32px">
+        <div class="hairline-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:32px">
           ${alt.reasons
             .map(
               (rs) => `
-            <div class="feature-step">
+            <div class="hairline-cell">
+              <div class="step-num">${esc(rs.index)}</div>
               <h3>${esc(rs.heading)}</h3>
               <p>${esc(rs.text)}</p>
             </div>
@@ -285,7 +258,7 @@ export function renderAlternativePage(
         </div>
 
         <div class="scanner-box">
-          <h3 style="margin:0 0 10px">Test DeliverPulse live on your domain right now</h3>
+          <div class="mono-label" style="margin-bottom:8px">TEST LIVE ON YOUR DOMAIN</div>
           <form id="live-scanner-form" class="scanner-form">
             <input id="scanner-domain-input" class="scanner-input" type="text" placeholder="yourdomain.com" required />
             <button id="scanner-submit-btn" class="btn btn-primary" type="submit">Run Free Audit</button>
@@ -300,6 +273,7 @@ export function renderAlternativePage(
     title: `${alt.title} | DeliverPulse`,
     description: alt.description,
     canonicalUrl: `${config.baseUrl}/alternatives/${alt.slug}`,
+    ogImageUrl: `${config.baseUrl}/api/og/benchmarks.png`,
     user,
     scripts: ['/public/scanner.js'],
     body,

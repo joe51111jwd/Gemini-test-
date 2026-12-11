@@ -49,10 +49,45 @@
           body: JSON.stringify({ email, password }),
         });
         const params = new URLSearchParams(window.location.search);
-        const domain = params.get('domain');
-        window.location.href = domain
-          ? `/dashboard?add=${encodeURIComponent(domain)}`
-          : '/dashboard';
+        const domain = (params.get('domain') || '').trim();
+        const plan = (params.get('plan') || '').trim().toLowerCase();
+
+        let autoAdded = false;
+        if (mode === 'signup' && domain) {
+          try {
+            await api('/api/domains', {
+              method: 'POST',
+              body: JSON.stringify({ domain }),
+            });
+            autoAdded = true;
+          } catch {
+            autoAdded = false;
+          }
+        }
+
+        if (mode === 'signup' && (plan === 'starter' || plan === 'growth' || plan === 'agency')) {
+          try {
+            const checkout = await api('/api/billing/checkout', {
+              method: 'POST',
+              body: JSON.stringify({ plan }),
+            });
+            if (checkout && checkout.url) {
+              window.location.href = checkout.url;
+              return;
+            }
+          } catch {
+            window.location.href = `/dashboard?checkout_plan=${encodeURIComponent(plan)}${autoAdded ? `&added=${encodeURIComponent(domain)}` : ''}`;
+            return;
+          }
+        }
+
+        if (autoAdded) {
+          window.location.href = `/dashboard?added=${encodeURIComponent(domain)}`;
+        } else if (domain) {
+          window.location.href = `/dashboard?add=${encodeURIComponent(domain)}`;
+        } else {
+          window.location.href = '/dashboard';
+        }
       } catch (err) {
         showStatus(feedback, err.message, true);
         btn.disabled = false;

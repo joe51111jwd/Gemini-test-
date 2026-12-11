@@ -5,7 +5,7 @@
 - Agent: Grok Bot
 - Session or chat link: none available
 - Related PRs, issues, commits: PR #3 (Phase 1 handoff), PR #4 (this change)
-- Board cards touched: T-012, T-017, T-018, T-019
+- Board cards touched: T-012, T-017, T-022, T-023
 - Status when this was written: finished
 
 ## What James asked
@@ -25,7 +25,7 @@
 
 ## Open items
 - Render `STRIPE_PRICE_*` values must be updated to the new price ids.
-- CR-002 brief update; T-012 and T-018 must ship so Agency/Scale features are real.
+- CR-003 brief update; T-012 and T-022 must ship so Agency/Scale features are real.
 
 ## Update log
 - 2026-12-10 23:10: created.

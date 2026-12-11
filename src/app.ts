@@ -6,6 +6,7 @@ import { StripeBillingService, type StripeClientAdapter } from './billing/stripe
 import { createAuthRouter } from './routes/auth.js';
 import { createBillingRouter, createStripeWebhookHandler } from './routes/billing.js';
 import { createDomainAndScanRouter } from './routes/domains.js';
+import { createBulkScanRouter } from './routes/bulk-scan.js';
 import { createChannelsRouter } from './routes/channels.js';
 import { createAdminRouter } from './routes/admin.js';
 import { createPagesRouter } from './routes/pages.js';
@@ -73,9 +74,10 @@ export function createApp(config: AppConfig, deps: AppDependencies = {}): AppIns
     });
   });
 
-  app.use('/api/auth', createAuthRouter(db, config));
+  app.use('/api/auth', createAuthRouter(db, config, { fetchFn: deps.alertFetchFn }));
   app.use('/api/billing', createBillingRouter(billing));
   app.use('/api/admin', createAdminRouter(db, config, billing, monitor, deps.scannerResolvers));
+  app.use('/api', createBulkScanRouter(db, config, deps.scannerResolvers));
   app.use('/api', createDomainAndScanRouter(db, config, monitor, deps.scannerResolvers));
   app.use('/api', createChannelsRouter(db, alerter, deps.skipWebhookDnsValidation));
   app.use('/', createPagesRouter(db, config, deps.scannerResolvers));

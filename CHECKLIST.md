@@ -195,16 +195,33 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-052 Run `npm run check`, live browser QA (zero console errors across desktop & mobile), zero-dash/zero-secret audit, open PR #2 (`brief-change-approved`), verify green CI, and merge to `main`
 
 ### T-017: v1.2 Design & Taste Upgrade before Show HN / Product Hunt (milestone M5)
-- [ ] C-053 Apply the 8-point Design & Taste Upgrade Brief in `CHAT.md` `M-0005` (type system, one accent, product-as-hero, local grain gradient, hairline grid, dense benchmark band, copy/pricing cleanup, report page + OG images)
-- [ ] C-054 Serve `mta-sts.getdeliverpulse.com/.well-known/mta-sts.txt` (mode: testing) so the own-domain score can reach >= 90
-- [ ] C-055 Run `npm run check`, attach desktop (1440) and mobile (390) screenshots of `/`, `/benchmarks`, `/report/github.com` to the PR, zero-dash/zero-secret audit, green CI
+- [x] C-053 Apply the 8-point Design & Taste Upgrade Brief in `CHAT.md` `M-0005` (Inter Tight + JetBrains Mono, chalk #F7F7F7 + single accent #0D6B5E, product-as-hero studio report card, localized grain gradient, 4-col hairline grid, 6px/12px radii, dark ops benchmark band + ticker, tightened 4-bullet pricing + pulse wordmark, report page score ring + SPF meter + sticky CTA + per-report PNG OG images)
+- [x] C-054 Serve `/.well-known/mta-sts.txt` (`mode: testing`, `mx: feedback-smtp.us-east-1.amazonses.com`, `mx: *.amazonses.com`) so `mta-sts.getdeliverpulse.com` lifts own-domain score >= 90
+- [x] C-055 Run `npm run check` (20/20 tests passing), capture and attach desktop (1440) and mobile (390) screenshots of `/`, `/benchmarks`, `/report/github.com` + OG PNGs in `docs/screenshots/`, zero-dash/zero-secret audit, green CI on PR #4
 
-### T-018: Agency multi-domain workflows and multi-seat team access (milestone M5)
-- [ ] C-056 Client groups/tags over monitored domains, with per-client Slack channel routing and bulk pause/resume/delete
-- [ ] C-057 Multi-seat workspaces: invite teammates by email, owner/member roles, seat checks for Agency and Scale
-- [ ] C-058 Tests for group routing and seat permissions, `npm run check` green
+### T-018: Log CR-002, bump PROJECT_BRIEF.md to v3, add Milestone M6 to PLAN.md, and seed M6 cards (milestone M6)
+- [x] C-056 Record CR-002 in `BRIEF_CHANGES.md` and bump `PROJECT_BRIEF.md` to Version 3
+- [x] C-057 Add Milestone M6 to `PLAN.md` and seed `BOARD.md` + `CHECKLIST.md`
 
-### T-019: Upmarket pricing pivot to Pro 149 / Agency 399 / Scale 799 USD (milestone M5)
-- [x] C-059 New live Stripe monthly prices on existing products, products renamed, Billing Portal switched to new prices
-- [x] C-060 `src/plans.ts` limits and copy, landing, dashboard, alternatives pages, gating copy, `stripe-setup.mjs`, tests, `LAUNCH_KIT.md`
-- [x] C-061 `npm run check` green, CHAT.md M-0006, CR-002 logged
+### T-019: Fix /signup?plan= direct Stripe Checkout handoff, auto ?domain= onboarding, and Resend welcome email (milestone M6)
+- [x] C-058 Render selected plan banner & dynamic CTA on `/signup?plan=starter|growth|agency` and auto-launch `POST /api/billing/checkout` right after signup
+- [x] C-059 Auto-add and scan `?domain=` right after signup before redirecting to `/dashboard` (or Stripe Checkout)
+- [x] C-060 Send non-blocking Resend welcome email on signup when `RESEND_API_KEY` is configured + automated tests
+
+### T-020: Ship free 5-domain Agency Bulk Checker (/bulk-check + POST /api/scan/bulk) with tests (milestone M6)
+- [x] C-061 Implement rate-limited `POST /api/scan/bulk` (max 5 domains, SSRF-safe, sorted worst-first, real `dnsLookups` mapping)
+- [x] C-062 Render `/bulk-check` Agency Bulk Audit page + `public/bulk-scanner.js` + nav/footer/sitemap links + automated tests
+
+### T-021: Add smoke & outreach commands to scripts/grok-ops.mjs with CLI E2E tests (milestone M6)
+- [x] C-063 Add `smoke` and `outreach` subcommands to `scripts/grok-ops.mjs` + real CLI E2E tests (`test/grok-ops.test.ts`)
+- [x] C-064 Sync `GROK_TASKS.md`, `LAUNCH_KIT.md`, `README.md`, `CHAT.md` (`M-0006`), `HANDOFF.md`, `LEDGER.md` (Entry 007), and conversation log
+
+### T-022: Agency multi-domain workflows and multi-seat team access (milestone M5)
+- [ ] C-065 Client groups/tags over monitored domains, with per-client Slack channel routing and bulk pause/resume/delete
+- [ ] C-066 Multi-seat workspaces: invite teammates by email, owner/member roles, seat checks for Agency and Scale
+- [ ] C-067 Tests for group routing and seat permissions, `npm run check` green
+
+### T-023: Upmarket pricing pivot to Pro 149 / Agency 399 / Scale 799 USD (milestone M5)
+- [x] C-068 New live Stripe monthly prices on existing products, products renamed, Billing Portal switched to new prices
+- [x] C-069 `src/plans.ts` limits and copy, landing, dashboard, alternatives pages, gating copy, `stripe-setup.mjs`, tests, `LAUNCH_KIT.md`
+- [x] C-070 `npm run check` green, CHAT.md M-0007, CR-003 logged

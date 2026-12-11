@@ -17,6 +17,8 @@ import {
   type AuthenticatedRequest,
 } from '../middleware/auth.js';
 import { createRateLimiter } from '../middleware/rate-limit.js';
+import type { FetchLike } from '../worker/alerter.js';
+import { sendWelcomeEmail } from '../worker/welcome-email.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -41,7 +43,11 @@ export function sanitizeUser(user: UserRecord, domainCount: number) {
   };
 }
 
-export function createAuthRouter(db: AppDatabase, config: AppConfig): express.Router {
+export function createAuthRouter(
+  db: AppDatabase,
+  config: AppConfig,
+  opts: { fetchFn?: FetchLike } = {},
+): express.Router {
   const router = express.Router();
   const authRateLimit = createRateLimiter({
     windowMs: 15 * 60_000,
@@ -74,6 +80,7 @@ export function createAuthRouter(db: AppDatabase, config: AppConfig): express.Ro
     setSessionCookie(res, rawToken, config);
 
     db.alerts.trackEvent('signup', { userId: user.id, metadata: { plan: user.plan } });
+    void sendWelcomeEmail(config, user.email, { fetchFn: opts.fetchFn }).catch(() => undefined);
     res.status(201).json({ user: sanitizeUser(user, 0) });
   });
 

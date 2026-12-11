@@ -63,7 +63,7 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   - Tweet 4: `3/ 88% (44 of 50) still lack active MTA-STS, and only 3 domains scored a perfect 100/100 A+: framer.com, launchdarkly.com, and render.com.`
   - Tweet 5: `Full live 50-domain table + free instant audit for your own domain (with copy-paste DNS fixes & continuous Slack/email drift alerts): https://<PRODUCTION_DOMAIN>/benchmarks`
 - **Day 2 (Engineering Lesson):** Explain the 512-byte UDP DNS truncation trap on Zendesk (46 TXT) and HubSpot (53 TXT) and why DeliverPulse uses DoH primary. Link to `https://<PRODUCTION_DOMAIN>/guides/spf-10-lookup-limit`.
-- **Day 3 (Agency Wedge):** "Cold-email & RevOps agencies: 1 client domain landing on a DNSBL or breaking SPF costs thousands in burned pipeline. DeliverPulse Agency ($399/mo) monitors 150 client domains every 15 minutes with white-label client PDFs and priority blacklist alerts, and our $1,000 Done-For-You DNS rescue fixes broken SPF/DMARC across a client book in one pass." Link to `https://<PRODUCTION_DOMAIN>/#pricing`.
+- **Day 3 (Agency Wedge):** "Cold-email & RevOps agencies: 1 client domain landing on a DNSBL or breaking SPF costs thousands in burned pipeline. Test 5 client domains free at https://<PRODUCTION_DOMAIN>/bulk-check, or DeliverPulse Agency ($399/mo) monitors 150 client domains every 15 minutes with white-label client PDFs and priority blacklist alerts, and our $1,000 Done-For-You DNS rescue fixes broken SPF/DMARC across a client book in one pass." Link to `https://<PRODUCTION_DOMAIN>/#pricing`.
 - **Day 4 (Live Teardown):** Audit 10 public Product Hunt launches of the day using `scripts/grok-ops.mjs audit ...` and share anonymized aggregate pass/fail stats + link to the free scanner.
 - **Day 5 (Competitor Angle):** "Why teams switch from legacy lookup tabs to continuous drift diffs + Slack/Discord/HMAC webhooks." Link to `https://<PRODUCTION_DOMAIN>/alternatives/mxtoolbox`.
 - **Day 6 (README Badge Flywheel):** Show off the live embeddable SVG badge (`/api/badge/<your-domain>.svg`) and invite open-source maintainers & indie founders to embed their live grade.
@@ -73,7 +73,7 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
 
 ## 5. Compliant B2B Outreach Templates (High-Conversion Direct Sales)
 
-**Workflow:** Run `DELIVERPULSE_URL=https://<PRODUCTION_DOMAIN> ADMIN_API_KEY=<secret> node scripts/grok-ops.mjs audit <20-prospect-domains>` daily. Only contact domains with a verified real issue (score < 75, SPF > 10 lookups, missing DMARC, SPF `+all`, DNSBL listing, or SSL expiring <= 14 days).
+**1-Command Automation:** Run `DELIVERPULSE_URL=https://<PRODUCTION_DOMAIN> ADMIN_API_KEY=<secret> node scripts/grok-ops.mjs outreach --type=founder|agency|devops --address="<business-mailing-address>" <up-to-20-domains>` daily. In `founder`/`devops` mode it automatically filters out healthy domains and emits ready-to-send compliant drafts strictly for domains with verified issues (`score <= 75` or critical failures).
 
 ### Template A: Startup Founder (Critical SPF / DMARC / SSL Bug Found)
 - **Subject:** `Quick heads-up on [domain] email auth ([exact issue, e.g. missing DMARC / 11 SPF lookups])`
@@ -101,6 +101,8 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   >
   > Here is a live audit of `[agency-domain]` (with a 1-click "Print / Save Client PDF" button you can hand prospects during discovery calls):
   > `https://<PRODUCTION_DOMAIN>/report/[agency-domain]`
+  >
+  > You can also audit 5 client domains side by side for free here: `https://<PRODUCTION_DOMAIN>/bulk-check`
   >
   > Two ways we can help: (1) a one-time $1,000 Done-For-You rescue where we audit and fix SPF flattening, DMARC policy, and DKIM across your client sending domains, and (2) DeliverPulse Agency at $399/mo, which watches up to 150 client domains every 15 minutes and alerts your team in Slack before a campaign burns. One saved client retainer pays for a year. Worth a 15-minute call this week?
   >

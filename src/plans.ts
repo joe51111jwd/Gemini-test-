@@ -5,6 +5,7 @@ export interface PlanDefinition {
   name: string;
   monthlyUsd: number;
   maxDomains: number;
+  perDomainLabel: string;
   checkIntervalMinutes: number;
   checkIntervalLabel: string;
   maxAlertChannels: number;
@@ -20,6 +21,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: 'Free',
     monthlyUsd: 0,
     maxDomains: 1,
+    perDomainLabel: 'Free for 1 domain',
     checkIntervalMinutes: 10080, // 7 days
     checkIntervalLabel: 'Weekly checks',
     maxAlertChannels: 1,
@@ -39,6 +41,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: 'Pro',
     monthlyUsd: 149,
     maxDomains: 25,
+    perDomainLabel: '$5.96 / domain',
     checkIntervalMinutes: 60, // 1 hour
     checkIntervalLabel: 'Hourly checks',
     maxAlertChannels: 10,
@@ -58,6 +61,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: 'Agency',
     monthlyUsd: 399,
     maxDomains: 150,
+    perDomainLabel: '$2.66 / domain',
     checkIntervalMinutes: 15, // 15 min
     checkIntervalLabel: '15-min checks',
     maxAlertChannels: 50,
@@ -77,6 +81,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     name: 'Scale',
     monthlyUsd: 799,
     maxDomains: 500,
+    perDomainLabel: '$1.60 / domain',
     checkIntervalMinutes: 15, // 15 min
     checkIntervalLabel: '15-min checks',
     maxAlertChannels: 200,
