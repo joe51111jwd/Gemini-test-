@@ -18,6 +18,7 @@ import {
   renderAlternativePage,
   renderBenchmarksPage,
 } from '../web/benchmarks-and-alternatives.js';
+import { renderBulkCheckPage } from '../web/bulk-check.js';
 import { renderAuthPage, renderDashboardPage } from '../web/auth-dashboard.js';
 
 export function createPagesRouter(
@@ -140,6 +141,10 @@ export function createPagesRouter(
     res.type('html').send(renderBenchmarksPage(config, req.user));
   });
 
+  router.get('/bulk-check', (req: AuthenticatedRequest, res) => {
+    res.type('html').send(renderBulkCheckPage(config, req.user));
+  });
+
   router.get('/alternatives/:slug', (req: AuthenticatedRequest, res) => {
     const html = renderAlternativePage(String(req.params.slug ?? ''), config, req.user);
     if (!html) {
@@ -169,6 +174,7 @@ export function createPagesRouter(
   router.get('/sitemap.xml', (_req, res) => {
     const urls = [
       `${config.baseUrl}/`,
+      `${config.baseUrl}/bulk-check`,
       `${config.baseUrl}/benchmarks`,
       ...Object.keys(ALTERNATIVE_PAGES).map((slug) => `${config.baseUrl}/alternatives/${slug}`),
       ...Object.keys(SEO_GUIDES).map((slug) => `${config.baseUrl}/guides/${slug}`),

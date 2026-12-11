@@ -28,11 +28,10 @@ Kanban board. The work queue for every agent.
 
 ## Next
 <!-- Ready to start, ordered. Top card is picked first. -->
-- T-020 | P1 | unassigned | CHECKLIST.md#t-020 | Add smoke & outreach commands to scripts/grok-ops.mjs, update docs/CHAT M-0005, QA, PR #3 & merge (M6)
 
 ## In Progress
 <!-- One card per agent. -->
-- T-019 | P1 | Antigravity | CHECKLIST.md#t-019 | Ship free 5-domain Agency Bulk Checker (/bulk-check + POST /api/scan/bulk) with tests (M6)
+- T-020 | P1 | Antigravity | CHECKLIST.md#t-020 | Add smoke & outreach commands to scripts/grok-ops.mjs, update docs/CHAT M-0005, QA, PR #3 & merge (M6)
 
 ## Blocked
 <!-- Format:
@@ -59,4 +58,5 @@ Kanban board. The work queue for every agent.
 - T-015 | P1 | Antigravity | CHECKLIST.md#t-015 | Ship /benchmarks, /alternatives/mxtoolbox, /alternatives/easydmarc, print-ready client PDF reports, and conversion upgrades (M5) | commit b374337, 2026-12-10
 - T-016 | P1 | Antigravity | CHECKLIST.md#t-016 | Author LAUNCH_KIT.md with real benchmark copy & prospect pipeline, update GROK_TASKS.md & CHAT.md M-0004, QA, PR #2, and merge (M5) | PR #2 (ff635cd), 2026-12-10
 - T-017 | P1 | Antigravity | CHECKLIST.md#t-017 | Log CR-002, bump PROJECT_BRIEF.md to v3, add Milestone M6 to PLAN.md, and seed M6 cards (M6) | commit 9450389, 2026-12-10
-- T-018 | P1 | Antigravity | CHECKLIST.md#t-018 | Fix /signup?plan= direct Stripe Checkout handoff, auto ?domain= onboarding, and Resend welcome email (M6) | feat/agency-conversion-engine, 2026-12-10
+- T-018 | P1 | Antigravity | CHECKLIST.md#t-018 | Fix /signup?plan= direct Stripe Checkout handoff, auto ?domain= onboarding, and Resend welcome email (M6) | commit 58521cc, 2026-12-10
+- T-019 | P1 | Antigravity | CHECKLIST.md#t-019 | Ship free 5-domain Agency Bulk Checker (/bulk-check + POST /api/scan/bulk) with tests (M6) | feat/agency-conversion-engine, 2026-12-10

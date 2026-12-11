@@ -204,8 +204,8 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-057 Send non-blocking Resend welcome email on signup when `RESEND_API_KEY` is configured + automated tests
 
 ### T-019: Ship free 5-domain Agency Bulk Checker (/bulk-check + POST /api/scan/bulk) with tests (milestone M6)
-- [ ] C-058 Implement rate-limited `POST /api/scan/bulk` (max 5 domains, SSRF-safe, sorted worst-first)
-- [ ] C-059 Render `/bulk-check` editorial Agency Bulk Audit page + `public/bulk-scanner.js` + nav/footer/sitemap links + automated tests
+- [x] C-058 Implement rate-limited `POST /api/scan/bulk` (max 5 domains, SSRF-safe, sorted worst-first)
+- [x] C-059 Render `/bulk-check` editorial Agency Bulk Audit page + `public/bulk-scanner.js` + nav/footer/sitemap links + automated tests
 
 ### T-020: Add smoke & outreach commands to scripts/grok-ops.mjs, update docs/CHAT M-0005, QA, PR #3 & merge (milestone M6)
 - [ ] C-060 Add `smoke` (1-command `G-007` production verifier) and `outreach` (deterministic CAN-SPAM compliant founder/agency/devops drafter) to `scripts/grok-ops.mjs` + tests

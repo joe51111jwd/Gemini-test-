@@ -95,9 +95,46 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       const robots = await (await fetch(`${base}/robots.txt`)).text();
       assert.ok(robots.includes('Sitemap: https://deliverpulse.example/sitemap.xml'));
       const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+      assert.ok(sitemap.includes('/bulk-check'));
       assert.ok(sitemap.includes('/benchmarks'));
       assert.ok(sitemap.includes('/alternatives/mxtoolbox'));
       assert.ok(sitemap.includes('/guides/spf-10-lookup-limit'));
+
+      // Agency 5-domain bulk checker page + API (SSRF rejection, 5-domain cap, sorting)
+      const bulkPageRes = await fetch(`${base}/bulk-check`);
+      assert.equal(bulkPageRes.status, 200);
+      const bulkPageHtml = await bulkPageRes.text();
+      assert.ok(bulkPageHtml.includes('Audit up to 5 client sending domains in parallel.'));
+      assert.ok(bulkPageHtml.includes('/signup?plan=agency'));
+
+      const bulkBadRes = await fetch(`${base}/api/scan/bulk`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ domains: 'localhost\n127.0.0.1' }),
+      });
+      assert.equal(bulkBadRes.status, 400);
+
+      const bulkOkRes = await fetch(`${base}/api/scan/bulk`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          domains: 'acme.com\nbroken.io\nlocalhost\nthree.io\nfour.io\nfive.io\nsix.io',
+        }),
+      });
+      assert.equal(bulkOkRes.status, 200);
+      const bulkData = (await bulkOkRes.json()) as {
+        scannedCount: number;
+        truncated: boolean;
+        invalid: Array<{ input: string }>;
+        results: Array<{ domain: string; score: number }>;
+      };
+      assert.equal(bulkData.scannedCount, 5);
+      assert.equal(bulkData.truncated, true);
+      assert.equal(bulkData.invalid.length, 1);
+      assert.equal(bulkData.invalid[0]!.input, 'localhost');
+      // Sorted worst score first: broken.io has no SPF/DMARC in mock so scores lower than acme.com
+      assert.ok(bulkData.results[0]!.score <= bulkData.results[bulkData.results.length - 1]!.score);
+      assert.equal(bulkData.results[bulkData.results.length - 1]!.domain, 'acme.com');
 
       // Signup with paid plan + domain + email renders checkout handoff banner
       const signupPageRes = await fetch(
