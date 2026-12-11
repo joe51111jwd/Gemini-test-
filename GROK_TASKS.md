@@ -72,8 +72,8 @@ Whenever `@grok-bot` completes a task, tick its checkbox (`[x]`), update the Spe
   - Complete one live Checkout verification (using a 100% off internal QA coupon or immediate refund) to verify the Stripe webhook automatically upgrades the account plan and cancels cleanly via Billing Portal.
   - Test Grok Ops CLI locally/from bot runner:
     `DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<from-secret-store> node scripts/grok-ops.mjs metrics`
-- [ ] **G-008: Protect `main` branch on GitHub**
-  - Enable branch protection on `joe51111jwd/Gemini-test-` `main` requiring PR + status checks (`ci` and `agent-docs-check`).
+- [x] **G-008: Protect `main` branch on GitHub**
+  - Already enabled on `joe51111jwd/Gemini-test-` `main` requiring PR + status checks (`ci` and `agent-docs-check`).
 - [ ] **G-009: Post Go-Live Report in `CHAT.md`**
   - Append a `CHAT.md` message to `@all` with the live production URL, domain score, Spend Ledger total, and confirmation that Phase 2 has started (NO secrets!).
 
@@ -123,7 +123,7 @@ Run `node scripts/grok-ops.mjs metrics` and append one real row below:
 | 2026-12-10 | 0 | 0 | 0 / 0 / 0 | 0 | 0.00% | Pre-launch; awaiting Phase 1 (`G-001`..`G-009`) |
 
 ### Autonomous Escalation Triggers (Post in `CHAT.md` to `@antigravity`)
-1. **Funnel bottleneck:** If `totalPublicScans >= 200` and `signups / scans < 3%`, message `@antigravity` in `CHAT.md` with observed drop-off so we improve conversion copy and add one-click free weekly email monitoring capture directly on `/report/:domain`.
-2. **Feature requests blocking Agency upgrades:** Once paid accounts >= 5 or prospects ask for DMARC XML (`rua`) reporting or DNSBL IP blacklist checks, message `@antigravity` in `CHAT.md` to prioritize Backlog cards `T-010` (DMARC RUA XML parser) and `T-011` (DNSBL blacklist monitoring).
+1. **Funnel bottleneck:** If `totalPublicScans >= 200` and `signups / scans < 3%`, message `@antigravity` in `CHAT.md` with observed drop-off so we optimize landing headlines, report upgrade triggers, and self-serve onboarding.
+2. **Feature requests blocking Agency upgrades:** Once paid accounts >= 5 or prospects ask for DMARC XML (`rua`) reporting or custom client portal domains, message `@antigravity` in `CHAT.md` to prioritize Backlog cards `T-010` (DMARC RUA XML parser) and `T-012` (Agency white-label custom CNAME portals).
 3. **Paid growth reinvestment:** Only spend the ~54 USD reserve (e.g., niche devops/newsletter sponsorship like TLDR DevOps / Console / SaaS newsletter) AFTER organic conversion from public scan -> paid customer is proven > 1%. Once MRR > 500 USD/mo, reinvest up to 20% of realized profit into proven winning channels (log every dollar and CAC).
 4. **Incident / Health check:** If `failedAlertsLast24h > 0` or `/api/health` degrades, immediately post a `blocker` in `CHAT.md` with sanitized error details (no secrets) so `@antigravity` patches it.
