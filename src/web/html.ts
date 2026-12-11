@@ -60,10 +60,10 @@ export function renderLayout(opts: LayoutOptions): string {
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/#scanner">Live Scanner</a>
+        <a href="/benchmarks">2026 Benchmark</a>
         <a href="/#pricing">Pricing</a>
         <a href="/guides/spf-10-lookup-limit">SPF Guide</a>
         <a href="/guides/dmarc-setup">DMARC Guide</a>
-        <a href="/guides/dkim-verification">DKIM Guide</a>
       </nav>
       <div class="nav-actions">${navCta}</div>
     </div>
@@ -72,14 +72,16 @@ export function renderLayout(opts: LayoutOptions): string {
   <footer class="site-footer">
     <div class="container footer-row">
       <div>
-        <strong>DeliverPulse</strong>: Automated SPF, DKIM, DMARC, MX, MTA-STS, BIMI, and SSL monitoring for B2B email teams.
+        <strong>DeliverPulse</strong>: Automated SPF, DKIM, DMARC, MX, MTA-STS, BIMI, DNSBL, and SSL monitoring for B2B email teams.
       </div>
       <div class="footer-links">
+        <a href="/benchmarks">2026 Benchmark</a>
         <a href="/#pricing">Pricing</a>
-        <a href="/guides/spf-10-lookup-limit">SPF 10-Lookup Guide</a>
-        <a href="/guides/dmarc-setup">DMARC Setup Guide</a>
+        <a href="/alternatives/mxtoolbox">vs MXToolbox</a>
+        <a href="/alternatives/easydmarc">vs EasyDMARC</a>
+        <a href="/guides/spf-10-lookup-limit">SPF Guide</a>
+        <a href="/guides/dmarc-setup">DMARC Guide</a>
         <a href="/guides/dkim-verification">DKIM Guide</a>
-        <a href="/api/health">System Health</a>
       </div>
     </div>
   </footer>

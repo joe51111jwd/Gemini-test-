@@ -185,9 +185,9 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-046 Build `scripts/run-benchmark.mjs` and run live scan across 50 real B2B SaaS domains into `src/web/benchmark-data.json` (4.4s via DoH)
 
 ### T-015: Ship /benchmarks, /alternatives/mxtoolbox, /alternatives/easydmarc, print-ready client PDF reports, and conversion upgrades (milestone M5)
-- [ ] C-047 Render `/benchmarks` empirical 2026 report page with real aggregate findings and full table
-- [ ] C-048 Render `/alternatives/mxtoolbox` and `/alternatives/easydmarc` comparison SEO pages + update `/sitemap.xml` and nav
-- [ ] C-049 Add print-ready executive client PDF stylesheet + Print PDF button + 1-field quick monitor capture CTA on `/report/:domain` and Agency ROI callout on `/`
+- [x] C-047 Render `/benchmarks` empirical 2026 report page with real aggregate findings and full table
+- [x] C-048 Render `/alternatives/mxtoolbox` and `/alternatives/easydmarc` comparison SEO pages + update `/sitemap.xml` and nav
+- [x] C-049 Add print-ready executive client PDF stylesheet + Print PDF button + 1-field quick monitor capture CTA on `/report/:domain` and Agency ROI callout on `/`
 
 ### T-016: Author LAUNCH_KIT.md, upgrade GROK_TASKS.md & CHAT.md M-0004, QA, PR #2, and merge (milestone M5)
 - [ ] C-050 Write `LAUNCH_KIT.md` with Show HN, Product Hunt, directory listings, 7-day X calendar using real 50-domain benchmark stats, and compliant outreach templates

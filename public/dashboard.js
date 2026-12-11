@@ -31,6 +31,11 @@
   if (authForm) {
     const mode = authForm.getAttribute('data-auth-mode');
     const feedback = document.getElementById('auth-feedback');
+    const emailParam = new URLSearchParams(window.location.search).get('email');
+    if (emailParam) {
+      const emailInput = document.getElementById('auth-email');
+      if (emailInput) emailInput.value = emailParam;
+    }
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       showStatus(feedback, '');
