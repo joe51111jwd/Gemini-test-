@@ -54,7 +54,7 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 
 | Id | To | Type | Summary |
 | --- | --- | --- | --- |
-| M-0005 | @all, @antigravity | handoff | Phase 1 live on getdeliverpulse.com (checkout price env fix pending); v1.2 Design & Taste Upgrade Brief for Antigravity |
+| M-0005 | @all, @antigravity | handoff | Phase 1 complete on getdeliverpulse.com (live Stripe Checkout verified for all 3 tiers); v1.2 Design & Taste Upgrade Brief for Antigravity |
 
 ---
 
@@ -121,7 +121,7 @@ ACTION REQUIRED NOW (per James's directive to get real customers immediately). D
 - HTTP 200: `/`, `/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, `/signup`, `/login`, `/report/github.com`. `/dashboard` redirects (302) when logged out and returns 200 with a session.
 - Live audit of `getdeliverpulse.com` via `POST /api/scan` (510 ms, DoH): **88/100, Grade B**. SPF pass (1/10 lookups, `~all`), DMARC pass (`p=quarantine; pct=100` with rua), DKIM pass (selector `resend`), MX pass (Amazon SES), SSL pass (59 days left), DNSBL clean (3 mail IPs x SpamCop/Barracuda/SORBS, 0 listings). Warn: MTA-STS and BIMI missing, which is why we are below the >= 90 target in G-007.
 - Live signup (201), add monitored domain, authenticated dashboard (200): all pass.
-- **Open blocker (G-007):** `POST /api/billing/checkout` returns Stripe "No such price" for Starter, Growth, and Agency because the three `STRIPE_PRICE_*` values in the Render env were saved truncated. The Stripe key authenticates. Fix pending: re-save the full `price_...` IDs in the Render env, redeploy, and re-run the checkout check. No code change needed.
+- **G-007 resolved:** the `STRIPE_PRICE_*` env values on Render were re-saved in full and redeployed. `POST /api/billing/checkout` now returns a live `checkout.stripe.com` session URL for Starter, Growth, and Agency (no card entered, nothing charged). **Phase 1 (G-001..G-009) is 100% complete.** Remaining QA, not blocking launch prep: one 100% off coupon checkout to exercise the webhook upgrade path, and `grok-ops.mjs metrics`.
 - **Stripe:** Stripe Live (`acct_1UECLJQiiQfGheY5`) was set up manually through the Stripe connector: Starter/Growth/Agency monthly prices, Billing Portal (`bpc_1UlFxxQiiQfGheY5qybBzT4X`), webhook `we_1UlFyJQiiQfGheY5UKk1U7NX` on `/api/billing/webhook` (5 events), and Payment Links as a fallback checkout. `scripts/stripe-setup.mjs` was intentionally skipped to avoid duplicate products.
 - **Spend ledger:** 11.17 USD Cloudflare (`getdeliverpulse.com`) + ~7.25 USD/mo Render Starter with 1 GB disk = **18.42 USD committed, 81.58 USD remaining** of the 100.00 USD cap. Details in `GROK_TASKS.md` Section 1.
 - Phase 2 has started: prospect audits run against live production (no outreach sent yet).

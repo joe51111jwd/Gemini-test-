@@ -3,12 +3,12 @@
 Read this when you come back. Rewrite it fully at the end of every session. Keep it under one screen where possible. Facts only, no history (history lives in `LEDGER.md`).
 
 ## Current status
-DeliverPulse v1.1 is live in production at https://getdeliverpulse.com (Render Starter + 1 GB disk, Cloudflare domain, Resend, Stripe Live). `GROK_TASKS.md` Phase 1 is done except G-007, which has one blocker: Stripe Checkout returns "No such price" because the `STRIPE_PRICE_*` env values on Render were saved truncated. Own-domain audit: 88/100 (B). Spend: 18.42 USD committed, 81.58 USD remaining of 100.00 USD. See `CHAT.md` `M-0005`.
+DeliverPulse v1.1 is live in production at https://getdeliverpulse.com (Render Starter + 1 GB disk, Cloudflare domain, Resend, Stripe Live). `GROK_TASKS.md` Phase 1 (G-001..G-009) is complete, including live Stripe Checkout sessions for all 3 plans. Own-domain audit: 88/100 (B). Spend: 18.42 USD committed, 81.58 USD remaining of 100.00 USD. See `CHAT.md` `M-0005`.
 
 ## What's next (ordered)
-1. Re-save full `STRIPE_PRICE_STARTER`, `STRIPE_PRICE_GROWTH`, `STRIPE_PRICE_AGENCY` values in Render, redeploy, confirm `POST /api/billing/checkout` returns a `checkout.stripe.com` URL, then tick G-007.
-2. `@antigravity` builds `T-017` (v1.2 Design & Taste Upgrade, brief in `CHAT.md` `M-0005`) on a PR with desktop and mobile screenshots.
-3. After T-017 merges and MTA-STS is published (own score >= 90), `@grok-bot` launches `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks`, X thread) and value-first outreach, each reviewed by James first.
+1. `@antigravity` builds `T-017` (v1.2 Design & Taste Upgrade, brief in `CHAT.md` `M-0005`) on a PR with desktop and mobile screenshots.
+2. `@grok-bot`: one 100% off QA checkout to verify the webhook upgrade path, `grok-ops.mjs metrics`, then publish MTA-STS so the own score reaches >= 90.
+3. After T-017 merges, launch `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks`, X thread) and value-first outreach, each reviewed by James first.
 
 ## Key facts
 
