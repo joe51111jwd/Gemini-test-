@@ -199,9 +199,9 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-054 Add Milestone M6 to `PLAN.md` and seed `BOARD.md` + `CHECKLIST.md`
 
 ### T-018: Fix /signup?plan= direct Stripe Checkout handoff, auto ?domain= onboarding, and Resend welcome email (milestone M6)
-- [ ] C-055 Render selected plan banner & dynamic CTA on `/signup?plan=starter|growth|agency` and auto-launch `POST /api/billing/checkout` right after signup
-- [ ] C-056 Auto-add and scan `?domain=` right after signup before redirecting to `/dashboard` (or Stripe Checkout)
-- [ ] C-057 Send non-blocking Resend welcome email on signup when `RESEND_API_KEY` is configured + automated tests
+- [x] C-055 Render selected plan banner & dynamic CTA on `/signup?plan=starter|growth|agency` and auto-launch `POST /api/billing/checkout` right after signup
+- [x] C-056 Auto-add and scan `?domain=` right after signup before redirecting to `/dashboard` (or Stripe Checkout)
+- [x] C-057 Send non-blocking Resend welcome email on signup when `RESEND_API_KEY` is configured + automated tests
 
 ### T-019: Ship free 5-domain Agency Bulk Checker (/bulk-check + POST /api/scan/bulk) with tests (milestone M6)
 - [ ] C-058 Implement rate-limited `POST /api/scan/bulk` (max 5 domains, SSRF-safe, sorted worst-first)

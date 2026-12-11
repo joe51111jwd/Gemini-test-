@@ -42,7 +42,10 @@ export function createPagesRouter(
       res.redirect('/dashboard');
       return;
     }
-    res.type('html').send(renderAuthPage('signup', config));
+    const plan = typeof req.query.plan === 'string' ? req.query.plan.trim().toLowerCase() : '';
+    const domain = typeof req.query.domain === 'string' ? req.query.domain.trim() : '';
+    const email = typeof req.query.email === 'string' ? req.query.email.trim() : '';
+    res.type('html').send(renderAuthPage('signup', config, undefined, { plan, domain, email }));
   });
 
   router.get('/login', (req: AuthenticatedRequest, res) => {
@@ -57,6 +60,10 @@ export function createPagesRouter(
     let notice: string | undefined;
     if (typeof req.query.upgraded === 'string') {
       notice = `Checkout completed for ${req.query.upgraded}. Your subscription activates automatically as soon as Stripe confirms payment.`;
+    } else if (typeof req.query.checkout_plan === 'string') {
+      notice = `Account created. Click the ${req.query.checkout_plan} upgrade button on the right to finish Stripe Checkout.`;
+    } else if (typeof req.query.added === 'string') {
+      notice = `${req.query.added} has been added to your workspace and scanned automatically.`;
     } else if (req.query.canceled === '1') {
       notice = 'Checkout canceled. You remain on your current plan.';
     }

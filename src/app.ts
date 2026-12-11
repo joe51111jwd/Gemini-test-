@@ -73,7 +73,7 @@ export function createApp(config: AppConfig, deps: AppDependencies = {}): AppIns
     });
   });
 
-  app.use('/api/auth', createAuthRouter(db, config));
+  app.use('/api/auth', createAuthRouter(db, config, { fetchFn: deps.alertFetchFn }));
   app.use('/api/billing', createBillingRouter(billing));
   app.use('/api/admin', createAdminRouter(db, config, billing, monitor, deps.scannerResolvers));
   app.use('/api', createDomainAndScanRouter(db, config, monitor, deps.scannerResolvers));

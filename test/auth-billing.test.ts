@@ -185,4 +185,67 @@ describe('Auth, API keys, and Stripe Billing lifecycle', () => {
       instance.close();
     }
   });
+
+  it('dispatches non-blocking Resend welcome email on signup and never blocks signup if Resend errors', async () => {
+    const sentPayloads: Array<{ url: string; body: { to: string[]; subject: string; text: string } }> =
+      [];
+    let shouldFail = false;
+
+    const mockFetch: typeof fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      const parsed = JSON.parse(String(init?.body ?? '{}')) as {
+        to: string[];
+        subject: string;
+        text: string;
+      };
+      sentPayloads.push({ url, body: parsed });
+      if (shouldFail) {
+        return new Response('Resend outage', { status: 502 });
+      }
+      return new Response(JSON.stringify({ id: 'email_123' }), { status: 200 });
+    };
+
+    const config = loadConfig({
+      NODE_ENV: 'test',
+      PORT: '0',
+      BASE_URL: 'https://deliverpulse.example',
+      DATABASE_PATH: ':memory:',
+      SESSION_SECRET: 'test-session-secret-0123456789abcdef',
+      RESEND_API_KEY: 're_test_dummy_key',
+      ALERT_FROM_EMAIL: 'alerts@deliverpulse.example',
+    });
+
+    const instance = createApp(config, { alertFetchFn: mockFetch });
+    const server = instance.app.listen(0);
+    try {
+      const { port } = server.address() as AddressInfo;
+      const base = `http://127.0.0.1:${port}`;
+
+      const res1 = await fetch(`${base}/api/auth/signup`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: 'founder@newsaas.io', password: 'StrongPassword123!' }),
+      });
+      assert.equal(res1.status, 201);
+
+      shouldFail = true;
+      const res2 = await fetch(`${base}/api/auth/signup`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: 'agency@outbound.io', password: 'StrongPassword123!' }),
+      });
+      assert.equal(res2.status, 201);
+
+      // Wait briefly for fire-and-forget promises to settle
+      await new Promise((r) => setTimeout(r, 25));
+      assert.equal(sentPayloads.length, 2);
+      assert.equal(sentPayloads[0]!.url, 'https://api.resend.com/emails');
+      assert.deepEqual(sentPayloads[0]!.body.to, ['founder@newsaas.io']);
+      assert.ok(sentPayloads[0]!.body.text.includes('https://deliverpulse.example/dashboard'));
+      assert.ok(sentPayloads[0]!.body.text.includes('https://deliverpulse.example/bulk-check'));
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+      instance.close();
+    }
+  });
 });

@@ -99,6 +99,17 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       assert.ok(sitemap.includes('/alternatives/mxtoolbox'));
       assert.ok(sitemap.includes('/guides/spf-10-lookup-limit'));
 
+      // Signup with paid plan + domain + email renders checkout handoff banner
+      const signupPageRes = await fetch(
+        `${base}/signup?plan=agency&domain=acme.com&email=ops@acme.com`,
+      );
+      assert.equal(signupPageRes.status, 200);
+      const signupPageHtml = await signupPageRes.text();
+      assert.ok(signupPageHtml.includes('Selected plan: Agency ($199/mo)'));
+      assert.ok(signupPageHtml.includes('Create Account &amp; Checkout ($199/mo)'));
+      assert.ok(signupPageHtml.includes('acme.com'));
+      assert.ok(signupPageHtml.includes('value="ops@acme.com"'));
+
       // Dashboard redirects when unauthenticated, renders after signup
       const unauthDash = await fetch(`${base}/dashboard`, { redirect: 'manual' });
       assert.equal(unauthDash.status, 302);
