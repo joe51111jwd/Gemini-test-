@@ -187,8 +187,10 @@ describe('Auth, API keys, and Stripe Billing lifecycle', () => {
   });
 
   it('dispatches non-blocking Resend welcome email on signup and never blocks signup if Resend errors', async () => {
-    const sentPayloads: Array<{ url: string; body: { to: string[]; subject: string; text: string } }> =
-      [];
+    const sentPayloads: Array<{
+      url: string;
+      body: { to: string[]; subject: string; text: string };
+    }> = [];
     let shouldFail = false;
 
     const mockFetch: typeof fetch = async (input, init) => {

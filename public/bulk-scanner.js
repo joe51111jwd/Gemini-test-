@@ -32,7 +32,9 @@
         return;
       }
 
-      const criticalDomains = data.results.filter((r) => r.criticalCount > 0 || r.score < 75).length;
+      const criticalDomains = data.results.filter(
+        (r) => r.criticalCount > 0 || r.score < 75,
+      ).length;
       const spfCliff = data.results.filter((r) => r.spfLookups >= 9).length;
       const truncatedNote = data.truncated
         ? `<div class="success-banner" style="margin-bottom:14px">Free bulk triage scans up to ${esc(data.maxFreeDomains)} domains at once. <a href="/signup?plan=agency"><strong>Upgrade to Agency ($199/mo)</strong></a> to CSV-import and monitor up to 250 client domains every 15 minutes.</div>`
@@ -49,8 +51,7 @@
           const dnsblLabel = r.dnsblClean
             ? '<span class="status-tag status-pass">Clean</span>'
             : '<span class="status-tag status-fail">Listed</span>';
-          const sslLabel =
-            r.sslDaysRemaining === null ? 'N/A' : `${esc(r.sslDaysRemaining)}d`;
+          const sslLabel = r.sslDaysRemaining === null ? 'N/A' : `${esc(r.sslDaysRemaining)}d`;
           return `
             <tr>
               <td>

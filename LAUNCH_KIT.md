@@ -63,7 +63,7 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   - Tweet 4: `3/ 88% (44 of 50) still lack active MTA-STS, and only 3 domains scored a perfect 100/100 A+: framer.com, launchdarkly.com, and render.com.`
   - Tweet 5: `Full live 50-domain table + free instant audit for your own domain (with copy-paste DNS fixes & continuous Slack/email drift alerts): https://<PRODUCTION_DOMAIN>/benchmarks`
 - **Day 2 (Engineering Lesson):** Explain the 512-byte UDP DNS truncation trap on Zendesk (46 TXT) and HubSpot (53 TXT) and why DeliverPulse uses DoH primary. Link to `https://<PRODUCTION_DOMAIN>/guides/spf-10-lookup-limit`.
-- **Day 3 (Agency Wedge):** "Cold-email & RevOps agencies: 1 client domain landing on a DNSBL or breaking SPF costs thousands in burned pipeline. DeliverPulse Agency monitors 250 domains every 15 minutes for $0.80/domain + 1-click printable client audit PDFs." Link to `https://<PRODUCTION_DOMAIN>/#pricing`.
+- **Day 3 (Agency Wedge):** "Cold-email & RevOps agencies: 1 client domain landing on a DNSBL or breaking SPF costs thousands in burned pipeline. Test 5 client domains free in parallel at https://<PRODUCTION_DOMAIN>/bulk-check, or monitor 250 domains every 15 minutes for $0.80/domain + printable client PDFs."
 - **Day 4 (Live Teardown):** Audit 10 public Product Hunt launches of the day using `scripts/grok-ops.mjs audit ...` and share anonymized aggregate pass/fail stats + link to the free scanner.
 - **Day 5 (Competitor Angle):** "Why teams switch from legacy lookup tabs to continuous drift diffs + Slack/Discord/HMAC webhooks." Link to `https://<PRODUCTION_DOMAIN>/alternatives/mxtoolbox`.
 - **Day 6 (README Badge Flywheel):** Show off the live embeddable SVG badge (`/api/badge/<your-domain>.svg`) and invite open-source maintainers & indie founders to embed their live grade.
@@ -73,7 +73,7 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
 
 ## 5. Compliant B2B Outreach Templates (High-Conversion Direct Sales)
 
-**Workflow:** Run `DELIVERPULSE_URL=https://<PRODUCTION_DOMAIN> ADMIN_API_KEY=<secret> node scripts/grok-ops.mjs audit <20-prospect-domains>` daily. Only contact domains with a verified real issue (score < 75, SPF > 10 lookups, missing DMARC, SPF `+all`, DNSBL listing, or SSL expiring <= 14 days).
+**1-Command Automation:** Run `DELIVERPULSE_URL=https://<PRODUCTION_DOMAIN> ADMIN_API_KEY=<secret> node scripts/grok-ops.mjs outreach --type=founder|agency|devops --address="<business-mailing-address>" <up-to-20-domains>` daily. In `founder`/`devops` mode it automatically filters out healthy domains and emits ready-to-send compliant drafts strictly for domains with verified issues (`score <= 75` or critical failures).
 
 ### Template A: Startup Founder (Critical SPF / DMARC / SSL Bug Found)
 - **Subject:** `Quick heads-up on [domain] email auth ([exact issue, e.g. missing DMARC / 11 SPF lookups])`
@@ -93,7 +93,7 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   > Reply "stop" and we will never email you again.
 
 ### Template B: Cold-Email / Outbound / RevOps Agency (Target $79 Growth & $199 Agency Plans)
-- **Subject:** `Monitoring [agency-domain] + client sending domains for $0.80/domain`
+- **Subject:** `Monitor [agency-domain] + up to 250 client domains for $0.80/domain`
 - **Body:**
   > Hi [Name / Team],
   >
@@ -101,6 +101,8 @@ Post 1 high-signal thread or data graphic per day (no spam hashtags, link to liv
   >
   > Here is a live audit of `[agency-domain]` (with a 1-click "Print / Save Client PDF" button you can hand prospects during discovery calls):
   > `https://<PRODUCTION_DOMAIN>/report/[agency-domain]`
+  >
+  > You can also audit 5 client domains side by side for free here: `https://<PRODUCTION_DOMAIN>/bulk-check`
   >
   > DeliverPulse lets you bulk CSV-import 50 domains ($79/mo, hourly checks + API) or 250 domains ($199/mo, 15-min checks) with instant Slack, Discord, and webhook drift alerts.
   >

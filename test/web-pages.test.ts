@@ -126,7 +126,7 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
         scannedCount: number;
         truncated: boolean;
         invalid: Array<{ input: string }>;
-        results: Array<{ domain: string; score: number }>;
+        results: Array<{ domain: string; score: number; spfLookups: number; dmarcPolicy: string }>;
       };
       assert.equal(bulkData.scannedCount, 5);
       assert.equal(bulkData.truncated, true);
@@ -134,7 +134,10 @@ describe('Public web UI, shareable reports, SVG badges, SEO guides, and auth red
       assert.equal(bulkData.invalid[0]!.input, 'localhost');
       // Sorted worst score first: broken.io has no SPF/DMARC in mock so scores lower than acme.com
       assert.ok(bulkData.results[0]!.score <= bulkData.results[bulkData.results.length - 1]!.score);
-      assert.equal(bulkData.results[bulkData.results.length - 1]!.domain, 'acme.com');
+      const acmeBulk = bulkData.results[bulkData.results.length - 1]!;
+      assert.equal(acmeBulk.domain, 'acme.com');
+      assert.equal(acmeBulk.spfLookups, 1);
+      assert.equal(acmeBulk.dmarcPolicy, 'reject');
 
       // Signup with paid plan + domain + email renders checkout handoff banner
       const signupPageRes = await fetch(

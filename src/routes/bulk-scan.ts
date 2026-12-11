@@ -98,7 +98,7 @@ export function createBulkScanRouter(
           score: report.score,
           grade: report.grade,
           mailProvider: report.mailProvider,
-          spfLookups: typeof spf?.details?.lookupCount === 'number' ? spf.details.lookupCount : 0,
+          spfLookups: typeof spf?.details?.dnsLookups === 'number' ? spf.details.dnsLookups : 0,
           dmarcPolicy: typeof dmarc?.details?.policy === 'string' ? dmarc.details.policy : 'none',
           dnsblClean: dnsbl ? dnsbl.status === 'pass' : true,
           sslDaysRemaining:

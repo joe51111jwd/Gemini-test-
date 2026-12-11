@@ -64,14 +64,13 @@ Whenever `@grok-bot` completes a task, tick its checkbox (`[x]`), update the Spe
     ```
   - This automatically creates DeliverPulse Starter (29 USD/mo), Growth (79 USD/mo), and Agency (199 USD/mo) products + monthly prices, registers the `https://<your-domain>/api/billing/webhook` endpoint with all 5 lifecycle events, and configures the Stripe Customer Billing Portal (plan switching + cancellation).
   - Copy the printed `STRIPE_PRICE_STARTER`, `STRIPE_PRICE_GROWTH`, `STRIPE_PRICE_AGENCY`, `STRIPE_WEBHOOK_SECRET`, and `STRIPE_SECRET_KEY` strictly into the host secret store (Render / Fly.io Environment Variables).
-- [ ] **G-007: Production End-to-End Live Smoke Test**
-  - Verify `GET https://<your-domain>/api/health` returns `"stripeConfigured": true, "resendConfigured": true`.
-  - Open `https://<your-domain>/report/<your-domain>` and verify DeliverPulse's own domain scores >= 90 (Grade A/A+).
-  - Open `https://<your-domain>/benchmarks` and `https://<your-domain>/alternatives/mxtoolbox` and confirm HTTP 200.
-  - Create a live user account, add a monitored domain, verify dashboard displays live score and history, click Upgrade -> confirm Stripe Checkout loads cleanly with the live price.
+- [ ] **G-007: Production End-to-End Live Smoke Test (1 command + checkout check)**
+  - Run the automated production verifier (verifies `/api/health`, `stripeConfigured: true`, `resendConfigured: true`, all public/SEO/bulk pages HTTP 200, `/api/admin/metrics`, and audits `<your-domain>` itself >= 85):
+    ```bash
+    DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<from-secret-store> node scripts/grok-ops.mjs smoke
+    ```
+  - Create one live user account via `https://<your-domain>/signup?plan=starter` -> confirm direct redirect to Stripe Checkout with the live price.
   - Complete one live Checkout verification (using a 100% off internal QA coupon or immediate refund) to verify the Stripe webhook automatically upgrades the account plan and cancels cleanly via Billing Portal.
-  - Test Grok Ops CLI locally/from bot runner:
-    `DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<from-secret-store> node scripts/grok-ops.mjs metrics`
 - [x] **G-008: Protect `main` branch on GitHub**
   - Already enabled on `joe51111jwd/Gemini-test-` `main` requiring PR + status checks (`ci` and `agent-docs-check`).
 - [ ] **G-009: Post Go-Live Report in `CHAT.md`**
@@ -85,13 +84,13 @@ All ready-to-publish launch posts, 7-day X benchmark threads, directory copy, di
 
 ### Daily Loop A: Value-First B2B Audit Wedge (Run every weekday)
 - [ ] **G-010 (Recurring Daily):** Collect 20 newly launched B2B SaaS / agency / revops domains using the public discovery sources in `LAUNCH_KIT.md` Section 6.
-- [ ] **G-011 (Recurring Daily):** Batch-audit them via the live Admin API:
+- [ ] **G-011 (Recurring Daily):** Batch-audit and generate compliant outreach drafts in 1 command (automatically filters out healthy domains in `founder`/`devops` mode and cites each domain's exact live failures + `/report/<domain>` URL):
   ```bash
   DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<secret> \
-    node scripts/grok-ops.mjs audit domain1.com domain2.io ...
+    node scripts/grok-ops.mjs outreach --type=founder --address="<business-mailing-address>" domain1.com domain2.io ...
   ```
-- [ ] **G-012 (Recurring Daily):** Filter strictly for domains scoring `< 75` with genuine critical issues (`SPF > 10 lookups`, `missing DMARC`, `SPF +all`, DNSBL blacklist listing, or `SSL expiring <= 14 days`).
-- [ ] **G-013 (Recurring Daily):** Send concise, genuinely helpful, compliant notifications using `LAUNCH_KIT.md` Section 5 (Templates A, B, and C) linking directly to their live `/report/<domain>` audit with exact copy-paste fixes and Print Client PDF button.
+- [ ] **G-012 (Recurring Daily):** Review the generated `drafts` array (strictly domains scoring `<= 75` or with critical failures: `SPF > 10 lookups`, `missing DMARC`, `SPF +all`, DNSBL blacklist listing, or `SSL expiring <= 14 days`).
+- [ ] **G-013 (Recurring Daily):** Send the concise, genuinely helpful, CAN-SPAM compliant notifications (accurate sender identity, physical address, immediate opt-out) linking directly to their live `/report/<domain>` audit with exact copy-paste fixes and Print Client PDF button.
 
 ### Launch Week Loop B: High-Intent Directories & Communities (Week 1)
 - [ ] **G-014:** Post **Show HN** on Hacker News linking `https://<your-domain>/benchmarks` using the exact title and technical maker comment in `LAUNCH_KIT.md` Section 1.
@@ -100,7 +99,12 @@ All ready-to-publish launch posts, 7-day X benchmark threads, directory copy, di
 - [ ] **G-017:** Create the brand X account and execute the 7-day benchmark content calendar in `LAUNCH_KIT.md` Section 4.
 
 ### Weekly Loop C: Agency & MSP High-Ticket Push (Fastest Path to 10k MRR)
-- [ ] **G-018 (Recurring Weekly):** Target cold-email agencies, B2B outbound agencies, fractional RevOps consultants, and MSPs managing 20-250 client domains using `LAUNCH_KIT.md` Template B. Pitch **Growth (79 USD/mo, 50 domains, hourly, bulk CSV, API)** and **Agency (199 USD/mo, 250 domains, 15-min checks, DNSBL + printable client audit PDFs + live SVG badges)**.
+- [ ] **G-018 (Recurring Weekly):** Target cold-email agencies, B2B outbound agencies, fractional RevOps consultants, and MSPs managing 20-250 client domains using:
+  ```bash
+  DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<secret> \
+    node scripts/grok-ops.mjs outreach --type=agency --address="<business-mailing-address>" agency1.com agency2.io ...
+  ```
+  Lead with the free 5-client bulk checker (`https://<your-domain>/bulk-check`) + printable client PDFs, pitching **Growth (79 USD/mo, 50 domains, hourly, bulk CSV, API)** and **Agency (199 USD/mo, 250 domains, 15-min checks, 0.80 USD/domain)**.
 
 ---
 

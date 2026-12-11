@@ -103,7 +103,7 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
 - Risks and dependencies: Public DNS resolvers can receive query-refused codes from Spamhaus; mitigated by explicitly filtering `127.255.255.*` codes and querying open-resolver-friendly DNSBLs (`bl.spamcop.net`, `b.barracudacentral.org`, `dnsbl.sorbs.net`).
 
 ## M6: Conversion Funnel Hardening, Agency Bulk Lead Magnet, and Automated Outreach CLI
-- Status: In Progress
+- Status: Done (2026-12-10)
 - Goal: Close the paid-plan signup checkout leak, automate zero-click domain onboarding and welcome emails, ship the free 5-domain Agency Bulk Checker (`/bulk-check`) targeting 79-199 USD/mo accounts, and automate production smoke verification and compliant B2B outreach generation in `scripts/grok-ops.mjs`.
 - Brief criteria covered: SC-4, SC-5, SC-8 (CR-002)
 - Scope:
@@ -112,10 +112,10 @@ Project plan. Derived only from the locked `PROJECT_BRIEF.md`. The board pulls i
   - `T-019`: Ship rate-limited `POST /api/scan/bulk` (max 5 domains) + `/bulk-check` Agency Multi-Domain Lead Magnet UI + nav/sitemap links + tests.
   - `T-020`: Add `smoke` and `outreach` subcommands to `scripts/grok-ops.mjs` with tests, update `GROK_TASKS.md`, `LAUNCH_KIT.md`, `CHAT.md` (`M-0005`), `HANDOFF.md`, `LEDGER.md`, run full QA + browser verification + PR #3 (`brief-change-approved`) green CI + merge.
 - Exit criteria:
-  - [ ] `/signup?plan=growth` displays selected plan summary and launches Stripe Checkout automatically after signup (falling back cleanly when Stripe is unconfigured)
-  - [ ] `/signup?domain=example.com` auto-adds and scans the domain immediately after signup, and Resend welcome email dispatches non-blockingly when configured
-  - [ ] `POST /api/scan/bulk` enforces max-5 limit, rate limiting, and SSRF validation; `/bulk-check` renders cleanly on desktop and mobile with zero console errors
-  - [ ] `scripts/grok-ops.mjs smoke` and `outreach` pass automated tests and produce truthful, CAN-SPAM compliant drafts from real audit failures
-  - [ ] PR #3 passes `ci` and `agent-docs-check` green and merges cleanly to `main`
+  - [x] `/signup?plan=growth` displays selected plan summary and launches Stripe Checkout automatically after signup (falling back cleanly when Stripe is unconfigured)
+  - [x] `/signup?domain=example.com` auto-adds and scans the domain immediately after signup, and Resend welcome email dispatches non-blockingly when configured
+  - [x] `POST /api/scan/bulk` enforces max-5 limit, rate limiting, and SSRF validation; `/bulk-check` renders cleanly on desktop and mobile with zero console errors
+  - [x] `scripts/grok-ops.mjs smoke` and `outreach` pass automated tests and produce truthful, CAN-SPAM compliant drafts from real audit failures
+  - [x] PR #3 passes `ci` and `agent-docs-check` green and merges cleanly to `main`
 - Risks and dependencies: Public bulk scan runs up to 5 scans in parallel; keep rate limits strict (10 req / 15 min / IP) and enforce per-check timeouts so server load stays bounded.
 

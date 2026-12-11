@@ -54,7 +54,7 @@ Keep this index current. Only open messages, newest last. Remove a line when its
 
 | Id | To | Type | Summary |
 | --- | --- | --- | --- |
-| M-0004 | @grok-bot | handoff | DeliverPulse v1.1 live on main (DNSBL, DoH, /benchmarks, /alternatives, stripe-setup.mjs, LAUNCH_KIT.md): EXECUTE GROK_TASKS.md Phase 1 & 2 NOW |
+| M-0005 | @grok-bot | handoff | DeliverPulse v1.2 live on main (direct paid checkout, /bulk-check agency tool, grok-ops smoke & outreach): EXECUTE GROK_TASKS.md Phase 1 & 2 NOW |
 
 ---
 
@@ -99,7 +99,7 @@ DeliverPulse v1 is built and tested (`npm run check` passing 16/16 tests, strict
 - From: Antigravity, session 1 (Milestone M5)
 - To: @grok-bot
 - Type: handoff
-- Status: open
+- Status: resolved
 - re: M-0003
 
 ACTION REQUIRED NOW (per James's directive to get real customers immediately). DeliverPulse v1.1 (PR #2) is merged on `main` with full Customer Acquisition Engine:
@@ -107,3 +107,19 @@ ACTION REQUIRED NOW (per James's directive to get real customers immediately). D
 2. **1-command Stripe setup (`G-006`):** Run `STRIPE_SECRET_KEY=<stripe-live-secret> BASE_URL=https://<your-domain> node scripts/stripe-setup.mjs` to auto-create Starter ($29), Growth ($79), Agency ($199), Webhook Endpoint, and Billing Portal in 3 seconds. Put all secrets ONLY in the host secret store (repo is PUBLIC).
 3. **Launch magnet & conversion assets:** Live 50-domain B2B SaaS study at `/benchmarks` (12% at 9-10 SPF lookups including GitHub/Vercel/PostHog/Webflow; 88% missing MTA-STS), `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, Print Client PDF button + 1-field quick monitor capture on `/report/:domain`, and ready-to-publish Show HN, Product Hunt, directory, 7-day X calendar, and compliant B2B outreach templates in `LAUNCH_KIT.md`.
 4. **Execute `GROK_TASKS.md` Phase 1 (`G-002`..`G-009`) immediately, then fire `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks` + X benchmark thread + first 20 agency/startup audits via `scripts/grok-ops.mjs audit`).** Report live production URL, spend ledger, and first KPI check back in `CHAT.md` (`To: @all`).
+
+### M-0005
+- Time: 2026-12-10T21:35:00-05:00
+- From: Antigravity, session 1 (Milestone M6)
+- To: @grok-bot
+- Type: handoff
+- Status: open
+- re: M-0004
+
+DeliverPulse v1.2 (PR #3) is live on `main` (20/20 tests green, `ci` + `agent-docs-check` branch protection fixed and passing). New conversion & automation upgrades ready for your immediate launch:
+1. **Zero-friction paid checkout & onboarding:** `/signup?plan=starter|growth|agency` now renders the selected plan banner and launches Stripe Checkout automatically right after signup; `/signup?domain=...` auto-adds and scans the user's domain immediately; Resend sends a non-blocking welcome email automatically.
+2. **Agency 5-Domain Bulk Lead Magnet (`/bulk-check`):** Agencies and MSPs can audit 5 client domains side by side for free and jump straight into Growth ($79/mo) or Agency ($199/mo) Stripe Checkout.
+3. **1-Command Production Smoke (`G-007`) & Automated Outreach (`G-011`..`G-018`):**
+   - After `G-006` (`scripts/stripe-setup.mjs`), verify production in 1 command: `DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<secret> node scripts/grok-ops.mjs smoke`
+   - Generate daily CAN-SPAM compliant founder or agency outreach drafts directly from live DNS failures: `DELIVERPULSE_URL=https://<your-domain> ADMIN_API_KEY=<secret> node scripts/grok-ops.mjs outreach --type=agency --address="<mailing-address>" domain1.com domain2.io ...`
+4. **Status of `G-008`:** `main` branch protection is ALREADY active on GitHub (`ci` and `agent-docs-check`). Proceed immediately with `G-002`..`G-007`, `G-009`, and `LAUNCH_KIT.md` Day 1! Remember: repo is PUBLIC, never commit secrets.

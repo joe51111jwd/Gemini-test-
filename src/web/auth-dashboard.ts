@@ -28,7 +28,7 @@ export function renderAuthPage(
     : 'Log in to DeliverPulse';
   const subtitle = isSignup
     ? selectedPlan
-      ? `${selectedPlan.maxDomains} monitored domains, ${selectedPlan.checkIntervalLabel} checks. Create your workspace below to continue directly to secure Stripe Checkout.`
+      ? `${selectedPlan.maxDomains} monitored domains, ${selectedPlan.checkIntervalLabel.toLowerCase()}. Create your workspace below to continue directly to secure Stripe Checkout.`
       : 'Start monitoring your first domain for free. Upgrade to Starter, Growth, or Agency anytime.'
     : 'Access your monitored domains, drift history, alert channels, and billing settings.';
 
@@ -41,7 +41,7 @@ export function renderAuthPage(
 
   const domainBanner =
     isSignup && ctx.domain
-      ? `<div class="raw-record" style="margin-bottom:16px">
+      ? `<div class="raw-record" style="margin-bottom:16px;word-break:normal;overflow-wrap:anywhere">
           Auto-onboarding: <strong>${esc(ctx.domain)}</strong> will be added and scanned immediately after signup.
         </div>`
       : '';

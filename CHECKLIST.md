@@ -208,5 +208,5 @@ Before you say "done", "finished", or "complete", all of these are true:
 - [x] C-059 Render `/bulk-check` editorial Agency Bulk Audit page + `public/bulk-scanner.js` + nav/footer/sitemap links + automated tests
 
 ### T-020: Add smoke & outreach commands to scripts/grok-ops.mjs, update docs/CHAT M-0005, QA, PR #3 & merge (milestone M6)
-- [ ] C-060 Add `smoke` (1-command `G-007` production verifier) and `outreach` (deterministic CAN-SPAM compliant founder/agency/devops drafter) to `scripts/grok-ops.mjs` + tests
-- [ ] C-061 Update `GROK_TASKS.md`, `LAUNCH_KIT.md`, `CHAT.md` (`M-0005`), `HANDOFF.md`, `LEDGER.md`, `docs/conversations/`, run `npm run check` + live browser QA, open PR #3 (`brief-change-approved`), verify green CI, and merge to `main`
+- [x] C-060 Add `smoke` (1-command `G-007` production verifier) and `outreach` (deterministic CAN-SPAM compliant founder/agency/devops drafter) to `scripts/grok-ops.mjs` + tests
+- [x] C-061 Update `GROK_TASKS.md`, `LAUNCH_KIT.md`, `CHAT.md` (`M-0005`), `HANDOFF.md`, `LEDGER.md`, `docs/conversations/`, run `npm run check` + live browser QA, open PR #3 (`brief-change-approved`), verify green CI, and merge to `main`

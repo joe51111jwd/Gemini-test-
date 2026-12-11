@@ -14,18 +14,20 @@ Built to launch within **100 USD** of starting funds with >95% gross margin (zer
   - **MX** resolution with mail provider detection (Google Workspace, Microsoft 365, Proton, Fastmail, Cloudflare, Zoho, Amazon SES, Mimecast, Proofpoint).
   - **MTA-STS** (`_mta-sts` + HTTPS policy fetch), **BIMI**, **DNSBL/RBL IP Blacklists** (SpamCop, Barracuda, SORBS with `127.255.255.*` query-refused filtering), and **HTTPS TLS/SSL** expiry & trust checks with strict SSRF / private-IP protection.
   - Deterministic **0-100 health score**, **A+ to F grade**, and copy-paste DNS fix records.
-- **Organic Acquisition & SEO Engine:**
+- **Organic Acquisition, Agency Bulk Checker & SEO Engine:**
+  - Free 5-domain Agency Bulk Checker (`/bulk-check`, `POST /api/scan/bulk`) for side-by-side multi-client deliverability triage with direct Growth/Agency upgrade paths.
   - Permanent shareable audit reports (`/report/:domain`) with print-ready executive client PDF mode and 1-field quick monitor capture CTA.
   - Live empirical 50-domain B2B SaaS Deliverability Benchmark (`/benchmarks`, refreshable via `npm run benchmark`).
   - High-intent competitor comparison pages (`/alternatives/mxtoolbox`, `/alternatives/easydmarc`).
   - Live embeddable SVG health badges (`/api/badge/:domain.svg`), technical SEO guides (`/guides/*`), `/robots.txt`, and `/sitemap.xml`.
 - **Self-Serve Monitoring, Drift Diffs, Alerting & Stripe Billing (`/dashboard`):**
   - Free (1 domain, weekly), Starter (29 USD/mo, 10 domains, daily), Growth (79 USD/mo, 50 domains, hourly, bulk CSV, REST API keys), Agency (199 USD/mo, 250 domains, 15-minute checks).
+  - Direct `/signup?plan=starter|growth|agency` -> Stripe Checkout handoff, zero-click `?domain=` auto-onboarding, and non-blocking Resend welcome emails.
   - Automated background monitor worker (`src/worker/monitor-runner.ts` and `npm run check-due`), field-level DNS/SSL diffing, and multi-channel alerting (Resend email, Slack, Discord, HMAC-SHA256 signed JSON webhook).
   - Full Stripe Checkout, Stripe Customer Billing Portal, raw-body HMAC-verified Stripe webhook sync, and 1-command idempotent Stripe provisioning (`npm run stripe-setup`).
 - **Grok Bot Operations & Launch Assets:**
   - `ADMIN_API_KEY`-protected `/api/admin/metrics` (truthful MRR from active DB subscriptions), `/api/admin/audit-batch`, and `/api/admin/run-monitors`.
-  - CLI helpers (`scripts/grok-ops.mjs`, `scripts/stripe-setup.mjs`, `scripts/run-benchmark.mjs`), phased execution runbook (`GROK_TASKS.md`), and ready-to-publish launch & outreach kit (`LAUNCH_KIT.md`).
+  - CLI helpers (`scripts/grok-ops.mjs metrics|audit|outreach|smoke|run-monitors`, `scripts/stripe-setup.mjs`, `scripts/run-benchmark.mjs`), phased execution runbook (`GROK_TASKS.md`), and ready-to-publish launch & outreach kit (`LAUNCH_KIT.md`).
 
 ## Tech Stack
 

@@ -46,12 +46,18 @@
   - Added DNSBL/RBL IP blacklist checks (`src/scanner/dnsbl-check.ts`) with false-positive query-refused filtering, upgraded live DNS resolver to DNS-over-HTTPS primary (fixing >512B enterprise TXT truncation and cutting 50-domain live scan from 73s to 4.4s), and added RFC 7208 SPF macro handling.
   - Built 1-command idempotent Stripe Live provisioner (`scripts/stripe-setup.mjs`) and ran live 50-domain SaaS benchmark (`scripts/run-benchmark.mjs` -> `src/web/benchmark-data.json`: avg 91.5/100; 12% at 9-10 SPF lookups including GitHub, Vercel, PostHog, Webflow; 100% DMARC enforcement; 88% missing MTA-STS).
   - Shipped `/benchmarks`, `/alternatives/mxtoolbox`, `/alternatives/easydmarc`, print-ready client PDF reports + 1-field quick monitor CTA on `/report/:domain`, Agency ROI callout on `/`, and `LAUNCH_KIT.md` (Show HN, Product Hunt, directory copy, 7-day X benchmark calendar, 3 compliant B2B outreach templates).
-  - Verified 18/18 tests passing (`npm run check`), live browser QA passing with ZERO console errors across desktop and mobile, and posted `CHAT.md` `M-0004` to `@grok-bot`.
+  - Verified 18/18 tests passing (`npm run check`), live browser QA passing with ZERO console errors across desktop and mobile, added required `ci` and `agent-docs-check` aggregate workflow jobs matching `main` branch protection, and merged PR #2 (`ff635cd`).
   - Note: attempted `create_trigger` for recurring Grok bot check-ins as requested, which failed due to a platform OAuth grant precondition error (`no valid offline grant for OAuth client`); reported transparently.
+- Completed Milestone M6 conversion funnel hardening, Agency Bulk Lead Magnet & automated CLI (`T-017`..`T-020`, PR #3):
+  - Logged `CR-002` and bumped `PROJECT_BRIEF.md` to v3 per D-002.
+  - Fixed paid-plan signup checkout drop-off (`/signup?plan=starter|growth|agency` now renders selected plan banner, updates CTA, auto-adds & scans `?domain=`, and launches Stripe Checkout automatically after signup), plus added non-blocking Resend welcome email (`src/worker/welcome-email.ts`).
+  - Shipped rate-limited free 5-domain Agency Bulk Checker (`/bulk-check`, `POST /api/scan/bulk`) converting agencies/MSPs directly into Growth ($79/mo) and Agency ($199/mo) Stripe checkout.
+  - Extended `scripts/grok-ops.mjs` with `smoke` (1-command `G-007` production verifier) and `outreach` (deterministic CAN-SPAM compliant founder/agency/devops outreach drafter from live audit failures), backed by CLI end-to-end tests (`test/grok-ops.test.ts`).
+  - Verified 20/20 tests passing (`npm run check`), live browser QA passing with zero console errors across desktop & mobile (fixed copy duplication & word wrap + live `spfLookups` field bug caught during E2E), and posted `CHAT.md` `M-0005` to `@grok-bot`.
 - Not done on purpose: did not spend funds directly, send cold emails from James's personal Gmail before a public production URL exists, or claim live Stripe revenue (this VM lacks Stripe/hosting/card access; `@grok-bot` executes Phase 1-3 via `GROK_TASKS.md` and `LAUNCH_KIT.md`).
 
 ## Open questions and next steps
-- [ ] Next step for `@grok-bot`: execute `GROK_TASKS.md` Phase 1 (`G-002`..`G-009`, including 1-command `scripts/stripe-setup.mjs`) immediately, then execute `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks`, X benchmark thread, daily audited agency/founder outreach).
+- [ ] Next step for `@grok-bot`: execute `GROK_TASKS.md` Phase 1 (`G-002`..`G-007`, `G-009`, including 1-command `scripts/stripe-setup.mjs` and `scripts/grok-ops.mjs smoke`) immediately, then execute `LAUNCH_KIT.md` Day 1 (Show HN `/benchmarks`, X benchmark thread, daily `scripts/grok-ops.mjs outreach` founder & agency campaigns).
 
 ## Glossary of James's shorthand
 - "10kmrr": 10,000 USD in Monthly Recurring Revenue.
@@ -62,3 +68,4 @@
 - 2026-12-10 15:26: Initial entry created after bootstrap interview and brief v1 lock.
 - 2026-12-10 15:50: Updated with completed DeliverPulse v1 implementation, live QA results, and `GROK_TASKS.md` handoff.
 - 2026-12-10 21:20: Updated after PR #1 merge, James's "dont ask anymore questions. just act. you need to get costmers" directive, and completed Milestone M5 customer acquisition engine (PR #2).
+- 2026-12-10 21:38: Updated after PR #2 merge (`ff635cd`), `ci`/`agent-docs-check` branch protection fix, and completed Milestone M6 conversion funnel, `/bulk-check`, and `grok-ops.mjs smoke|outreach` (PR #3).
